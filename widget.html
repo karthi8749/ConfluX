@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta name="theme-color" content="#070b14" />
+  <title>ConfluX Widget</title>
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #0d1527;
+      --surface: #121d35;
+      --border: #1e2d4d;
+      --text: #f1f5f9;
+      --muted: #8da2c0;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --purple: #a855f7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: transparent;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 8px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      user-select: none;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .widget-shell {
+      width: 100%;
+      max-width: 390px;
+      background: linear-gradient(165deg, rgba(13, 21, 39, 0.98), rgba(7, 11, 20, 0.99));
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Header */
+    .w-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .w-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .w-brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+    }
+
+    .w-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.1;
+    }
+
+    .w-sub {
+      font-size: 0.67rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .w-hdr-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .w-icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .w-icon-btn:active { transform: scale(0.95); }
+    .w-icon-btn:hover { border-color: var(--accent); }
+    .w-icon-btn.spinning #refreshGlyph {
+      display: inline-block;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* KPI Strip */
+    .w-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .w-kpi {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .w-kpi-lbl {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .w-kpi-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.96rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .w-kpi-sub {
+      font-size: 0.62rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Tabs */
+    .w-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: rgba(9, 14, 28, 0.9);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .w-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 6px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .w-tab.active {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
+    }
+
+    .w-tab[data-tab="signals"].active {
+      background: linear-gradient(135deg, #7c3aed, #6366f1);
+      box-shadow: 0 2px 10px rgba(124, 58, 237, 0.4);
+    }
+
+    .w-tab[data-tab="watchlist"].active {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.4);
+    }
+
+    .w-tab[data-tab="favourites"].active {
+      background: linear-gradient(135deg, #ca8a04, #eab308);
+      color: #070b14;
+      box-shadow: 0 2px 10px rgba(234, 179, 8, 0.35);
+    }
+
+    /* List */
+    .w-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 295px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .w-list::-webkit-scrollbar { width: 4px; }
+    .w-list::-webkit-scrollbar-thumb { background: rgba(141, 162, 192, 0.25); border-radius: 99px; }
+
+    .w-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(18, 29, 53, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 8px 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .w-row:hover { border-color: rgba(56, 189, 248, 0.45); }
+    .w-row:active { transform: scale(0.99); }
+
+    .w-row-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .w-sym-line {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .w-sym {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.2px;
+    }
+
+    .w-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .w-deliv {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+    }
+
+    .w-meta {
+      font-size: 0.66rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 200px;
+    }
+
+    .w-row-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .w-price {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .w-chg {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .w-chg.pos {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+    }
+    .w-chg.neg {
+      background: rgba(239, 68, 68, 0.16);
+      color: #f87171;
+    }
+    .w-chg.flat {
+      background: rgba(141, 162, 192, 0.12);
+      color: var(--muted);
+    }
+
+    .w-empty {
+      text-align: center;
+      padding: 22px 12px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      background: rgba(18, 29, 53, 0.45);
+      border-radius: 12px;
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+      line-height: 1.45;
+    }
+
+    /* Footer */
+    .w-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .w-status {
+      font-size: 0.64rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .w-foot-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .w-btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .w-btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .w-toast {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #38bdf8;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 999;
+    }
+    .w-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="widget-shell">
+    <div class="w-header">
+      <div class="w-brand">
+        <img src="icon-192.png" alt="ConfluX" onerror="this.style.display='none'" />
+        <div>
+          <div class="w-title">ConfluX Live</div>
+          <div class="w-sub" id="widgetScanDate">Loading scans...</div>
+        </div>
+      </div>
+      <div class="w-hdr-actions">
+        <button type="button" class="w-icon-btn" id="refreshBtn" onclick="refreshAll()" title="Refresh Data & Live %">
+          <span id="refreshGlyph">🔄</span>
+          <span>Live</span>
+        </button>
+        <a href="index.html" target="_blank" class="w-icon-btn" title="Open Full Dashboard">
+          <span>Open</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="w-kpis">
+      <div class="w-kpi">
+        <span class="w-kpi-lbl">Confluence</span>
+        <span class="w-kpi-val" style="color:#38bdf8;" id="kpiConfluence">0</span>
+        <span class="w-kpi-sub" id="kpiTotalScans">0 total picks</span>
+      </div>
+      <div class="w-kpi">
+        <span class="w-kpi-lbl">Signals</span>
+        <span class="w-kpi-val" style="color:#c084fc;" id="kpiSignals">0</span>
+        <span class="w-kpi-sub" id="kpiWinRate">5D: Pending</span>
+      </div>
+      <div class="w-kpi">
+        <span class="w-kpi-lbl">Watch / Fav</span>
+        <span class="w-kpi-val" style="color:#34d399;" id="kpiSaved">0 / 0</span>
+        <span class="w-kpi-sub">Saved lists</span>
+      </div>
+    </div>
+
+    <div class="w-tabs">
+      <button type="button" class="w-tab active" data-tab="confluence" onclick="switchTab('confluence')">🔥 Strong</button>
+      <button type="button" class="w-tab" data-tab="signals" onclick="switchTab('signals')">🎯 Signals</button>
+      <button type="button" class="w-tab" data-tab="watchlist" onclick="switchTab('watchlist')">👁️ Watch</button>
+      <button type="button" class="w-tab" data-tab="favourites" onclick="switchTab('favourites')">⭐ Favs</button>
+    </div>
+
+    <div class="w-list" id="widgetList">
+      <div class="w-empty">Loading ConfluX market signals...</div>
+    </div>
+
+    <div class="w-footer">
+      <span class="w-status" id="widgetStatus">Ready</span>
+      <div class="w-foot-btns">
+        <button type="button" class="w-btn-secondary" onclick="copyVisibleSymbols()">📋 Copy</button>
+        <button type="button" class="w-btn-primary" id="runBtn" onclick="triggerScanFromWidget()">⚡ Scan</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-toast" id="widgetToast"></div>
+
+  <script>
+    let scanData = {};
+    let signalHistory = { updatedAt: null, signals: [] };
+    let liveQuotes = {};
+    let activeTab = "confluence";
+    let currentVisibleList = [];
+
+    function parseNum(v) {
+      if (v === null || v === undefined) return 0;
+      if (typeof v === "number") return isFinite(v) ? v : 0;
+      const n = parseFloat(String(v).replace(/,/g, "").replace(/₹/g, "").replace(/%/g, "").trim());
+      return isFinite(n) ? n : 0;
+    }
+
+    function fmtInr(n) {
+      if (!n || isNaN(n)) return "-";
+      return Number(n).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("widgetToast");
+      t.innerText = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2000);
+    }
+
+    function readLocalList(key) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function buildConfluenceList() {
+      const map = {};
+      for (const [scanName, stocks] of Object.entries(scanData || {})) {
+        if (!Array.isArray(stocks)) continue;
+        for (const s of stocks) {
+          if (!s || !s.symbol) continue;
+          const sym = s.symbol.toUpperCase();
+          if (!map[sym]) {
+            map[sym] = { ...s, symbol: sym, scans: [scanName], count: 1 };
+          } else if (!map[sym].scans.includes(scanName)) {
+            map[sym].scans.push(scanName);
+            map[sym].count++;
+          }
+        }
+      }
+      const all = Object.values(map);
+      const multi = all.filter(x => x.count > 1).sort((a, b) => b.count - a.count || parseNum(b.change) - parseNum(a.change));
+      return { all, multi };
+    }
+
+    function compute5dSummary(signals) {
+      const done5 = signals.filter(s => s.d5 && s.d5.status === "done" && s.d5.returnPct !== null);
+      if (done5.length > 0) {
+        const wins = done5.filter(s => s.d5.returnPct > 0).length;
+        const wr = (wins / done5.length) * 100;
+        return "5D: " + wr.toFixed(0) + "% (" + wins + "/" + done5.length + ")";
+      }
+      const withData = signals.filter(s => (s.daysElapsed || 0) >= 1);
+      if (withData.length > 0) {
+        const wins = withData.filter(s => s.latest && s.latest.currentReturnPct > 0).length;
+        return "Live: " + ((wins / withData.length) * 100).toFixed(0) + "% W";
+      }
+      return "5D: Pending";
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll(".w-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.getAttribute("data-tab") === tab);
+      });
+      renderWidget();
+    }
+
+    function renderWidget() {
+      const { all, multi } = buildConfluenceList();
+      const favs = readLocalList("conflux_favourites_v1");
+      const watch = readLocalList("conflux_watchlist_v1");
+      const signals = Array.isArray(signalHistory.signals) ? signalHistory.signals : [];
+
+      document.getElementById("kpiConfluence").innerText = String(multi.length);
+      document.getElementById("kpiTotalScans").innerText = all.length + " unique stocks";
+      document.getElementById("kpiSignals").innerText = String(signals.length);
+      document.getElementById("kpiWinRate").innerText = compute5dSummary(signals);
+      document.getElementById("kpiSaved").innerText = watch.length + " / " + favs.length;
+
+      const listEl = document.getElementById("widgetList");
+      let rows = [];
+
+      if (activeTab === "confluence") {
+        const source = multi.length > 0 ? multi : all.slice().sort((a, b) => parseNum(b.change) - parseNum(a.change));
+        rows = source.slice(0, 20).map(item => {
+          const lq = liveQuotes[item.symbol];
+          const price = lq && lq.price > 0 ? fmtInr(lq.price) : (item.price || "-");
+          const chg = lq && typeof lq.change === "number" ? lq.change : parseNum(item.change);
+          return {
+            symbol: item.symbol,
+            badge: item.count > 1 ? item.count + "x" : "",
+            delivery: item.delivery && item.delivery !== "-" ? "D:" + item.delivery : "",
+            meta: item.scans.join(" • "),
+            price,
+            chg,
+            isLive: Boolean(lq)
+          };
+        });
+      } else if (activeTab === "signals") {
+        rows = signals.slice(0, 25).map(sig => {
+          const sym = (sig.symbol || "").toUpperCase();
+          const lq = liveQuotes[sym];
+          const entry = parseNum(sig.entryPrice || sig.entryPriceFormatted);
+          let chg = sig.latest && typeof sig.latest.currentReturnPct === "number" ? sig.latest.currentReturnPct : 0;
+          let price = sig.latest && sig.latest.currentPriceFormatted ? sig.latest.currentPriceFormatted : (sig.entryPriceFormatted || "-");
+          if (lq && lq.price > 0 && entry > 0) {
+            price = fmtInr(lq.price);
+            chg = ((lq.price - entry) / entry) * 100;
+          }
+          const d5Txt = sig.d5 && sig.d5.status === "done"
+            ? "5D " + (sig.d5.returnPct >= 0 ? "+" : "") + sig.d5.returnPct.toFixed(1) + "%"
+            : (sig.daysElapsed || 0) + "/5d";
+          return {
+            symbol: sym,
+            badge: d5Txt,
+            delivery: "",
+            meta: (sig.scanDateDisplay || sig.scanDate || "") + " • " + (sig.scanName || ""),
+            price,
+            chg,
+            isLive: Boolean(lq),
+            dayZero: (sig.daysElapsed || 0) === 0 && !lq
+          };
+        });
+      } else if (activeTab === "watchlist") {
+        rows = watch.map(w => {
+          const sym = (w.symbol || "").toUpperCase();
+          const lq = liveQuotes[sym];
+          const entry = parseNum(w.entryPrice || w.entryPriceFormatted);
+          const cur = lq && lq.price > 0 ? lq.price : parseNum(w.lastPrice || entry);
+          const move = (entry > 0 && cur > 0) ? ((cur - entry) / entry) * 100 : 0;
+          return {
+            symbol: sym,
+            badge: w.addedDateDisplay || w.addedDate || "",
+            delivery: "",
+            meta: w.filterName || "Watchlist",
+            price: fmtInr(cur || entry),
+            chg: move,
+            isLive: Boolean(lq)
+          };
+        });
+      } else if (activeTab === "favourites") {
+        rows = favs.map(f => {
+          const sym = (f.symbol || "").toUpperCase();
+          const lq = liveQuotes[sym];
+          const price = lq && lq.price > 0 ? fmtInr(lq.price) : (f.price || "-");
+          const chg = lq && typeof lq.change === "number" ? lq.change : parseNum(f.change);
+          return {
+            symbol: sym,
+            badge: "★",
+            delivery: f.delivery && f.delivery !== "-" ? "D:" + f.delivery : "",
+            meta: f.sourceFilter || "Favourites",
+            price,
+            chg,
+            isLive: Boolean(lq)
+          };
+        });
+      }
+
+      currentVisibleList = rows;
+
+      if (rows.length === 0) {
+        const emptyMsgs = {
+          confluence: "No scan stocks found yet. Tap ⚡ Scan or open full dashboard.",
+          signals: "No logged signals yet. Signals auto-log when a scan runs.",
+          watchlist: "Watchlist is empty. Tap 👁️ on any stock in the full dashboard.",
+          favourites: "No Favourites picked for the current scan session."
+        };
+        listEl.innerHTML = '<div class="w-empty">' + (emptyMsgs[activeTab] || "No items") + '</div>';
+        return;
+      }
+
+      listEl.innerHTML = rows.map(r => {
+        const chgClass = r.dayZero ? "flat" : (r.chg > 0.01 ? "pos" : (r.chg < -0.01 ? "neg" : "flat"));
+        const chgText = r.dayZero
+          ? "Day 0"
+          : ((r.chg > 0 ? "▲ +" : (r.chg < 0 ? "▼ " : "")) + Math.abs(r.chg).toFixed(2) + "%");
+        const tvUrl = "https://www.tradingview.com/chart/?symbol=NSE:" + encodeURIComponent(r.symbol);
+        return '<a class="w-row" href="' + tvUrl + '" target="_blank">' +
+          '<div class="w-row-left">' +
+            '<div class="w-sym-line">' +
+              '<span class="w-sym">' + r.symbol + '</span>' +
+              (r.badge ? '<span class="w-badge">' + r.badge + '</span>' : '') +
+              (r.delivery ? '<span class="w-deliv">' + r.delivery + '</span>' : '') +
+            '</div>' +
+            '<div class="w-meta" title="' + r.meta.replace(/"/g, '&quot;') + '">' + r.meta + '</div>' +
+          '</div>' +
+          '<div class="w-row-right">' +
+            '<span class="w-price">₹' + r.price + '</span>' +
+            '<span class="w-chg ' + chgClass + '">' + chgText + '</span>' +
+          '</div>' +
+        '</a>';
+      }).join("");
+    }
+
+    async function fetchLiveQuotes() {
+      const syms = new Set();
+      Object.values(scanData || {}).forEach(arr => {
+        if (Array.isArray(arr)) arr.forEach(s => s && s.symbol && syms.add(s.symbol.toUpperCase()));
+      });
+      (signalHistory.signals || []).forEach(s => s && s.symbol && syms.add(s.symbol.toUpperCase()));
+      readLocalList("conflux_watchlist_v1").forEach(w => w && w.symbol && syms.add(w.symbol.toUpperCase()));
+      readLocalList("conflux_favourites_v1").forEach(f => f && f.symbol && syms.add(f.symbol.toUpperCase()));
+
+      const list = Array.from(syms);
+      if (!list.length) return;
+
+      try {
+        const res = await fetch("https://scanner.tradingview.com/india/scan", {
+          method: "POST",
+          headers: { "Content-Type": "text/plain" },
+          body: JSON.stringify({
+            symbols: { tickers: list.map(s => "NSE:" + s) },
+            columns: ["close", "change"]
+          })
+        });
+        const json = await res.json();
+        let count = 0;
+        if (json && Array.isArray(json.data)) {
+          json.data.forEach(item => {
+            const sym = item.s.replace(/^NSE:/, "").replace(/^BSE:/, "");
+            liveQuotes[sym] = { price: item.d[0], change: item.d[1] };
+            count++;
+          });
+        }
+        document.getElementById("widgetStatus").innerText = "Live updated " + new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }) + " (" + count + ")";
+      } catch (_) {
+        document.getElementById("widgetStatus").innerText = "Cached view (offline/blocked)";
+      }
+    }
+
+    async function loadWidgetData() {
+      const ts = Date.now();
+      try {
+        const [dataRes, sigRes] = await Promise.all([
+          fetch("cached_data.json?t=" + ts, { cache: "no-store" }),
+          fetch("signal_history.json?t=" + ts, { cache: "no-store" }).catch(() => null)
+        ]);
+        if (dataRes && dataRes.ok) {
+          scanData = await dataRes.json();
+        }
+        if (sigRes && sigRes.ok) {
+          signalHistory = await sigRes.json();
+        }
+        const firstSig = signalHistory.signals && signalHistory.signals[0];
+        const dateLabel = (firstSig && (firstSig.scanDateDisplay || firstSig.scanDate))
+          ? ("Scan: " + (firstSig.scanDateDisplay || firstSig.scanDate))
+          : "Live Scanner Feed";
+        document.getElementById("widgetScanDate").innerText = dateLabel;
+      } catch (err) {
+        document.getElementById("widgetScanDate").innerText = "Open via http/GitHub Pages";
+        document.getElementById("widgetStatus").innerText = "Cannot load JSON from file://";
+      }
+      renderWidget();
+    }
+
+    async function refreshAll() {
+      const btn = document.getElementById("refreshBtn");
+      btn.classList.add("spinning");
+      await loadWidgetData();
+      await fetchLiveQuotes();
+      renderWidget();
+      btn.classList.remove("spinning");
+      showToast("⚡ Widget refreshed!");
+    }
+
+    function copyVisibleSymbols() {
+      if (!currentVisibleList.length) {
+        showToast("No stocks to copy");
+        return;
+      }
+      const txt = currentVisibleList.map(r => "NSE:" + r.symbol).join(", ");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast("📋 Copied " + currentVisibleList.length + " stocks!"));
+      }
+    }
+
+    async function triggerScanFromWidget() {
+      const isOnline = window.location.protocol === "https:" || window.location.hostname.includes("github.io");
+      if (isOnline) {
+        const token = localStorage.getItem("conflux_gh_token");
+        if (!token) {
+          window.open("index.html", "_blank");
+          return;
+        }
+        try {
+          const res = await fetch("https://api.github.com/repos/karthi8749/ConfluX/actions/workflows/run-scans.yml/dispatches", {
+            method: "POST",
+            headers: {
+              "Accept": "application/vnd.github+json",
+              "Authorization": "Bearer " + token.trim(),
+              "X-GitHub-Api-Version": "2022-11-28"
+            },
+            body: JSON.stringify({ ref: "main" })
+          });
+          if (res.ok || res.status === 204) {
+            showToast("🚀 Cloud scan triggered on GitHub!");
+            document.getElementById("widgetStatus").innerText = "Cloud scan started...";
+          } else {
+            window.open("index.html", "_blank");
+          }
+        } catch (_) {
+          window.open("index.html", "_blank");
+        }
+        return;
+      }
+
+      try {
+        await fetch("http://127.0.0.1:3847/run");
+        showToast("⚡ Local scan triggered!");
+        document.getElementById("widgetStatus").innerText = "Local scan running...";
+      } catch (_) {
+        window.open("index.html", "_blank");
+      }
+    }
+
+    (async function init() {
+      await loadWidgetData();
+      await fetchLiveQuotes();
+      renderWidget();
+    })();
+  </script>
+</body>
+</html>
