@@ -2,6 +2,8 @@ const fs = require('fs');
 const path = require('path');
 const { generateDashboardHtml } = require('./dashboard_generator.js');
 const { fetchLatestDeliveryMap, attachDeliveryToResults } = require('./delivery_fetcher.js');
+const { fetchAllCandles } = require('./candle_fetcher.js');
+const { getTrackedSymbolsForCandles, updateSignalTracker } = require('./signal_tracker.js');
 
 (async () => {
   const html = fs.readFileSync('index.html', 'utf8');
@@ -33,15 +35,28 @@ const { fetchLatestDeliveryMap, attachDeliveryToResults } = require('./delivery_
     if (Array.isArray(arr)) arr.forEach(s => s && s.symbol && uniqueSyms.add(s.symbol));
   });
 
+  // Fetch candles for any active tracked signals not already in candleStore
+  const trackedSyms = getTrackedSymbolsForCandles([...uniqueSyms]);
+  const missingSyms = trackedSyms.filter(sym => !candleStore[sym] || candleStore[sym].length === 0);
+  if (missingSyms.length > 0) {
+    try {
+      const extraCandles = await fetchAllCandles(missingSyms);
+      Object.assign(candleStore, extraCandles);
+    } catch (_) {}
+  }
+
+  const signalTrackerData = updateSignalTracker(data, candleStore, { scanDate, scanDateDisplay });
+
   const newHtml = generateDashboardHtml(data, {
     totalUnique: uniqueSyms.size || 145,
     scanId: String(scanTime.getTime()),
     scanDate,
     scanDateDisplay
-  }, candleStore);
+  }, candleStore, signalTrackerData);
 
   fs.writeFileSync('index.html', newHtml, 'utf8');
   fs.writeFileSync('dashboard.html', newHtml, 'utf8');
   fs.writeFileSync('cached_data.json', JSON.stringify(data, null, 2), 'utf8');
+  try { fs.utimesSync('cached_data.json', scanTime, scanTime); } catch (_) {}
   console.log('✅ Successfully regenerated index.html and dashboard.html with Delivery % column! Length:', newHtml.length);
 })();

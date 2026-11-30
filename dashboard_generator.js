@@ -13,9 +13,30 @@
 const fs = require("fs");
 const path = require("path");
 
-function generateDashboardHtml(results, summary, candleMap = {}) {
+function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerData = null) {
   const jsonResults = JSON.stringify(results);
   const jsonCandles = JSON.stringify(candleMap);
+  const safeSignalTracker = signalTrackerData || {
+    updatedAt: null,
+    signals: [],
+    scannerReport: {
+      overall: {
+        scanName: "All Scanners",
+        totalSignals: 0,
+        pending5D: 0,
+        activeWithData: 0,
+        hit5PctCount: 0,
+        hit5PctRate: null,
+        latestWinRate: null,
+        latestAvgReturnPct: null,
+        d5: { completed: 0, wins: 0, losses: 0, winRate: null, avgReturnPct: null },
+        d10: { completed: 0, wins: 0, losses: 0, winRate: null, avgReturnPct: null },
+        d15: { completed: 0, wins: 0, losses: 0, winRate: null, avgReturnPct: null },
+      },
+      scanners: []
+    }
+  };
+  const jsonSignalTracker = JSON.stringify(safeSignalTracker);
   const scanNow = new Date();
   const scanId = (summary && summary.scanId) ? String(summary.scanId) : String(scanNow.getTime());
   const scanDate = (summary && summary.scanDate)
@@ -555,6 +576,24 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
       box-shadow: 0 2px 12px rgba(16, 185, 129, 0.45);
       font-weight: 800;
     }
+    .btn-hdr-signals {
+      background: rgba(168, 85, 247, 0.12);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.38);
+      white-space: nowrap;
+    }
+    .btn-hdr-signals:hover {
+      background: rgba(168, 85, 247, 0.22);
+      border-color: #a855f7;
+      transform: translateY(-1px);
+    }
+    .btn-hdr-signals.active {
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      color: #ffffff;
+      border-color: #c084fc;
+      box-shadow: 0 2px 12px rgba(139, 92, 246, 0.45);
+      font-weight: 800;
+    }
     .hdr-list-count {
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.72rem;
@@ -579,6 +618,15 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
     }
     body[data-theme="light"] .btn-hdr-watch.active {
       background: #059669;
+      color: #ffffff;
+    }
+    body[data-theme="light"] .btn-hdr-signals {
+      background: #f3e8ff;
+      color: #7e22ce;
+      border-color: #d8b4fe;
+    }
+    body[data-theme="light"] .btn-hdr-signals.active {
+      background: #7c3aed;
       color: #ffffff;
     }
     body[data-theme="light"] .hdr-list-count {
@@ -1064,6 +1112,207 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
     .list-context-bar.watch-bar {
       border-color: rgba(16, 185, 129, 0.35);
       background: rgba(16, 185, 129, 0.06);
+    }
+    .list-context-bar.signals-bar {
+      border-color: rgba(168, 85, 247, 0.35);
+      background: rgba(139, 92, 246, 0.07);
+    }
+
+    /* ─── AUTO-SIGNAL TRACKER & ACCURACY REPORT PANEL ─── */
+    .signal-report-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .signal-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .signal-kpi-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .signal-kpi-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+    }
+    .signal-kpi-value {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .signal-kpi-sub {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+    .scanner-report-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .scanner-report-header {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .scanner-report-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .scanner-report-hint {
+      font-size: 0.71rem;
+      color: var(--text-muted);
+    }
+    .scanner-report-table-wrap {
+      overflow-x: auto;
+    }
+    .scanner-report-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+    .scanner-report-table th {
+      text-align: left;
+      padding: 8px 12px;
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.12);
+      cursor: default;
+      white-space: nowrap;
+    }
+    .scanner-report-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--row-border);
+      white-space: nowrap;
+    }
+    .scanner-report-table tr.scanner-report-row {
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .scanner-report-table tr.scanner-report-row:hover {
+      background: var(--hover-bg);
+    }
+    .scanner-report-table tr.scanner-report-row.active-filter {
+      background: rgba(139, 92, 246, 0.14);
+    }
+    .horizon-metric {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 1px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .horizon-wr {
+      font-weight: 800;
+      font-size: 0.78rem;
+    }
+    .horizon-sub {
+      font-size: 0.67rem;
+      color: var(--text-muted);
+    }
+    .horizon-pill {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .horizon-pill.win {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.38);
+    }
+    .horizon-pill.loss {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.38);
+    }
+    .horizon-pill.pending {
+      background: var(--vol-bg);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.7rem;
+    }
+    .peak-hit-badge {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .signal-filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .signal-filter-chips {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .signal-filter-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+    .signal-filter-chip:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+    .signal-filter-chip.active {
+      background: linear-gradient(135deg, #8b5cf6, #6366f1);
+      color: #ffffff;
+      border-color: #a855f7;
+    }
+    .table-container.signals-mode th,
+    .table-container.signals-mode td {
+      padding: 8px 6px;
+    }
+    @media (max-width: 768px) {
+      .signal-kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
     .context-info {
       display: flex;
@@ -1701,13 +1950,14 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
       .header-quick-lists {
         width: 100%;
         display: flex;
-        gap: 8px;
+        flex-wrap: wrap;
+        gap: 6px;
       }
       .header-quick-lists .btn {
-        flex: 1;
+        flex: 1 1 auto;
         justify-content: center;
-        padding: 7px 10px;
-        font-size: 0.78rem;
+        padding: 6px 8px;
+        font-size: 0.74rem;
       }
 
       /* Row 2: Search input + Run Scans button */
@@ -1925,7 +2175,7 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
           </div>
         </div>
 
-        <!-- Quick Header Access: Favourites & Long-Term Watchlist -->
+        <!-- Quick Header Access: Favourites, Watchlist & Auto-Signal Tracker -->
         <div class="header-quick-lists">
           <button type="button" class="btn btn-hdr-fav" id="hdrFavBtn" onclick="selectFavourites()" title="Scan Favourites (Auto-resets on next scan)">
             <span>⭐ Favourites</span>
@@ -1934,6 +2184,10 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
           <button type="button" class="btn btn-hdr-watch" id="hdrWatchBtn" onclick="selectWatchlist()" title="Long-Term Watchlist (Persistent until manual delete)">
             <span>👁️ Watchlist</span>
             <span class="hdr-list-count" id="hdrWatchCount">0</span>
+          </button>
+          <button type="button" class="btn btn-hdr-signals" id="hdrSignalsBtn" onclick="selectSignals()" title="Auto-Signal Tracker & 5/10/15D Scanner Accuracy Report">
+            <span>🎯 Signals</span>
+            <span class="hdr-list-count" id="hdrSignalCount">0</span>
           </button>
         </div>
 
@@ -1964,6 +2218,7 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
     <!-- Full-Width Table Workspace -->
     <div class="table-container" id="tableContainer">
       <div class="list-context-bar" id="listContextBar" style="display:none;"></div>
+      <div class="signal-report-panel" id="signalReportPanel" style="display:none;"></div>
       <table>
         <thead>
           <tr id="tableHeaderRow">
@@ -2119,11 +2374,14 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
   <script>
     const data = ${jsonResults};
     const candleStore = ${jsonCandles};
+    const signalTrackerData = ${jsonSignalTracker};
     const currentScanId = "${scanId}";
     const currentScanDate = "${scanDate}";
     const currentScanDateDisplay = "${scanDateDisplay}";
     const scanNames = Object.keys(data);
     let activeMode = "scan";
+    let signalFilterScanner = "ALL";
+    let signalFilterStatus = "ALL";
     let firstNonEmptyScan = scanNames.findIndex(k => (data[k] || []).length > 0);
     let activeIndex = firstNonEmptyScan >= 0 ? firstNonEmptyScan : 0;
     let searchQuery = "";
@@ -2323,6 +2581,22 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
           },
           filterName: wMatch.filterName || "Watchlist",
           matchedFilters: wMatch.matchedFilters || [wMatch.filterName || "Watchlist"]
+        };
+      }
+      // Check tracked signals
+      const sigMatch = (signalTrackerData.signals || []).find(sig => (sig.symbol || "").toUpperCase() === sym);
+      if (sigMatch) {
+        return {
+          stock: {
+            symbol: sigMatch.symbol,
+            name: sigMatch.name,
+            price: (sigMatch.latest && sigMatch.latest.currentPriceFormatted) || sigMatch.entryPriceFormatted,
+            change: sigMatch.entryChange || "-",
+            volume: sigMatch.entryVolume || "-",
+            delivery: sigMatch.entryDelivery || "-"
+          },
+          filterName: sigMatch.scanName || "Signal Tracker",
+          matchedFilters: [sigMatch.scanName || "Signal Tracker"]
         };
       }
       return null;
@@ -2561,6 +2835,10 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
       if (!stockObj) {
         const fMatch = favourites.find(f => f.symbol === symbol);
         if (fMatch) stockObj = { price: fMatch.price };
+      }
+      if (!stockObj) {
+        const sMatch = (signalTrackerData.signals || []).find(sig => sig.symbol === symbol);
+        if (sMatch) stockObj = { price: (sMatch.latest && sMatch.latest.currentPrice) || sMatch.entryPrice };
       }
       const price = parseNumeric(stockObj ? stockObj.price : 100) || 100;
       const list = [];
@@ -4279,13 +4557,18 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
     function updateHeaderQuickLists() {
       const favBtn = document.getElementById("hdrFavBtn");
       const watchBtn = document.getElementById("hdrWatchBtn");
+      const sigBtn = document.getElementById("hdrSignalsBtn");
       const favCountEl = document.getElementById("hdrFavCount");
       const watchCountEl = document.getElementById("hdrWatchCount");
+      const sigCountEl = document.getElementById("hdrSignalCount");
 
+      const totalSigCount = (signalTrackerData && Array.isArray(signalTrackerData.signals)) ? signalTrackerData.signals.length : 0;
       if (favCountEl) favCountEl.innerText = String(favourites.length);
       if (watchCountEl) watchCountEl.innerText = String(watchlist.length);
+      if (sigCountEl) sigCountEl.innerText = String(totalSigCount);
       if (favBtn) favBtn.classList.toggle("active", activeMode === "favourites");
       if (watchBtn) watchBtn.classList.toggle("active", activeMode === "watchlist");
+      if (sigBtn) sigBtn.classList.toggle("active", activeMode === "signals");
     }
 
     // ── CANDLESTICK (LAST 3 DAYS) & CHART PATTERN ENGINE ─────
@@ -5162,6 +5445,246 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
       }
     }
 
+    function selectSignals() {
+      activeMode = "signals";
+      searchQuery = "";
+      document.getElementById("searchInput").value = "";
+      renderSidebar();
+      renderContent();
+    }
+
+    function setSignalScannerFilter(scannerName) {
+      signalFilterScanner = (signalFilterScanner === scannerName) ? "ALL" : scannerName;
+      renderContent();
+    }
+
+    function setSignalScannerFilterByIdx(idx) {
+      const scanners = (signalTrackerData && signalTrackerData.scannerReport && Array.isArray(signalTrackerData.scannerReport.scanners))
+        ? signalTrackerData.scannerReport.scanners
+        : [];
+      const target = scanners[idx];
+      if (!target) return;
+      setSignalScannerFilter(target.scanName);
+    }
+
+    function setSignalStatusFilter(statusKey) {
+      signalFilterStatus = statusKey;
+      renderContent();
+    }
+
+    function fmtSignedPct(val) {
+      if (val === null || val === undefined || isNaN(val)) return "-";
+      const n = Number(val);
+      return (n > 0 ? "+" : "") + n.toFixed(2) + "%";
+    }
+
+    function getSignalLiveMetrics(sig) {
+      const sym = (sig.symbol || "").toUpperCase();
+      const liveInfo = liveQuotesMap[sym];
+      const entry = parseNumeric(sig.entryPrice || sig.entryPriceFormatted);
+      const baseLatest = sig.latest || {};
+      let currentPrice = parseNumeric(baseLatest.currentPrice || entry);
+      let currentReturnPct = typeof baseLatest.currentReturnPct === "number" ? baseLatest.currentReturnPct : 0;
+      let isLive = false;
+
+      if (liveInfo && typeof liveInfo.price === "number" && liveInfo.price > 0 && entry > 0) {
+        currentPrice = liveInfo.price;
+        currentReturnPct = ((liveInfo.price - entry) / entry) * 100;
+        isLive = true;
+      }
+
+      const peakPct = Math.max(typeof baseLatest.peakPct === "number" ? baseLatest.peakPct : 0, currentReturnPct);
+      return {
+        entryPrice: entry,
+        currentPrice,
+        currentPriceFormatted: formatInrNum(currentPrice),
+        currentReturnPct,
+        peakPct,
+        maxDrawdownPct: typeof baseLatest.maxDrawdownPct === "number" ? baseLatest.maxDrawdownPct : 0,
+        isLive
+      };
+    }
+
+    function formatHorizonCell(h) {
+      if (!h || h.status !== "done") {
+        const done = h ? (h.daysCompleted || 0) : 0;
+        const req = h ? (h.daysRequired || 5) : 5;
+        return '<span class="horizon-pill pending" title="Waiting for ' + req + ' trading days after signal date">⏳ ' + done + '/' + req + 'd</span>';
+      }
+      const r = h.returnPct || 0;
+      const cls = r > 0 ? "win" : (r < 0 ? "loss" : "pending");
+      const sign = r > 0 ? "▲ +" : (r < 0 ? "▼ " : "");
+      const maxTxt = h.maxHighPct != null ? "Max +" + h.maxHighPct.toFixed(1) + "%" : "";
+      const tip = "Close on " + (h.date || "-") + ": ₹" + (h.close || "-") + " | High: " + (h.maxHighPct != null ? fmtSignedPct(h.maxHighPct) : "-") + " | Low: " + (h.minLowPct != null ? fmtSignedPct(h.minLowPct) : "-");
+      return '<span class="horizon-pill ' + cls + '" title="' + tip + '"><span>' + sign + Math.abs(r).toFixed(2) + '%</span>' + (maxTxt ? '<span class="horizon-sub">' + maxTxt + '</span>' : '') + '</span>';
+    }
+
+    function renderHorizonSummaryCell(hStat, pendingCount) {
+      if (!hStat || !hStat.completed) {
+        return '<div class="horizon-metric"><span class="horizon-wr" style="color:var(--text-muted);">Pending</span><span class="horizon-sub">' + (pendingCount || 0) + ' awaiting</span></div>';
+      }
+      const wrColor = hStat.winRate >= 60 ? "#10b981" : (hStat.winRate >= 45 ? "#f59e0b" : "#ef4444");
+      const avgColor = (hStat.avgReturnPct || 0) >= 0 ? "#10b981" : "#ef4444";
+      return '<div class="horizon-metric">' +
+        '<span class="horizon-wr" style="color:' + wrColor + ';">' + hStat.winRate.toFixed(1) + '% <span style="font-weight:600; font-size:0.68rem; color:var(--text-muted);">(' + hStat.wins + '/' + hStat.completed + ')</span></span>' +
+        '<span class="horizon-sub" style="color:' + avgColor + ';">Avg ' + fmtSignedPct(hStat.avgReturnPct) + '</span>' +
+      '</div>';
+    }
+
+    function exportSignalsCsv() {
+      const list = (signalTrackerData && Array.isArray(signalTrackerData.signals)) ? signalTrackerData.signals : [];
+      if (!list.length) {
+        showToast("No tracked signals to export yet.");
+        return;
+      }
+      const esc = (v) => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+      const header = ["SignalDate", "Scanner", "Symbol", "Company", "EntryPrice", "DaysElapsed", "LatestPrice", "LatestReturnPct", "5D_ReturnPct", "10D_ReturnPct", "15D_ReturnPct", "Peak15D_Pct", "MaxDrawdown_Pct"];
+      const rows = list.map(s => {
+        const lm = getSignalLiveMetrics(s);
+        return [
+          s.scanDate,
+          s.scanName,
+          s.symbol,
+          s.name,
+          lm.entryPrice,
+          s.daysElapsed || 0,
+          lm.currentPrice,
+          lm.currentReturnPct != null ? lm.currentReturnPct.toFixed(2) : "",
+          s.d5 && s.d5.status === "done" ? s.d5.returnPct : "Pending",
+          s.d10 && s.d10.status === "done" ? s.d10.returnPct : "Pending",
+          s.d15 && s.d15.status === "done" ? s.d15.returnPct : "Pending",
+          lm.peakPct != null ? lm.peakPct.toFixed(2) : "",
+          lm.maxDrawdownPct != null ? lm.maxDrawdownPct.toFixed(2) : ""
+        ].map(esc).join(",");
+      });
+      const csv = [header.join(","), ...rows].join("\\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "conflux_signal_tracker_" + currentScanDate + ".csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("📥 Exported " + list.length + " signals to CSV!");
+    }
+
+    function renderSignalReportPanel() {
+      const panel = document.getElementById("signalReportPanel");
+      if (!panel) return;
+      if (activeMode !== "signals") {
+        panel.style.display = "none";
+        return;
+      }
+      panel.style.display = "flex";
+
+      const report = (signalTrackerData && signalTrackerData.scannerReport) || { overall: {}, scanners: [] };
+      const ov = report.overall || {};
+      const scanners = Array.isArray(report.scanners) ? report.scanners : [];
+      const d5 = ov.d5 || {};
+      const d10 = ov.d10 || {};
+      const d15 = ov.d15 || {};
+
+      const kpiHtml = '<div class="signal-kpi-grid">' +
+        '<div class="signal-kpi-card">' +
+          '<div class="signal-kpi-label">Total Logged Signals</div>' +
+          '<div class="signal-kpi-value" style="color:#c084fc;">' + (ov.totalSignals || 0) + '</div>' +
+          '<div class="signal-kpi-sub">' + (ov.pending5D || 0) + ' awaiting 5D close</div>' +
+        '</div>' +
+        '<div class="signal-kpi-card">' +
+          '<div class="signal-kpi-label">5D Win Rate</div>' +
+          '<div class="signal-kpi-value" style="color:' + (d5.completed ? (d5.winRate >= 50 ? '#10b981' : '#ef4444') : 'var(--text-muted)') + ';">' + (d5.completed ? d5.winRate.toFixed(1) + '%' : 'Pending') + '</div>' +
+          '<div class="signal-kpi-sub">' + (d5.completed ? (d5.wins + '/' + d5.completed + ' wins • Avg ' + fmtSignedPct(d5.avgReturnPct)) : 'Unlocks after 5 trading days') + '</div>' +
+        '</div>' +
+        '<div class="signal-kpi-card">' +
+          '<div class="signal-kpi-label">10D Win Rate</div>' +
+          '<div class="signal-kpi-value" style="color:' + (d10.completed ? (d10.winRate >= 50 ? '#10b981' : '#ef4444') : 'var(--text-muted)') + ';">' + (d10.completed ? d10.winRate.toFixed(1) + '%' : 'Pending') + '</div>' +
+          '<div class="signal-kpi-sub">' + (d10.completed ? (d10.wins + '/' + d10.completed + ' wins • Avg ' + fmtSignedPct(d10.avgReturnPct)) : 'Unlocks after 10 trading days') + '</div>' +
+        '</div>' +
+        '<div class="signal-kpi-card">' +
+          '<div class="signal-kpi-label">15D Win Rate</div>' +
+          '<div class="signal-kpi-value" style="color:' + (d15.completed ? (d15.winRate >= 50 ? '#10b981' : '#ef4444') : 'var(--text-muted)') + ';">' + (d15.completed ? d15.winRate.toFixed(1) + '%' : 'Pending') + '</div>' +
+          '<div class="signal-kpi-sub">' + (d15.completed ? (d15.wins + '/' + d15.completed + ' wins • Avg ' + fmtSignedPct(d15.avgReturnPct)) : 'Unlocks after 15 trading days') + '</div>' +
+        '</div>' +
+        '<div class="signal-kpi-card">' +
+          '<div class="signal-kpi-label">+5% Peak Hit Rate</div>' +
+          '<div class="signal-kpi-value" style="color:#fbbf24;">' + (ov.hit5PctRate != null ? ov.hit5PctRate.toFixed(1) + '%' : 'Pending') + '</div>' +
+          '<div class="signal-kpi-sub">' + (ov.activeWithData ? (ov.hit5PctCount + '/' + ov.activeWithData + ' hit +5% high in 15D') : 'Starts next trading day') + '</div>' +
+        '</div>' +
+      '</div>';
+
+      let scannerRowsHtml = "";
+      if (scanners.length === 0) {
+        scannerRowsHtml = '<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:16px;">Run a scan to start logging signals automatically.</td></tr>';
+      } else {
+        scannerRowsHtml = scanners.map((sc, scIdx) => {
+          const isActive = signalFilterScanner === sc.scanName;
+          const hitRateTxt = sc.hit5PctRate != null ? sc.hit5PctRate.toFixed(1) + '% (' + sc.hit5PctCount + ')' : 'Pending';
+          const latestTxt = sc.latestAvgReturnPct != null ? fmtSignedPct(sc.latestAvgReturnPct) + ' (' + (sc.latestWinRate != null ? sc.latestWinRate.toFixed(0) + '% W' : '-') + ')' : 'Day 0';
+          const latestColor = sc.latestAvgReturnPct != null ? (sc.latestAvgReturnPct >= 0 ? '#10b981' : '#ef4444') : 'var(--text-muted)';
+          return '<tr class="scanner-report-row' + (isActive ? ' active-filter' : '') + '" onclick="setSignalScannerFilterByIdx(' + scIdx + ')" title="Click to filter signals">' +
+            '<td><span style="font-weight:700; color:var(--text);">' + sc.scanName + '</span></td>' +
+            '<td style="font-family:JetBrains Mono,monospace; font-weight:700;">' + sc.totalSignals + '</td>' +
+            '<td>' + renderHorizonSummaryCell(sc.d5, sc.pending5D) + '</td>' +
+            '<td>' + renderHorizonSummaryCell(sc.d10, sc.totalSignals - (sc.d10 ? sc.d10.completed : 0)) + '</td>' +
+            '<td>' + renderHorizonSummaryCell(sc.d15, sc.totalSignals - (sc.d15 ? sc.d15.completed : 0)) + '</td>' +
+            '<td style="font-family:JetBrains Mono,monospace; color:#fbbf24; font-weight:700;">' + hitRateTxt + '</td>' +
+            '<td style="font-family:JetBrains Mono,monospace; color:' + latestColor + '; font-weight:700;">' + latestTxt + '</td>' +
+          '</tr>';
+        }).join("");
+      }
+
+      const reportCardHtml = '<div class="scanner-report-card">' +
+        '<div class="scanner-report-header">' +
+          '<div class="scanner-report-title">📊 Scanner-Wise Accuracy Report (5D / 10D / 15D)</div>' +
+          '<div class="scanner-report-hint">Click any scanner row to filter the signal log below</div>' +
+        '</div>' +
+        '<div class="scanner-report-table-wrap">' +
+          '<table class="scanner-report-table">' +
+            '<thead><tr>' +
+              '<th>Scanner</th>' +
+              '<th>Signals</th>' +
+              '<th>5D Accuracy</th>' +
+              '<th>10D Accuracy</th>' +
+              '<th>15D Accuracy</th>' +
+              '<th>+5% Hit Rate</th>' +
+              '<th>Latest Avg</th>' +
+            '</tr></thead>' +
+            '<tbody>' + scannerRowsHtml + '</tbody>' +
+          '</table>' +
+        '</div>' +
+      '</div>';
+
+      const statusOptions = [
+        { key: "ALL", label: "All Signals" },
+        { key: "PENDING", label: "⏳ Pending (<5D)" },
+        { key: "D5", label: "5D Done" },
+        { key: "D10", label: "10D Done" },
+        { key: "D15", label: "15D Done" },
+        { key: "WINNERS", label: "✅ Winners" },
+        { key: "LOSERS", label: "❌ Losers" }
+      ];
+
+      const statusChipsHtml = statusOptions.map(opt =>
+        '<button type="button" class="signal-filter-chip' + (signalFilterStatus === opt.key ? ' active' : '') + '" onclick="setSignalStatusFilter(&quot;' + opt.key + '&quot;)">' + opt.label + '</button>'
+      ).join("");
+
+      const activeScannerResetHtml = signalFilterScanner !== "ALL"
+        ? '<button type="button" class="mini-action-btn" onclick="setSignalScannerFilter(&quot;ALL&quot;)">✕ Filter: ' + signalFilterScanner + '</button>'
+        : '';
+
+      const filterBarHtml = '<div class="signal-filter-bar">' +
+        '<div class="signal-filter-chips">' + statusChipsHtml + activeScannerResetHtml + '</div>' +
+        '<div style="display:flex; gap:6px; align-items:center;">' +
+          '<button type="button" class="mini-action-btn" onclick="updateLivePercentage()">🔄 Refresh Live %</button>' +
+          '<button type="button" class="mini-action-btn" onclick="exportSignalsCsv()">📥 Export CSV</button>' +
+        '</div>' +
+      '</div>';
+
+      panel.innerHTML = kpiHtml + reportCardHtml + filterBarHtml;
+    }
+
     function selectScan(idx) {
       activeMode = "scan";
       activeIndex = idx;
@@ -5195,6 +5718,19 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
           <th>Chart</th>
           <th onclick="sortTable('liveChange')">Live % <span class="sort-arrow" id="sort-liveChange">↕</span></th>
         \`;
+      } else if (activeMode === "signals") {
+        headerRow.innerHTML = \`
+          <th style="width: 28px;">#</th>
+          <th onclick="sortTable('symbol')">Symbol <span class="sort-arrow" id="sort-symbol">↕</span></th>
+          <th onclick="sortTable('scanName')">Scanner &amp; Date <span class="sort-arrow" id="sort-scanName">↕</span></th>
+          <th onclick="sortTable('entryPrice')">Entry ₹ <span class="sort-arrow" id="sort-entryPrice">↕</span></th>
+          <th onclick="sortTable('latestPct')">Latest % <span class="sort-arrow" id="sort-latestPct">↕</span></th>
+          <th onclick="sortTable('d5Pct')">5D % <span class="sort-arrow" id="sort-d5Pct">↕</span></th>
+          <th onclick="sortTable('d10Pct')">10D % <span class="sort-arrow" id="sort-d10Pct">↕</span></th>
+          <th onclick="sortTable('d15Pct')">15D % <span class="sort-arrow" id="sort-d15Pct">↕</span></th>
+          <th onclick="sortTable('peakPct')">Peak (15D) <span class="sort-arrow" id="sort-peakPct">↕</span></th>
+          <th>Chart</th>
+        \`;
       } else {
         headerRow.innerHTML = \`
           <th style="width: 35px;">#</th>
@@ -5216,14 +5752,14 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
         sortDirection = sortDirection === "asc" ? "desc" : "asc";
       } else {
         sortColumn = column;
-        sortDirection = (column === "change" || column === "volume" || column === "price" || column === "delivery" || column === "liveChange" || column === "sinceFilter" || column === "filterDate") ? "desc" : "asc";
+        sortDirection = (column === "change" || column === "volume" || column === "price" || column === "delivery" || column === "liveChange" || column === "sinceFilter" || column === "filterDate" || column === "entryPrice" || column === "latestPct" || column === "d5Pct" || column === "d10Pct" || column === "d15Pct" || column === "peakPct") ? "desc" : "asc";
       }
       updateSortHeaders();
       renderContent();
     }
 
     function updateSortHeaders() {
-      ["symbol", "name", "filterDate", "price", "sinceFilter", "change", "volume", "delivery", "liveChange"].forEach(col => {
+      ["symbol", "name", "filterDate", "price", "sinceFilter", "change", "volume", "delivery", "liveChange", "scanName", "entryPrice", "latestPct", "d5Pct", "d10Pct", "d15Pct", "peakPct"].forEach(col => {
         const th = document.getElementById("sort-" + col);
         if (!th) return;
         const parentTh = th.parentElement;
@@ -5263,6 +5799,44 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
             _wm: wm
           };
         });
+      } else if (activeMode === "signals") {
+        let list = (signalTrackerData && Array.isArray(signalTrackerData.signals)) ? [...signalTrackerData.signals] : [];
+        if (signalFilterScanner !== "ALL") {
+          list = list.filter(sig => sig.scanName === signalFilterScanner);
+        }
+        if (signalFilterStatus === "PENDING") {
+          list = list.filter(sig => !sig.d5 || sig.d5.status !== "done");
+        } else if (signalFilterStatus === "D5") {
+          list = list.filter(sig => sig.d5 && sig.d5.status === "done");
+        } else if (signalFilterStatus === "D10") {
+          list = list.filter(sig => sig.d10 && sig.d10.status === "done");
+        } else if (signalFilterStatus === "D15") {
+          list = list.filter(sig => sig.d15 && sig.d15.status === "done");
+        } else if (signalFilterStatus === "WINNERS") {
+          list = list.filter(sig => {
+            const lm = getSignalLiveMetrics(sig);
+            const ref = (sig.d15 && sig.d15.status === "done") ? sig.d15.returnPct
+              : ((sig.d10 && sig.d10.status === "done") ? sig.d10.returnPct
+              : ((sig.d5 && sig.d5.status === "done") ? sig.d5.returnPct : lm.currentReturnPct));
+            return ref > 0;
+          });
+        } else if (signalFilterStatus === "LOSERS") {
+          list = list.filter(sig => {
+            const lm = getSignalLiveMetrics(sig);
+            const ref = (sig.d15 && sig.d15.status === "done") ? sig.d15.returnPct
+              : ((sig.d10 && sig.d10.status === "done") ? sig.d10.returnPct
+              : ((sig.d5 && sig.d5.status === "done") ? sig.d5.returnPct : lm.currentReturnPct));
+            return ref < 0;
+          });
+        }
+        return list.map(sig => ({
+          ...sig,
+          price: sig.entryPriceFormatted,
+          change: sig.entryChange,
+          volume: sig.entryVolume,
+          delivery: sig.entryDelivery,
+          _sm: getSignalLiveMetrics(sig)
+        }));
       } else {
         const scanName = scanNames[activeIndex];
         return [...(data[scanName] || [])];
@@ -5276,9 +5850,16 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
       if (activeMode !== "watchlist" && (sortColumn === "sinceFilter" || sortColumn === "filterDate")) {
         sortColumn = null;
       }
+      if (activeMode !== "signals" && ["scanName", "entryPrice", "latestPct", "d5Pct", "d10Pct", "d15Pct", "peakPct"].includes(sortColumn)) {
+        sortColumn = null;
+      }
       const tcEl = document.getElementById("tableContainer");
-      if (tcEl) tcEl.classList.toggle("watchlist-mode", activeMode === "watchlist");
+      if (tcEl) {
+        tcEl.classList.toggle("watchlist-mode", activeMode === "watchlist");
+        tcEl.classList.toggle("signals-mode", activeMode === "signals");
+      }
       renderTableHeaders();
+      renderSignalReportPanel();
       let stocks = getActiveStocksList();
       let title = "";
       let desc = "";
@@ -5330,6 +5911,11 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
             \${stocks.length > 0 ? '<button type="button" class="mini-action-btn" onclick="updateLivePercentage()">🔄 Refresh Live Movement</button>' : ''}
           \`;
         }
+      } else if (activeMode === "signals") {
+        title = "🎯 Auto-Signal Tracker";
+        const totalAll = (signalTrackerData && Array.isArray(signalTrackerData.signals)) ? signalTrackerData.signals.length : 0;
+        desc = "Auto-logged " + totalAll + " scan signals • 5D / 10D / 15D accuracy tracker";
+        if (ctxBar) ctxBar.style.display = "none";
       } else {
         const scanName = scanNames[activeIndex];
         title = scanName;
@@ -5343,7 +5929,9 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
           (s.symbol || "").toLowerCase().includes(searchQuery) ||
           (s.name || "").toLowerCase().includes(searchQuery) ||
           (s.filterName || "").toLowerCase().includes(searchQuery) ||
-          (s.sourceFilter || "").toLowerCase().includes(searchQuery)
+          (s.sourceFilter || "").toLowerCase().includes(searchQuery) ||
+          (s.scanName || "").toLowerCase().includes(searchQuery) ||
+          (s.scanDateDisplay || "").toLowerCase().includes(searchQuery)
         );
       }
 
@@ -5351,7 +5939,7 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
       if (sortColumn) {
         stocks.sort((a, b) => {
           let aVal, bVal;
-          if (sortColumn === "symbol" || sortColumn === "name") {
+          if (sortColumn === "symbol" || sortColumn === "name" || sortColumn === "scanName") {
             aVal = (a[sortColumn] || "").toLowerCase();
             bVal = (b[sortColumn] || "").toLowerCase();
             return sortDirection === "asc" ? aVal.localeCompare(bVal) : bVal.localeCompare(aVal);
@@ -5362,6 +5950,30 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
           } else if (sortColumn === "filterDate") {
             aVal = a.addedTimestamp || 0;
             bVal = b.addedTimestamp || 0;
+            return sortDirection === "asc" ? aVal - bVal : bVal - aVal;
+          } else if (sortColumn === "entryPrice") {
+            aVal = a._sm ? a._sm.entryPrice : parseNumeric(a.entryPrice);
+            bVal = b._sm ? b._sm.entryPrice : parseNumeric(b.entryPrice);
+            return sortDirection === "asc" ? aVal - bVal : bVal - aVal;
+          } else if (sortColumn === "latestPct") {
+            aVal = a._sm ? a._sm.currentReturnPct : -99999;
+            bVal = b._sm ? b._sm.currentReturnPct : -99999;
+            return sortDirection === "asc" ? aVal - bVal : bVal - aVal;
+          } else if (sortColumn === "d5Pct") {
+            aVal = (a.d5 && a.d5.status === "done") ? a.d5.returnPct : -99999;
+            bVal = (b.d5 && b.d5.status === "done") ? b.d5.returnPct : -99999;
+            return sortDirection === "asc" ? aVal - bVal : bVal - aVal;
+          } else if (sortColumn === "d10Pct") {
+            aVal = (a.d10 && a.d10.status === "done") ? a.d10.returnPct : -99999;
+            bVal = (b.d10 && b.d10.status === "done") ? b.d10.returnPct : -99999;
+            return sortDirection === "asc" ? aVal - bVal : bVal - aVal;
+          } else if (sortColumn === "d15Pct") {
+            aVal = (a.d15 && a.d15.status === "done") ? a.d15.returnPct : -99999;
+            bVal = (b.d15 && b.d15.status === "done") ? b.d15.returnPct : -99999;
+            return sortDirection === "asc" ? aVal - bVal : bVal - aVal;
+          } else if (sortColumn === "peakPct") {
+            aVal = a._sm ? a._sm.peakPct : -99999;
+            bVal = b._sm ? b._sm.peakPct : -99999;
             return sortDirection === "asc" ? aVal - bVal : bVal - aVal;
           } else if (sortColumn === "liveChange") {
             const aLive = liveQuotesMap[(a.symbol || "").toUpperCase()];
@@ -5394,6 +6006,8 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
             emptyText.innerText = "No Favourites picked yet. Click ⭐ on any stock to save it for this scan session (auto-resets on next scan).";
           } else if (activeMode === "watchlist" && !searchQuery) {
             emptyText.innerText = "Your long-term Watchlist is empty. Click 👁️ on any stock to track its filter entry date and movement % over time.";
+          } else if (activeMode === "signals" && !searchQuery) {
+            emptyText.innerText = "No signals match the selected scanner/status filter yet.";
           } else {
             emptyText.innerText = "No stocks matched your search/filter.";
           }
@@ -5455,6 +6069,64 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
         const watchOrDeleteBtnHtml = activeMode === "watchlist"
           ? \`<button type="button" class="stock-delete-btn" onclick="event.stopPropagation(); removeFromWatchlist('\${s.symbol}')" title="Delete \${s.symbol} from Watchlist">\${TRASH_SVG}</button>\`
           : \`<button type="button" class="stock-watch-btn\${watchActive ? ' active' : ''}" onclick="event.stopPropagation(); toggleWatchlist('\${s.symbol}')" title="\${watchActive ? 'In Long-Term Watchlist (Click to remove)' : 'Add to Long-Term Watchlist'}">👁️</button>\`;
+
+        if (activeMode === "signals" && s._sm) {
+          const sm = s._sm;
+          const latRet = sm.currentReturnPct || 0;
+          const latClass = (s.daysElapsed || 0) === 0 && !sm.isLive
+            ? "movement-flat"
+            : (latRet > 0.01 ? "movement-pos" : (latRet < -0.01 ? "movement-neg" : "movement-flat"));
+          const latSign = latRet > 0 ? "▲ +" : (latRet < 0 ? "▼ " : "");
+          const peakClass = sm.peakPct >= 5 ? "win" : (sm.peakPct > 0 ? "win" : "pending");
+          const peakHtml = (s.daysElapsed || 0) === 0 && !sm.isLive
+            ? '<span class="horizon-pill pending">Day 0</span>'
+            : '<div style="display:flex; flex-direction:column; align-items:flex-start; gap:2px;">' +
+                '<span class="horizon-pill ' + peakClass + '">+' + Math.max(0, sm.peakPct).toFixed(2) + '%</span>' +
+                (sm.peakPct >= 5 ? '<span class="peak-hit-badge">🔥 +5% Hit</span>' : '') +
+              '</div>';
+
+          tr.innerHTML =
+            '<td style="color:var(--text-muted); font-size:0.75rem;">' + (i + 1) + '</td>' +
+            '<td>' +
+              '<div style="display:flex; align-items:center; flex-wrap:nowrap;">' +
+                '<span class="symbol-pill" onmouseenter="onSymbolEnter(event, &quot;' + s.symbol + '&quot;)" onmouseleave="onSymbolLeave()" onclick="onSymbolClick(event, &quot;' + s.symbol + '&quot;)" title="Hover to view PineScript Chart | Click to Pin">' + s.symbol + '</span>' +
+                confluenceHtml +
+              '</div>' +
+              '<div class="stock-actions-row">' +
+                favBtnHtml +
+                watchOrDeleteBtnHtml +
+                '<button type="button" class="stock-analyze-btn" onclick="event.stopPropagation(); analyzeStockAuto(&quot;' + s.symbol + '&quot;)" title="Auto-capture & analyze ' + s.symbol + ' in Patternlytics">✨</button>' +
+                '<button type="button" class="stock-copy-btn" onclick="event.stopPropagation(); copySymbolSingle(&quot;' + s.symbol + '&quot;, this)" title="Copy NSE:' + s.symbol + ' to clipboard for TradingView">' +
+                  '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>' +
+                '</button>' +
+              '</div>' +
+            '</td>' +
+            '<td>' +
+              '<div class="filter-date-cell">' +
+                '<span class="filter-date-sub">📅 ' + (s.scanDateDisplay || s.scanDate || "-") + ' • ' + (s.daysElapsed || 0) + 'd</span>' +
+                '<div class="filter-tags"><span class="filter-tag" title="' + (s.scanName || "") + '">' + (s.scanName || "-") + '</span></div>' +
+              '</div>' +
+            '</td>' +
+            '<td class="price">₹' + (s.entryPriceFormatted || "-") + '<span class="entry-price-sub">' + (s.name || "") + '</span></td>' +
+            '<td>' +
+              '<div class="movement-pill ' + latClass + '" title="Entry: ₹' + (s.entryPriceFormatted || "-") + ' → Latest: ₹' + sm.currentPriceFormatted + (sm.isLive ? ' (Live)' : '') + '">' +
+                '<span>' + ((s.daysElapsed || 0) === 0 && !sm.isLive ? 'Day 0' : (latSign + Math.abs(latRet).toFixed(2) + '%')) + '</span>' +
+                '<span class="movement-abs-sub">₹' + sm.currentPriceFormatted + (sm.isLive ? ' LIVE' : '') + '</span>' +
+              '</div>' +
+            '</td>' +
+            '<td>' + formatHorizonCell(s.d5) + '</td>' +
+            '<td>' + formatHorizonCell(s.d10) + '</td>' +
+            '<td>' + formatHorizonCell(s.d15) + '</td>' +
+            '<td>' + peakHtml + '</td>' +
+            '<td>' +
+              '<a href="' + tvUrl + '" target="_blank" class="open-chart-btn" onclick="event.stopPropagation()" title="Open chart in TradingView">' +
+                '<svg class="tv-logo-svg" role="img" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M15.8654 8.2789c0 1.3541 -1.0978 2.4519 -2.452 2.4519 -1.354 0 -2.4519 -1.0978 -2.4519 -2.452 0 -1.354 1.0978 -2.4518 2.452 -2.4518 1.3541 0 2.4519 1.0977 2.4519 2.4519zM9.75 6H0v4.9038h4.8462v7.2692H9.75Zm8.5962 0H24l-5.1058 12.173h-5.6538z"/></svg>' +
+                '<span>TV</span>' +
+              '</a>' +
+            '</td>';
+          tbody.appendChild(tr);
+          return;
+        }
 
         let watchlistColsBeforePrice = "";
         let watchlistColsAfterPrice = "";
@@ -5616,6 +6288,9 @@ function generateDashboardHtml(results, summary, candleMap = {}) {
         }
         favourites.forEach(f => { if (f.symbol) allSyms.add(f.symbol.toUpperCase()); });
         watchlist.forEach(w => { if (w.symbol) allSyms.add(w.symbol.toUpperCase()); });
+        if (signalTrackerData && Array.isArray(signalTrackerData.signals)) {
+          signalTrackerData.signals.forEach(sig => { if (sig.symbol) allSyms.add(sig.symbol.toUpperCase()); });
+        }
 
         const symbolList = Array.from(allSyms);
         if (symbolList.length === 0) {

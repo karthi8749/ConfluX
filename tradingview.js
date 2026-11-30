@@ -9,6 +9,7 @@ const path = require("path");
 const { generateDashboardHtml } = require("./dashboard_generator");
 const { fetchAllCandles } = require("./candle_fetcher");
 const { fetchLatestDeliveryMap, attachDeliveryToResults } = require("./delivery_fetcher");
+const { getTrackedSymbolsForCandles, updateSignalTracker } = require("./signal_tracker");
 
 class TradingViewManager {
   constructor(config) {
@@ -77,19 +78,23 @@ class TradingViewManager {
       console.log(`\n  ✅ Top ${top30.length} unique stocks copied to Clipboard!`);
     } catch (_) {}
 
-    // 4. Fetch 1-year daily candles for all stocks to power your 2 PineScripts
-    console.log("[Candles] Fetching historical candlestick data for all stocks...");
+    // 4. Fetch 1-year daily candles for all current + active tracked signal stocks
+    const symbolsForCandles = getTrackedSymbolsForCandles(allUnique);
+    console.log(`[Candles] Fetching historical candlestick data for ${symbolsForCandles.length} stocks (${allUnique.length} scan + tracked signals)...`);
     let candleMap = {};
     try {
-      candleMap = await fetchAllCandles(allUnique);
+      candleMap = await fetchAllCandles(symbolsForCandles);
     } catch (e) {
       console.log("  [Candles] Notice:", e.message);
     }
 
-    // 5. Generate Interactive Visual Dashboard with PineScripts Engine
+    // 5. Auto-Log Scan Signals & Compute 5D/10D/15D Scanner Accuracy Report
     const now = new Date();
     const scanDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(now);
     const scanDateDisplay = new Intl.DateTimeFormat("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }).format(now);
+    const signalTrackerData = updateSignalTracker(results, candleMap, { scanDate, scanDateDisplay });
+
+    // 6. Generate Interactive Visual Dashboard with PineScripts Engine
     const dashboardPath = path.resolve("dashboard.html");
     const indexPath = path.resolve("index.html");
     const htmlContent = generateDashboardHtml(results, {
@@ -97,7 +102,7 @@ class TradingViewManager {
       scanId: String(now.getTime()),
       scanDate,
       scanDateDisplay
-    }, candleMap);
+    }, candleMap, signalTrackerData);
     fs.writeFileSync(dashboardPath, htmlContent, "utf-8");
     fs.writeFileSync(indexPath, htmlContent, "utf-8");
     fs.writeFileSync(path.resolve("cached_data.json"), JSON.stringify(results, null, 2), "utf-8");
