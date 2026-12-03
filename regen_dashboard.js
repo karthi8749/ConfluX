@@ -22,13 +22,25 @@ const { getTrackedSymbolsForCandles, updateSignalTracker } = require('./signal_t
   attachDeliveryToResults(data, deliveryMap);
 
   let scanTime = new Date();
-  try {
-    if (fs.existsSync('cached_data.json')) {
-      scanTime = fs.statSync('cached_data.json').mtime;
+  let scanDate = null;
+  let scanDateDisplay = null;
+  const dateMatch = html.match(/const currentScanDate = "([^"]+)";[\s\S]*?const currentScanDateDisplay = "([^"]+)";/);
+  if (dateMatch) {
+    scanDate = dateMatch[1];
+    scanDateDisplay = dateMatch[2];
+    const idMatch = html.match(/const currentScanId = "([^"]+)";/);
+    if (idMatch && /^\d+$/.test(idMatch[1])) {
+      scanTime = new Date(Number(idMatch[1]));
     }
-  } catch (_) {}
-  const scanDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(scanTime);
-  const scanDateDisplay = new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(scanTime);
+  } else {
+    try {
+      if (fs.existsSync('cached_data.json')) {
+        scanTime = fs.statSync('cached_data.json').mtime;
+      }
+    } catch (_) {}
+    scanDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(scanTime);
+    scanDateDisplay = new Intl.DateTimeFormat('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }).format(scanTime);
+  }
 
   const uniqueSyms = new Set();
   Object.values(data).forEach(arr => {

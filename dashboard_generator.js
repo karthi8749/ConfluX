@@ -241,22 +241,21 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     }
     .collapse-btn {
       background: transparent;
-      border: 1px solid var(--border);
+      border: 1px solid transparent;
       color: var(--text-muted);
       width: 28px;
       height: 28px;
-      border-radius: 6px;
+      border-radius: 7px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 0.8rem;
       transition: var(--transition);
     }
     .collapse-btn:hover {
       background: var(--hover-bg);
-      color: var(--text);
-      border-color: var(--accent);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.28);
     }
 
     .scan-list {
@@ -284,7 +283,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       box-shadow: 0 0 8px rgba(56, 189, 248, 0.5);
     }
     .scan-item {
-      padding: 10px 14px;
+      padding: 8px 10px;
       border-radius: 8px;
       background: transparent;
       border: 1px solid transparent;
@@ -292,7 +291,53 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 6px;
       transition: var(--transition);
+    }
+    .scan-item.dragging {
+      opacity: 0.45;
+      border: 1px dashed var(--accent);
+    }
+    .scan-item.drag-over {
+      border-top: 2px solid var(--accent);
+      background: var(--hover-bg);
+    }
+    .scan-drag-handle {
+      color: var(--text-muted);
+      opacity: 0;
+      font-size: 0.72rem;
+      cursor: grab;
+      flex-shrink: 0;
+      user-select: none;
+      transition: opacity 0.15s ease;
+    }
+    .scan-item:hover .scan-drag-handle,
+    .scan-list.reorder-active .scan-drag-handle {
+      opacity: 0.9;
+      color: var(--accent);
+    }
+    .sidebar-section-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 6px 3px;
+    }
+    .sidebar-reorder-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.66rem;
+      font-weight: 500;
+      padding: 2px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .sidebar-reorder-btn:hover,
+    .sidebar-reorder-btn.active {
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.3);
+      background: var(--accent-pill);
     }
     .scan-item:hover { background: var(--hover-bg); }
     .scan-item.active {
@@ -333,18 +378,23 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       opacity: 0.75;
     }
     .scan-name {
-      font-size: 0.85rem;
-      font-weight: 600;
-      max-width: 185px;
+      font-size: 0.82rem;
+      font-weight: 400;
+      max-width: 175px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      flex: 1;
+      min-width: 0;
+    }
+    .scan-item.active .scan-name {
+      font-weight: 600;
     }
     .scan-count {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       padding: 2px 7px;
       border-radius: 10px;
-      font-weight: 700;
+      font-weight: 600;
       background: var(--border);
       color: var(--text-muted);
     }
@@ -753,33 +803,41 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       font-size: 0.75rem;
     }
     .table-container.watchlist-mode .open-chart-btn {
-      padding: 4px 7px;
-      font-size: 0.71rem;
-      gap: 4px;
+      width: 28px;
+      height: 26px;
+      padding: 0;
     }
     .table-container.watchlist-mode .movement-pill {
       padding: 3px 6px;
       font-size: 0.76rem;
     }
     .company-name-cell {
-      font-weight: 500;
-      max-width: 220px;
+      font-weight: 400;
+      min-width: 245px;
+      max-width: 360px;
+      line-height: 1.3;
+    }
+    .company-title {
+      font-size: 0.77rem;
+      font-weight: 400;
+      color: var(--text);
       line-height: 1.3;
     }
     .table-container.watchlist-mode .company-name-cell {
-      max-width: 145px;
-      font-size: 0.76rem;
+      min-width: 195px;
+      max-width: 280px;
+      font-size: 0.75rem;
     }
     .tbl-pat-row {
       display: flex;
       flex-direction: column;
       gap: 2px;
-      margin-top: 5px;
+      margin-top: 4px;
     }
     .pat-text-line {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.67rem;
-      font-weight: 500;
+      font-size: 0.66rem;
+      font-weight: 400;
       line-height: 1.35;
       color: var(--text-muted);
       opacity: 0.92;
@@ -854,8 +912,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     .stock-actions-row {
       display: flex;
       align-items: center;
-      gap: 5px;
-      margin-top: 6px;
+      gap: 4px;
+      margin-top: 4px;
     }
     .stock-actions-row .stock-fav-btn,
     .stock-actions-row .stock-watch-btn,
@@ -897,15 +955,16 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
 
     .price {
       font-family: 'JetBrains Mono', monospace;
-      font-weight: 600;
-      font-size: 0.88rem;
+      font-weight: 700;
+      font-size: 0.87rem;
     }
     .volume-pill {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.82rem;
+      font-size: 0.79rem;
+      font-weight: 400;
       color: var(--vol-color);
       background: var(--vol-bg);
-      padding: 4px 8px;
+      padding: 3px 7px;
       border-radius: 4px;
       display: inline-block;
     }
@@ -940,61 +999,77 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      color: #fff;
-      background: linear-gradient(135deg, #f59e0b, #ea580c);
-      padding: 2px 7px;
-      border-radius: 6px;
+      font-weight: 800;
+      color: #f59e0b;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
       margin-left: 6px;
       letter-spacing: 0.02em;
-      box-shadow: 0 1px 4px rgba(245, 158, 11, 0.35);
+      box-shadow: none;
+    }
+    body[data-theme="light"] .confluence-badge {
+      color: #ea580c;
     }
     .filter-tags {
       display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      margin-top: 3px;
+      flex-direction: column;
+      gap: 2px;
+      margin-top: 4px;
     }
     .filter-tag {
-      font-size: 0.68rem;
-      padding: 1px 5px;
-      border-radius: 4px;
-      background: var(--border);
+      font-size: 0.69rem;
+      font-weight: 400;
+      padding: 0;
+      border-radius: 0;
+      background: transparent;
+      border: none;
       color: var(--text-muted);
+      line-height: 1.35;
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+    }
+    .filter-tag::before {
+      content: "•";
+      color: var(--accent);
+      opacity: 0.8;
+      flex-shrink: 0;
+      line-height: 1.35;
     }
 
     .open-chart-btn {
-      padding: 4px 9px;
-      font-size: 0.75rem;
+      width: 30px;
+      height: 28px;
+      padding: 0;
       background: rgba(41, 98, 255, 0.12);
       color: #38bdf8;
-      border: 1px solid rgba(41, 98, 255, 0.3);
-      border-radius: 6px;
+      border: 1px solid rgba(41, 98, 255, 0.28);
+      border-radius: 7px;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      font-weight: 700;
+      justify-content: center;
       transition: var(--transition);
       user-select: none;
-      white-space: nowrap;
     }
     
     .stock-analyze-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
+      width: 19px;
+      height: 19px;
+      border-radius: 4px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.82rem;
-      background: rgba(168, 85, 247, 0.15);
-      border: 1px solid rgba(168, 85, 247, 0.4);
+      font-size: 0.68rem;
+      background: transparent;
+      border: none;
       color: #c084fc;
+      opacity: 0.68;
       cursor: pointer;
-      margin-left: 6px;
+      margin-left: 2px;
       transition: var(--transition);
       padding: 0;
       vertical-align: middle;
@@ -1002,23 +1077,23 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       flex-shrink: 0;
     }
     .stock-analyze-btn:hover {
-      background: rgba(168, 85, 247, 0.35);
-      border-color: #a855f7;
-      box-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
-      transform: scale(1.14);
+      opacity: 1;
+      background: rgba(168, 85, 247, 0.14);
+      transform: scale(1.1);
     }
     .stock-copy-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
+      width: 19px;
+      height: 19px;
+      border-radius: 4px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: transparent;
+      border: none;
       color: #38bdf8;
+      opacity: 0.68;
       cursor: pointer;
-      margin-left: 5px;
+      margin-left: 2px;
       transition: var(--transition);
       padding: 0;
       vertical-align: middle;
@@ -1026,69 +1101,65 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       flex-shrink: 0;
     }
     .stock-copy-btn:hover {
-      background: rgba(56, 189, 248, 0.3);
-      border-color: #38bdf8;
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
-      transform: scale(1.14);
+      opacity: 1;
+      background: rgba(56, 189, 248, 0.14);
+      transform: scale(1.1);
     }
     .stock-copy-btn.copied {
-      background: rgba(16, 185, 129, 0.25);
-      border-color: #10b981;
+      opacity: 1;
+      background: rgba(16, 185, 129, 0.16);
       color: #34d399;
     }
     .stock-fav-btn, .stock-watch-btn, .stock-delete-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
+      width: 19px;
+      height: 19px;
+      border-radius: 4px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: rgba(148, 163, 184, 0.08);
-      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: transparent;
+      border: none;
       color: var(--text-muted);
+      opacity: 0.65;
       cursor: pointer;
-      margin-left: 5px;
+      margin-left: 2px;
       transition: var(--transition);
       padding: 0;
       vertical-align: middle;
       line-height: 1;
       flex-shrink: 0;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
     }
     .stock-fav-btn:hover {
-      background: rgba(250, 204, 21, 0.22);
-      border-color: #facc15;
+      opacity: 1;
+      background: rgba(250, 204, 21, 0.14);
       color: #facc15;
-      transform: scale(1.14);
+      transform: scale(1.1);
     }
     .stock-fav-btn.active {
-      background: rgba(250, 204, 21, 0.22);
-      border-color: #facc15;
+      opacity: 1;
       color: #facc15;
-      box-shadow: 0 0 8px rgba(250, 204, 21, 0.35);
+      text-shadow: 0 0 8px rgba(250, 204, 21, 0.45);
     }
     .stock-watch-btn:hover {
-      background: rgba(16, 185, 129, 0.22);
-      border-color: #10b981;
+      opacity: 1;
+      background: rgba(16, 185, 129, 0.14);
       color: #34d399;
-      transform: scale(1.14);
+      transform: scale(1.1);
     }
     .stock-watch-btn.active {
-      background: rgba(16, 185, 129, 0.22);
-      border-color: #10b981;
+      opacity: 1;
       color: #34d399;
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.35);
+      text-shadow: 0 0 8px rgba(16, 185, 129, 0.45);
     }
     .stock-delete-btn {
-      background: rgba(239, 68, 68, 0.1);
-      border-color: rgba(239, 68, 68, 0.3);
       color: #f87171;
     }
     .stock-delete-btn:hover {
-      background: rgba(239, 68, 68, 0.28);
-      border-color: #ef4444;
-      color: #fff;
-      transform: scale(1.14);
+      opacity: 1;
+      background: rgba(239, 68, 68, 0.16);
+      color: #ef4444;
+      transform: scale(1.1);
     }
 
     /* ─── FAVOURITES & WATCHLIST CONTEXT BAR & PILLS ─── */
@@ -2003,9 +2074,9 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         font-size: 0.82rem;
       }
       .open-chart-btn {
-        padding: 4px 8px;
-        font-size: 0.74rem;
-        white-space: nowrap;
+        width: 28px;
+        height: 26px;
+        padding: 0;
       }
 
       /* Floating Chart Bottom Sheet on Mobile */
@@ -2124,7 +2195,11 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         <span class="brand-text">ConfluX</span>
       </div>
       <button class="collapse-btn" onclick="toggleSidebar()" title="Collapse Sidebar for extra space">
-        ◀
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+          <path d="M9 3v18"></path>
+          <path d="m16 15-3-3 3-3"></path>
+        </svg>
       </button>
     </div>
     <div class="scan-list" id="scanList"></div>
@@ -2378,7 +2453,32 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     const currentScanId = "${scanId}";
     const currentScanDate = "${scanDate}";
     const currentScanDateDisplay = "${scanDateDisplay}";
-    const scanNames = Object.keys(data);
+    const SCAN_ORDER_STORAGE_KEY = "conflux_scan_order_v1";
+    const defaultScanNames = Object.keys(data);
+
+    function getOrderedScanNames(rawNames) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(SCAN_ORDER_STORAGE_KEY) || "null");
+        if (Array.isArray(saved) && saved.length > 0) {
+          const ordered = saved.filter(n => rawNames.includes(n));
+          rawNames.forEach(n => {
+            if (!ordered.includes(n)) ordered.push(n);
+          });
+          return ordered;
+        }
+      } catch (_) {}
+      return [...rawNames];
+    }
+
+    function saveScanOrder() {
+      try {
+        localStorage.setItem(SCAN_ORDER_STORAGE_KEY, JSON.stringify(scanNames));
+      } catch (_) {}
+    }
+
+    let scanNames = getOrderedScanNames(defaultScanNames);
+    let isScanReorderMode = false;
+    let draggedScanIndex = null;
     let activeMode = "scan";
     let signalFilterScanner = "ALL";
     let signalFilterStatus = "ALL";
@@ -4562,7 +4662,9 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       const watchCountEl = document.getElementById("hdrWatchCount");
       const sigCountEl = document.getElementById("hdrSignalCount");
 
-      const totalSigCount = (signalTrackerData && Array.isArray(signalTrackerData.signals)) ? signalTrackerData.signals.length : 0;
+      const sigList = (signalTrackerData && Array.isArray(signalTrackerData.signals)) ? signalTrackerData.signals : [];
+      const uniqueSigKeys = new Set(sigList.map(sig => (sig.scanDate || "") + "__" + (sig.symbol || "").toUpperCase()));
+      const totalSigCount = uniqueSigKeys.size;
       if (favCountEl) favCountEl.innerText = String(favourites.length);
       if (watchCountEl) watchCountEl.innerText = String(watchlist.length);
       if (sigCountEl) sigCountEl.innerText = String(totalSigCount);
@@ -5385,33 +5487,120 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       strip.style.display = "flex";
     }
 
+    function toggleScanReorderMode() {
+      isScanReorderMode = !isScanReorderMode;
+      renderSidebar();
+      if (isScanReorderMode) {
+        showToast("⇅ Drag filters using the ⋮⋮ dots to reorder");
+      }
+    }
+
+    function resetScanOrder() {
+      const activeName = scanNames[activeIndex];
+      scanNames = [...defaultScanNames];
+      try { localStorage.removeItem(SCAN_ORDER_STORAGE_KEY); } catch (_) {}
+      if (activeMode === "scan" && activeName) {
+        const newIdx = scanNames.indexOf(activeName);
+        if (newIdx >= 0) activeIndex = newIdx;
+      }
+      renderSidebar();
+      showToast("↺ Filter order reset to default");
+    }
+
+    function moveScanOrder(idx, delta) {
+      const targetIdx = idx + delta;
+      if (targetIdx < 0 || targetIdx >= scanNames.length) return;
+      const activeName = scanNames[activeIndex];
+      const moved = scanNames.splice(idx, 1)[0];
+      scanNames.splice(targetIdx, 0, moved);
+      saveScanOrder();
+      if (activeMode === "scan" && activeName) {
+        const newIdx = scanNames.indexOf(activeName);
+        if (newIdx >= 0) activeIndex = newIdx;
+      }
+      renderSidebar();
+    }
+
+    function reorderScanTo(fromIdx, toIdx) {
+      if (fromIdx === null || toIdx === null || fromIdx === toIdx) return;
+      if (fromIdx < 0 || fromIdx >= scanNames.length || toIdx < 0 || toIdx >= scanNames.length) return;
+      const activeName = scanNames[activeIndex];
+      const moved = scanNames.splice(fromIdx, 1)[0];
+      scanNames.splice(toIdx, 0, moved);
+      saveScanOrder();
+      if (activeMode === "scan" && activeName) {
+        const newIdx = scanNames.indexOf(activeName);
+        if (newIdx >= 0) activeIndex = newIdx;
+      }
+      renderSidebar();
+    }
+
     // ── Sidebar Render ───────────────────────────────────────
     function renderSidebar() {
       updateHeaderQuickLists();
       const container = document.getElementById("scanList");
       container.innerHTML = "";
+      container.classList.toggle("reorder-active", isScanReorderMode);
 
       // 1. Confluence Tab (Always First)
       const confDiv = document.createElement("div");
       confDiv.className = "scan-item confluence-special" + (activeMode === "confluence" ? " active" : "");
       confDiv.onclick = () => selectConfluence();
-      confDiv.innerHTML = \`
-        <span class="scan-name" style="font-weight:700; color:var(--accent);">Confluence Strong</span>
-        <span class="scan-count" style="background:linear-gradient(135deg, #f59e0b, #ef4444); color:#fff;">\${confluenceStocks.length}</span>
-      \`;
+      confDiv.innerHTML =
+        '<span class="scan-name" style="font-weight:600; color:var(--accent);">Confluence Strong</span>' +
+        '<span class="scan-count" style="background:linear-gradient(135deg, #f59e0b, #ef4444); color:#fff;">' + confluenceStocks.length + '</span>';
       container.appendChild(confDiv);
 
-      // 2. Individual Scans
+      // Section Header with Reorder Controls
+      let hasCustomOrder = false;
+      try { hasCustomOrder = Boolean(localStorage.getItem(SCAN_ORDER_STORAGE_KEY)); } catch (_) {}
+      const secRow = document.createElement("div");
+      secRow.className = "sidebar-section-row";
+      secRow.innerHTML =
+        '<span class="sidebar-section-label" style="padding:0;">Filters (' + scanNames.length + ')</span>' +
+        '<div style="display:flex; align-items:center; gap:4px;">' +
+          (hasCustomOrder ? '<button type="button" class="sidebar-reorder-btn" onclick="resetScanOrder()" title="Reset to default filter order">↺</button>' : '') +
+          '<button type="button" class="sidebar-reorder-btn' + (isScanReorderMode ? ' active' : '') + '" onclick="toggleScanReorderMode()" title="Reorder filters in UI">' + (isScanReorderMode ? '✓ Done' : '⇅ Order') + '</button>' +
+        '</div>';
+      container.appendChild(secRow);
+
+      // 2. Individual Scans (Draggable + Arrow Reorderable)
       scanNames.forEach((name, idx) => {
         const stocks = data[name] || [];
         const count = stocks.length;
         const div = document.createElement("div");
         div.className = "scan-item" + (activeMode === "scan" && idx === activeIndex ? " active" : "") + (count > 0 ? " has-stocks" : "");
+        div.draggable = true;
         div.onclick = () => selectScan(idx);
-        div.innerHTML = \`
-          <span class="scan-name" title="\${name}">\${name}</span>
-          <span class="scan-count">\${count}</span>
-        \`;
+        div.ondragstart = (e) => {
+          draggedScanIndex = idx;
+          div.classList.add("dragging");
+          if (e.dataTransfer) e.dataTransfer.effectAllowed = "move";
+        };
+        div.ondragover = (e) => {
+          e.preventDefault();
+          if (draggedScanIndex !== null && draggedScanIndex !== idx) {
+            div.classList.add("drag-over");
+          }
+        };
+        div.ondragleave = () => div.classList.remove("drag-over");
+        div.ondrop = (e) => {
+          e.preventDefault();
+          div.classList.remove("drag-over");
+          if (draggedScanIndex !== null && draggedScanIndex !== idx) {
+            reorderScanTo(draggedScanIndex, idx);
+          }
+        };
+        div.ondragend = () => {
+          draggedScanIndex = null;
+          document.querySelectorAll(".scan-item").forEach(el => el.classList.remove("dragging", "drag-over"));
+        };
+
+        const safeTitle = String(name).replace(/"/g, "&quot;");
+        div.innerHTML =
+          '<span class="scan-drag-handle" title="Drag to reorder">⋮⋮</span>' +
+          '<span class="scan-name" title="' + safeTitle + '">' + name + '</span>' +
+          '<span class="scan-count">' + count + '</span>';
         container.appendChild(div);
       });
     }
@@ -5715,7 +5904,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           <th onclick="sortTable('change')">Chg % <span class="sort-arrow" id="sort-change">↕</span></th>
           <th onclick="sortTable('volume')">Volume <span class="sort-arrow" id="sort-volume">↕</span></th>
           <th onclick="sortTable('delivery')">Deliv % <span class="sort-arrow" id="sort-delivery">↕</span></th>
-          <th>Chart</th>
+          <th style="width: 40px; text-align: center;">TV</th>
           <th onclick="sortTable('liveChange')">Live % <span class="sort-arrow" id="sort-liveChange">↕</span></th>
         \`;
       } else if (activeMode === "signals") {
@@ -5729,7 +5918,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           <th onclick="sortTable('d10Pct')">10D % <span class="sort-arrow" id="sort-d10Pct">↕</span></th>
           <th onclick="sortTable('d15Pct')">15D % <span class="sort-arrow" id="sort-d15Pct">↕</span></th>
           <th onclick="sortTable('peakPct')">Peak (15D) <span class="sort-arrow" id="sort-peakPct">↕</span></th>
-          <th>Chart</th>
+          <th style="width: 40px; text-align: center;">TV</th>
         \`;
       } else {
         headerRow.innerHTML = \`
@@ -5740,7 +5929,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           <th onclick="sortTable('change')">Change % <span class="sort-arrow" id="sort-change">↕</span></th>
           <th onclick="sortTable('volume')">Volume <span class="sort-arrow" id="sort-volume">↕</span></th>
           <th onclick="sortTable('delivery')">Delivery % <span class="sort-arrow" id="sort-delivery">↕</span></th>
-          <th>Your TradingView</th>
+          <th style="width: 40px; text-align: center;">TV</th>
           <th onclick="sortTable('liveChange')">Live % Change <span class="sort-arrow" id="sort-liveChange">↕</span></th>
         \`;
       }
@@ -5779,13 +5968,97 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       return parseFloat(str) || 0;
     }
 
+    function getActiveNseTradingDateIst() {
+      const now = new Date();
+      const fmt = new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Kolkata",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      });
+      const parts = {};
+      fmt.formatToParts(now).forEach(p => { parts[p.type] = p.value; });
+      const hh = parseInt(parts.hour, 10) || 0;
+      const mm = parseInt(parts.minute, 10) || 0;
+      const d = new Date(Date.UTC(parseInt(parts.year, 10), parseInt(parts.month, 10) - 1, parseInt(parts.day, 10)));
+      const dayOfWeek = d.getUTCDay(); // 0=Sun, 6=Sat
+
+      if (dayOfWeek === 6) {
+        d.setUTCDate(d.getUTCDate() - 1);
+      } else if (dayOfWeek === 0) {
+        d.setUTCDate(d.getUTCDate() - 2);
+      } else if (hh < 9 || (hh === 9 && mm < 15)) {
+        d.setUTCDate(d.getUTCDate() - (dayOfWeek === 1 ? 3 : 1));
+      }
+      return d.toISOString().split("T")[0];
+    }
+
+    function applyLiveCandleUpdate(symbol, quote) {
+      const sym = (symbol || "").toUpperCase();
+      if (!sym || !quote) return;
+      const o = Number(quote.open);
+      const h = Number(quote.high);
+      const l = Number(quote.low);
+      const c = Number(quote.price);
+      const v = Number(quote.volume) || 0;
+      if (!(o > 0 && h > 0 && l > 0 && c > 0)) return;
+
+      const candles = getCandlesForSymbol(sym);
+      const liveDate = getActiveNseTradingDateIst();
+      const last = candles[candles.length - 1];
+      const sameOhlc = last &&
+        Math.abs(last.open - o) <= 0.02 &&
+        Math.abs(last.high - h) <= 0.02 &&
+        Math.abs(last.low - l) <= 0.02 &&
+        Math.abs(last.close - c) <= 0.02;
+
+      if (sameOhlc) {
+        if (v > 0) last.volume = v;
+      } else if (last && last.time === liveDate) {
+        last.open = Math.round(o * 100) / 100;
+        last.high = Math.round(h * 100) / 100;
+        last.low = Math.round(l * 100) / 100;
+        last.close = Math.round(c * 100) / 100;
+        if (v > 0) last.volume = v;
+      } else if (!last || liveDate > last.time) {
+        candles.push({
+          time: liveDate,
+          open: Math.round(o * 100) / 100,
+          high: Math.round(h * 100) / 100,
+          low: Math.round(l * 100) / 100,
+          close: Math.round(c * 100) / 100,
+          volume: v
+        });
+      }
+
+      delete patternCache[sym];
+    }
+
+    function applyLiveQuoteToStockRow(s) {
+      if (!s || !s.symbol) return s;
+      const lq = liveQuotesMap[s.symbol.toUpperCase()];
+      if (!lq || typeof lq.price !== "number" || lq.price <= 0) return s;
+      return {
+        ...s,
+        _scanPrice: s.price,
+        price: formatInrNum(lq.price),
+        change: typeof lq.change === "number" ? ((lq.change >= 0 ? "+" : "") + lq.change.toFixed(2) + "%") : s.change,
+        volume: lq.volume ? formatInrNum(lq.volume) : s.volume
+      };
+    }
+
     function getActiveStocksList() {
       if (activeMode === "confluence") {
-        return [...confluenceStocks];
+        return confluenceStocks.map(applyLiveQuoteToStockRow);
       } else if (activeMode === "favourites") {
         return favourites.map(f => {
           const liveScan = confluenceMap[f.symbol];
-          return liveScan ? { ...f, ...liveScan, sourceFilter: f.sourceFilter, matchedFilters: f.matchedFilters } : { ...f };
+          const merged = liveScan ? { ...f, ...liveScan, sourceFilter: f.sourceFilter, matchedFilters: f.matchedFilters } : { ...f };
+          return applyLiveQuoteToStockRow(merged);
         });
       } else if (activeMode === "watchlist") {
         return watchlist.map(w => {
@@ -5829,7 +6102,25 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
             return ref < 0;
           });
         }
-        return list.map(sig => ({
+        // Deduplicate by (scanDate, symbol) so the same stock never repeats twice on the same date
+        const dedupedMap = new Map();
+        list.forEach(sig => {
+          const sym = (sig.symbol || "").toUpperCase();
+          const key = (sig.scanDate || "") + "__" + sym;
+          if (!dedupedMap.has(key)) {
+            dedupedMap.set(key, {
+              ...sig,
+              matchedScanners: sig.scanName ? [sig.scanName] : []
+            });
+          } else {
+            const existing = dedupedMap.get(key);
+            if (sig.scanName && !existing.matchedScanners.includes(sig.scanName)) {
+              existing.matchedScanners.push(sig.scanName);
+            }
+          }
+        });
+
+        return Array.from(dedupedMap.values()).map(sig => ({
           ...sig,
           price: sig.entryPriceFormatted,
           change: sig.entryChange,
@@ -5839,7 +6130,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         }));
       } else {
         const scanName = scanNames[activeIndex];
-        return [...(data[scanName] || [])];
+        return (data[scanName] || []).map(applyLiveQuoteToStockRow);
       }
     }
 
@@ -6084,30 +6375,35 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
                 '<span class="horizon-pill ' + peakClass + '">+' + Math.max(0, sm.peakPct).toFixed(2) + '%</span>' +
                 (sm.peakPct >= 5 ? '<span class="peak-hit-badge">🔥 +5% Hit</span>' : '') +
               '</div>';
+          const sigScanners = (s.matchedScanners && s.matchedScanners.length) ? s.matchedScanners : [s.scanName || "-"];
+          const sigBadgeHtml = sigScanners.length > 1
+            ? '<span class="confluence-badge" title="Matched in: ' + sigScanners.join(', ') + '">' + sigScanners.length + 'x</span>'
+            : confluenceHtml;
+          const sigScannerBullets = sigScanners.map(fn => '<span class="filter-tag" title="' + fn + '">' + fn + '</span>').join('');
 
           tr.innerHTML =
-            '<td style="color:var(--text-muted); font-size:0.75rem;">' + (i + 1) + '</td>' +
+            '<td style="color:var(--text-muted); font-size:0.74rem;">' + (i + 1) + '</td>' +
             '<td>' +
               '<div style="display:flex; align-items:center; flex-wrap:nowrap;">' +
                 '<span class="symbol-pill" onmouseenter="onSymbolEnter(event, &quot;' + s.symbol + '&quot;)" onmouseleave="onSymbolLeave()" onclick="onSymbolClick(event, &quot;' + s.symbol + '&quot;)" title="Hover to view PineScript Chart | Click to Pin">' + s.symbol + '</span>' +
-                confluenceHtml +
+                sigBadgeHtml +
               '</div>' +
               '<div class="stock-actions-row">' +
                 favBtnHtml +
                 watchOrDeleteBtnHtml +
                 '<button type="button" class="stock-analyze-btn" onclick="event.stopPropagation(); analyzeStockAuto(&quot;' + s.symbol + '&quot;)" title="Auto-capture & analyze ' + s.symbol + ' in Patternlytics">✨</button>' +
                 '<button type="button" class="stock-copy-btn" onclick="event.stopPropagation(); copySymbolSingle(&quot;' + s.symbol + '&quot;, this)" title="Copy NSE:' + s.symbol + ' to clipboard for TradingView">' +
-                  '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>' +
+                  '<svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>' +
                 '</button>' +
               '</div>' +
             '</td>' +
             '<td>' +
               '<div class="filter-date-cell">' +
                 '<span class="filter-date-sub">📅 ' + (s.scanDateDisplay || s.scanDate || "-") + ' • ' + (s.daysElapsed || 0) + 'd</span>' +
-                '<div class="filter-tags"><span class="filter-tag" title="' + (s.scanName || "") + '">' + (s.scanName || "-") + '</span></div>' +
+                '<div class="filter-tags">' + sigScannerBullets + '</div>' +
               '</div>' +
             '</td>' +
-            '<td class="price">₹' + (s.entryPriceFormatted || "-") + '<span class="entry-price-sub">' + (s.name || "") + '</span></td>' +
+            '<td class="price">₹' + (s.entryPriceFormatted || "-") + '<span class="entry-price-sub" style="font-weight:400;">' + (s.name || "") + '</span></td>' +
             '<td>' +
               '<div class="movement-pill ' + latClass + '" title="Entry: ₹' + (s.entryPriceFormatted || "-") + ' → Latest: ₹' + sm.currentPriceFormatted + (sm.isLive ? ' (Live)' : '') + '">' +
                 '<span>' + ((s.daysElapsed || 0) === 0 && !sm.isLive ? 'Day 0' : (latSign + Math.abs(latRet).toFixed(2) + '%')) + '</span>' +
@@ -6118,10 +6414,9 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
             '<td>' + formatHorizonCell(s.d10) + '</td>' +
             '<td>' + formatHorizonCell(s.d15) + '</td>' +
             '<td>' + peakHtml + '</td>' +
-            '<td>' +
-              '<a href="' + tvUrl + '" target="_blank" class="open-chart-btn" onclick="event.stopPropagation()" title="Open chart in TradingView">' +
-                '<svg class="tv-logo-svg" role="img" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M15.8654 8.2789c0 1.3541 -1.0978 2.4519 -2.452 2.4519 -1.354 0 -2.4519 -1.0978 -2.4519 -2.452 0 -1.354 1.0978 -2.4518 2.452 -2.4518 1.3541 0 2.4519 1.0977 2.4519 2.4519zM9.75 6H0v4.9038h4.8462v7.2692H9.75Zm8.5962 0H24l-5.1058 12.173h-5.6538z"/></svg>' +
-                '<span>TV</span>' +
+            '<td style="text-align:center;">' +
+              '<a href="' + tvUrl + '" target="_blank" class="open-chart-btn" onclick="event.stopPropagation()" title="Open ' + s.symbol + ' in TradingView">' +
+                '<svg class="tv-logo-svg" role="img" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M15.8654 8.2789c0 1.3541 -1.0978 2.4519 -2.452 2.4519 -1.354 0 -2.4519 -1.0978 -2.4519 -2.452 0 -1.354 1.0978 -2.4518 2.452 -2.4518 1.3541 0 2.4519 1.0977 2.4519 2.4519zM9.75 6H0v4.9038h4.8462v7.2692H9.75Zm8.5962 0H24l-5.1058 12.173h-5.6538z"/></svg>' +
               '</a>' +
             '</td>';
           tbody.appendChild(tr);
@@ -6135,8 +6430,10 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         if (activeMode === "watchlist" && s._wm) {
           const wm = s._wm;
           const rawFilters = (s.matchedFilters && s.matchedFilters.length) ? s.matchedFilters : [s.filterName || "Scan"];
-          const uniqueFilters = [...new Set(s.filterName ? [s.filterName, ...rawFilters] : rawFilters)];
-          const normalFilterTagsHtml = uniqueFilters.slice(0, 4).map(f => \`<span class="filter-tag" title="\${f}">\${f}</span>\`).join('');
+          const combinedFilters = [...new Set(s.filterName ? [s.filterName, ...rawFilters] : rawFilters)];
+          const cleanedFilters = combinedFilters.filter(f => !String(f).toLowerCase().startsWith("confluence ("));
+          const uniqueFilters = cleanedFilters.length > 0 ? cleanedFilters : combinedFilters;
+          const normalFilterTagsHtml = uniqueFilters.slice(0, 5).map(f => \`<span class="filter-tag" title="\${f}">\${f}</span>\`).join('');
 
           watchlistColsBeforePrice = \`
             <td>
@@ -6196,7 +6493,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
               \${watchOrDeleteBtnHtml}
               <button type="button" class="stock-analyze-btn" onclick="event.stopPropagation(); analyzeStockAuto('\${s.symbol}')" title="Auto-capture & analyze \${s.symbol} in Patternlytics">✨</button>
               <button type="button" class="stock-copy-btn" onclick="event.stopPropagation(); copySymbolSingle('\${s.symbol}', this)" title="Copy NSE:\${s.symbol} to clipboard for TradingView">
-                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                 </svg>
@@ -6205,21 +6502,20 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
             \${extraTags}
           </td>
           <td class="company-name-cell">
-            <div title="\${s.name}">\${s.name}</div>
+            <div class="company-title" title="\${s.name}">\${s.name}</div>
             \${rowPatternsHtml}
           </td>
           \${watchlistColsBeforePrice}
-          <td class="price">₹\${s.price || "-"}\${priceSubHtml}</td>
+          <td class="price"\${s._scanPrice && s._scanPrice !== s.price ? \` title="Scan LTP: ₹\${s._scanPrice}"\` : ''}>₹\${s.price || "-"}\${priceSubHtml}</td>
           \${watchlistColsAfterPrice}
           <td class="\${changeClass}">\${s.change || "-"}</td>
           <td><span class="volume-pill">\${s.volume || "-"}</span></td>
           <td><span class="delivery-pill \${delivClass}" title="Delivery %: \${s.delivery || 'N/A'}">\${s.delivery || "-"}</span></td>
-          <td>
-            <a href="\${tvUrl}" target="_blank" class="open-chart-btn" onclick="event.stopPropagation()" title="Open chart in TradingView">
-              <svg class="tv-logo-svg" role="img" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <td style="text-align:center;">
+            <a href="\${tvUrl}" target="_blank" class="open-chart-btn" onclick="event.stopPropagation()" title="Open \${s.symbol} chart in TradingView">
+              <svg class="tv-logo-svg" role="img" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                 <path d="M15.8654 8.2789c0 1.3541 -1.0978 2.4519 -2.452 2.4519 -1.354 0 -2.4519 -1.0978 -2.4519 -2.452 0 -1.354 1.0978 -2.4518 2.452 -2.4518 1.3541 0 2.4519 1.0977 2.4519 2.4519zM9.75 6H0v4.9038h4.8462v7.2692H9.75Zm8.5962 0H24l-5.1058 12.173h-5.6538z"/>
               </svg>
-              <span>TradingView</span>
             </a>
           </td>
           <td>\${liveHtml}</td>
@@ -6304,22 +6600,29 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           headers: { "Content-Type": "text/plain" },
           body: JSON.stringify({
             symbols: { tickers: nseTickers },
-            columns: ["close", "change", "change_abs", "volume"]
+            columns: ["open", "high", "low", "close", "change", "change_abs", "volume"]
           })
         });
 
         const json = await res.json();
         let updatedCount = 0;
+        const touchedSymbols = [];
         if (json && json.data) {
           json.data.forEach(item => {
             const clean = item.s.replace(/^NSE:/, "").replace(/^BSE:/, "");
-            liveQuotesMap[clean] = {
-              price: item.d[0],
-              change: item.d[1],
-              changeAbs: item.d[2],
-              volume: item.d[3],
+            const quoteObj = {
+              open: item.d[0],
+              high: item.d[1],
+              low: item.d[2],
+              price: item.d[3],
+              change: item.d[4],
+              changeAbs: item.d[5],
+              volume: item.d[6],
               updatedAt: new Date().toLocaleTimeString("en-IN")
             };
+            liveQuotesMap[clean] = quoteObj;
+            applyLiveCandleUpdate(clean, quoteObj);
+            touchedSymbols.push(clean);
             updatedCount++;
           });
         }
@@ -6334,20 +6637,26 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
               headers: { "Content-Type": "text/plain" },
               body: JSON.stringify({
                 symbols: { tickers: bseTickers },
-                columns: ["close", "change", "change_abs", "volume"]
+                columns: ["open", "high", "low", "close", "change", "change_abs", "volume"]
               })
             });
             const bseJson = await bseRes.json();
             if (bseJson && bseJson.data) {
               bseJson.data.forEach(item => {
                 const clean = item.s.replace(/^NSE:/, "").replace(/^BSE:/, "");
-                liveQuotesMap[clean] = {
-                  price: item.d[0],
-                  change: item.d[1],
-                  changeAbs: item.d[2],
-                  volume: item.d[3],
+                const quoteObj = {
+                  open: item.d[0],
+                  high: item.d[1],
+                  low: item.d[2],
+                  price: item.d[3],
+                  change: item.d[4],
+                  changeAbs: item.d[5],
+                  volume: item.d[6],
                   updatedAt: new Date().toLocaleTimeString("en-IN")
                 };
+                liveQuotesMap[clean] = quoteObj;
+                applyLiveCandleUpdate(clean, quoteObj);
+                touchedSymbols.push(clean);
                 updatedCount++;
               });
             }
@@ -6379,7 +6688,11 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         }
 
         renderContent();
-        if (!silent) showToast("⚡ Live % updated for " + updatedCount + " stocks!");
+        const hoverCardEl = document.getElementById("hoverCard");
+        if (hoverCardEl && hoverCardEl.classList.contains("visible") && currentHoverSymbol) {
+          renderActiveChart(currentHoverSymbol);
+        }
+        if (!silent) showToast("⚡ Live price & candlestick patterns updated for " + updatedCount + " stocks!");
       } catch (err) {
         console.error("Live update error:", err);
         if (!silent) showToast("⚠️ Could not fetch live quotes. Check connection.");
@@ -6393,9 +6706,9 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       const stocks = getActiveStocksList();
       if (stocks.length === 0) return;
 
-      const tvFormatted = stocks.map(s => "NSE:" + s.symbol).join(", ");
-      navigator.clipboard.writeText(tvFormatted).then(() => {
-        showToast(\`Copied \${stocks.length} stocks for TradingView!\`);
+      const uniqueSyms = [...new Set(stocks.map(s => "NSE:" + s.symbol))];
+      navigator.clipboard.writeText(uniqueSyms.join(", ")).then(() => {
+        showToast(\`Copied \${uniqueSyms.length} stocks for TradingView!\`);
       });
     }
 
@@ -6425,6 +6738,10 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         showToast(\`Copied Top \${top30.length} stocks!\`);
       });
     }
+
+    Object.entries(liveQuotesMap).forEach(([sym, quote]) => {
+      applyLiveCandleUpdate(sym, quote);
+    });
 
     initTheme();
     renderSidebar();
