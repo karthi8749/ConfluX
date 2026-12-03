@@ -2,293 +2,519 @@
   "Sniper OB Retest Bounce Scanner": [],
   "Inst.Dynamic OB Retest Scan": [
     {
-      "symbol": "TRENT",
-      "name": "Trent Limited",
-      "price": "3,450",
-      "change": "3.76%",
-      "volume": "24,59,615",
-      "delivery": "39.8%"
+      "symbol": "FORTIS",
+      "name": "Fortis Healthcare Limited",
+      "price": "872.75",
+      "change": "8.28%",
+      "volume": "72,64,641",
+      "delivery": "32.8%"
+    },
+    {
+      "symbol": "MAXHEALTH",
+      "name": "Max Healthcare Institute Ltd",
+      "price": "1,110",
+      "change": "5.92%",
+      "volume": "37,62,107",
+      "delivery": "30.8%"
+    },
+    {
+      "symbol": "BIOCON",
+      "name": "Biocon Limited",
+      "price": "378.8",
+      "change": "3.71%",
+      "volume": "58,02,539",
+      "delivery": "40.1%"
+    },
+    {
+      "symbol": "AUROPHARMA",
+      "name": "Aurobindo Pharma Limited",
+      "price": "1,878.4",
+      "change": "2.64%",
+      "volume": "19,46,213",
+      "delivery": "57.0%"
     },
     {
       "symbol": "POLICYBZR",
       "name": "PB Fintech Ltd",
-      "price": "1,200.7",
-      "change": "0.9%",
-      "volume": "24,74,338",
-      "delivery": "48.8%"
+      "price": "1,205",
+      "change": "0.36%",
+      "volume": "25,57,169",
+      "delivery": "20.5%"
     }
   ],
-  "Inst. Entry AG 2": [],
-  "Inst. Entry AG 4": [
+  "Inst. Entry AG 2": [
     {
-      "symbol": "IPCALAB",
-      "name": "Ipca Laboratories Limited",
-      "price": "1,820.1",
-      "change": "4.96%",
-      "volume": "9,93,306",
-      "delivery": "54.0%"
-    }
-  ],
-  "Cup and Handle": [
-    {
-      "symbol": "SIEMENS",
-      "name": "Siemens Limited",
-      "price": "3,749.5",
-      "change": "1.1%",
-      "volume": "3,32,109",
-      "delivery": "18.5%"
-    },
-    {
-      "symbol": "BHEL",
-      "name": "Bharat Heavy Electricals Limited",
-      "price": "446.5",
-      "change": "0.03%",
-      "volume": "97,95,759",
-      "delivery": "48.4%"
-    },
-    {
-      "symbol": "TATACAP",
-      "name": "Tata Capital Ltd",
-      "price": "341",
-      "change": "-0.26%",
-      "volume": "21,81,587",
-      "delivery": "60.1%"
-    }
-  ],
-  "EMA9/21 - InvertedHammer": [],
-  "EMA9/21 - Hammer": [],
-  "EMA9/21 - MARUBOZU": [],
-  "EMA50 - hammer pattern": [],
-  "EMA50 Pullback Zone - Green Candle": [
-    {
-      "symbol": "ZYDUSLIFE",
-      "name": "Zydus Lifesciences Ltd",
-      "price": "1,199",
-      "change": "0.3%",
-      "volume": "5,38,602",
-      "delivery": "53.8%"
-    },
-    {
-      "symbol": "TATACAP",
-      "name": "Tata Capital Ltd",
-      "price": "341",
-      "change": "-0.26%",
-      "volume": "21,81,587",
-      "delivery": "60.1%"
-    }
-  ],
-  "Updated Swing Trading": [
-    {
-      "symbol": "SIEMENS",
-      "name": "Siemens Limited",
-      "price": "3,749.5",
-      "change": "1.1%",
-      "volume": "3,32,109",
-      "delivery": "18.5%"
-    },
-    {
-      "symbol": "EICHERMOT",
-      "name": "Eicher Motors Limited",
-      "price": "8,100",
-      "change": "0.37%",
-      "volume": "7,23,174",
-      "delivery": "52.2%"
-    },
-    {
-      "symbol": "PHOENIXLTD",
-      "name": "The Phoenix Mills Limited",
-      "price": "2,255",
-      "change": "0.34%",
-      "volume": "6,38,585",
-      "delivery": "57.3%"
-    },
-    {
-      "symbol": "BHEL",
-      "name": "Bharat Heavy Electricals Limited",
-      "price": "446.5",
-      "change": "0.03%",
-      "volume": "97,95,759",
-      "delivery": "48.4%"
-    },
-    {
-      "symbol": "APOLLOHOSP",
-      "name": "Apollo Hospitals Enterprise Limited",
-      "price": "9,108",
-      "change": "-0.02%",
-      "volume": "4,64,191",
-      "delivery": "63.1%"
-    },
-    {
-      "symbol": "GODREJCP",
-      "name": "Godrej Consumer Products Limited",
-      "price": "934",
-      "change": "-0.04%",
-      "volume": "12,60,909",
-      "delivery": "60.5%"
-    },
-    {
-      "symbol": "PIDILITIND",
-      "name": "Pidilite Industries Limited",
-      "price": "1,591.5",
-      "change": "-0.54%",
-      "volume": "7,17,381",
-      "delivery": "61.1%"
-    },
-    {
-      "symbol": "NTPC",
-      "name": "Ntpc Limited",
-      "price": "325",
-      "change": "-0.72%",
-      "volume": "1,19,05,528",
-      "delivery": "65.5%"
-    },
-    {
-      "symbol": "JKCEMENT",
-      "name": "Jk Cement Limited",
-      "price": "5,449",
-      "change": "-0.76%",
-      "volume": "51,052",
-      "delivery": "78.8%"
-    },
-    {
-      "symbol": "SUNPHARMA",
-      "name": "Sun Pharmaceuticals Industries Limited",
-      "price": "1,895.5",
-      "change": "-0.94%",
-      "volume": "20,38,656",
-      "delivery": "67.0%"
-    },
-    {
-      "symbol": "UNITDSPR",
-      "name": "United Spirits Ltd",
-      "price": "1,449.5",
-      "change": "-1.06%",
-      "volume": "4,74,885",
-      "delivery": "61.2%"
-    },
-    {
-      "symbol": "ENDURANCE",
-      "name": "Endurance Technologies Limited",
-      "price": "2,576.3",
-      "change": "-1.22%",
-      "volume": "1,22,971",
-      "delivery": "66.2%"
+      "symbol": "FORTIS",
+      "name": "Fortis Healthcare Limited",
+      "price": "872.75",
+      "change": "8.28%",
+      "volume": "72,64,641",
+      "delivery": "32.8%"
     },
     {
       "symbol": "CIPLA",
       "name": "Cipla Limited",
-      "price": "1,433.2",
-      "change": "-1.54%",
-      "volume": "18,55,293",
-      "delivery": "68.0%"
+      "price": "1,464",
+      "change": "2.15%",
+      "volume": "45,44,629",
+      "delivery": "64.6%"
+    }
+  ],
+  "Inst. Entry AG 4": [],
+  "Cup and Handle": [
+    {
+      "symbol": "TATACOMM",
+      "name": "Tata Communications Limited",
+      "price": "1,745.2",
+      "change": "1.38%",
+      "volume": "3,37,122",
+      "delivery": "53.2%"
     },
     {
-      "symbol": "ULTRACEMCO",
-      "name": "Ultratech Cement Limited",
-      "price": "12,400",
-      "change": "-1.63%",
-      "volume": "3,22,575",
-      "delivery": "66.3%"
+      "symbol": "SOLARINDS",
+      "name": "Solar Industries India Limited",
+      "price": "20,550",
+      "change": "1.23%",
+      "volume": "1,43,393",
+      "delivery": "48.3%"
     },
     {
-      "symbol": "SHREECEM",
-      "name": "Shree Cements Limited",
-      "price": "25,040",
-      "change": "-1.65%",
-      "volume": "19,900",
-      "delivery": "45.5%"
+      "symbol": "TATACAP",
+      "name": "Tata Capital Ltd",
+      "price": "342.15",
+      "change": "0.34%",
+      "volume": "15,14,115",
+      "delivery": "69.8%"
+    }
+  ],
+  "EMA9/21 - InvertedHammer": [],
+  "EMA9/21 - Hammer": [
+    {
+      "symbol": "UPL",
+      "name": "Upl Limited",
+      "price": "566.95",
+      "change": "1.4%",
+      "volume": "26,47,455",
+      "delivery": "36.8%"
     },
     {
-      "symbol": "UNIONBANK",
-      "name": "Union Bank Of India Ltd",
-      "price": "212.15",
-      "change": "-1.71%",
-      "volume": "1,24,87,679",
-      "delivery": "54.0%"
+      "symbol": "BERGEPAINT",
+      "name": "Berger Paints (i) Limited",
+      "price": "481",
+      "change": "0.59%",
+      "volume": "5,04,943",
+      "delivery": "59.9%"
+    }
+  ],
+  "EMA9/21 - MARUBOZU": [
+    {
+      "symbol": "MAXHEALTH",
+      "name": "Max Healthcare Institute Ltd",
+      "price": "1,110",
+      "change": "5.92%",
+      "volume": "37,62,107",
+      "delivery": "30.8%"
     },
     {
-      "symbol": "LODHA",
-      "name": "Lodha Developers Ltd",
-      "price": "1,248.4",
-      "change": "-1.77%",
-      "volume": "26,46,553",
-      "delivery": "38.8%"
+      "symbol": "DRREDDY",
+      "name": "Dr. Reddy's Laboratories Limited",
+      "price": "1,405",
+      "change": "2.87%",
+      "volume": "25,38,489",
+      "delivery": "54.9%"
+    }
+  ],
+  "EMA50 - hammer pattern": [],
+  "EMA50 Pullback Zone - Green Candle": [
+    {
+      "symbol": "TATACOMM",
+      "name": "Tata Communications Limited",
+      "price": "1,745.2",
+      "change": "1.38%",
+      "volume": "3,37,122",
+      "delivery": "53.2%"
     },
     {
-      "symbol": "POWERGRID",
-      "name": "Power Grid Corporation Of India Limited",
-      "price": "266",
-      "change": "-2.04%",
-      "volume": "1,07,48,231",
-      "delivery": "56.7%"
+      "symbol": "CGPOWER",
+      "name": "CG Power and Industrial Solutions Ltd",
+      "price": "828.45",
+      "change": "1.28%",
+      "volume": "35,03,392",
+      "delivery": "50.8%"
     },
     {
-      "symbol": "SBILIFE",
-      "name": "SBI Life Insurance Company Ltd",
-      "price": "1,842.4",
-      "change": "-2.26%",
-      "volume": "10,52,561",
-      "delivery": "68.1%"
+      "symbol": "PAYTM",
+      "name": "One 97 Communications Ltd",
+      "price": "1,762",
+      "change": "0.86%",
+      "volume": "25,15,689",
+      "delivery": "55.0%"
     },
     {
-      "symbol": "ESCORTS",
-      "name": "Escorts Kubota Ltd",
-      "price": "2,699.5",
-      "change": "-2.6%",
-      "volume": "1,11,310",
-      "delivery": "53.1%"
+      "symbol": "ADANIPOWER",
+      "name": "Adani Power Limited",
+      "price": "200",
+      "change": "0.77%",
+      "volume": "1,55,85,977",
+      "delivery": "33.4%"
+    },
+    {
+      "symbol": "AJANTPHARM",
+      "name": "Ajanta Pharma Limited",
+      "price": "3,350.9",
+      "change": "0.64%",
+      "volume": "43,959",
+      "delivery": "69.8%"
+    },
+    {
+      "symbol": "TITAN",
+      "name": "Titan Company Limited",
+      "price": "4,612.4",
+      "change": "0.25%",
+      "volume": "13,33,961",
+      "delivery": "56.3%"
+    },
+    {
+      "symbol": "AIIL",
+      "name": "Authum Investment & Infrastructure Ltd",
+      "price": "546.25",
+      "change": "0.19%",
+      "volume": "47,064",
+      "delivery": "53.8%"
+    }
+  ],
+  "Updated Swing Trading": [
+    {
+      "symbol": "APARINDS",
+      "name": "Apar Industries Limited",
+      "price": "15,701",
+      "change": "4.6%",
+      "volume": "2,79,620",
+      "delivery": "24.6%"
+    },
+    {
+      "symbol": "BIOCON",
+      "name": "Biocon Limited",
+      "price": "378.8",
+      "change": "3.71%",
+      "volume": "58,02,539",
+      "delivery": "40.1%"
+    },
+    {
+      "symbol": "AUROPHARMA",
+      "name": "Aurobindo Pharma Limited",
+      "price": "1,878.4",
+      "change": "2.64%",
+      "volume": "19,46,213",
+      "delivery": "57.0%"
+    },
+    {
+      "symbol": "VOLTAS",
+      "name": "Voltas Limited",
+      "price": "1,214.3",
+      "change": "2.27%",
+      "volume": "21,43,834",
+      "delivery": "17.7%"
+    },
+    {
+      "symbol": "FLUOROCHEM",
+      "name": "Gujarat Fluorochemicals Ltd",
+      "price": "4,981.9",
+      "change": "2.25%",
+      "volume": "86,783",
+      "delivery": "40.6%"
+    },
+    {
+      "symbol": "CIPLA",
+      "name": "Cipla Limited",
+      "price": "1,464",
+      "change": "2.15%",
+      "volume": "45,44,629",
+      "delivery": "64.6%"
+    },
+    {
+      "symbol": "BHARATFORG",
+      "name": "Bharat Forge Limited",
+      "price": "1,830",
+      "change": "2.09%",
+      "volume": "14,52,562",
+      "delivery": "40.1%"
+    },
+    {
+      "symbol": "MARICO",
+      "name": "Marico Limited",
+      "price": "939.3",
+      "change": "1.55%",
+      "volume": "20,99,167",
+      "delivery": "72.7%"
+    },
+    {
+      "symbol": "TATACOMM",
+      "name": "Tata Communications Limited",
+      "price": "1,745.2",
+      "change": "1.38%",
+      "volume": "3,37,122",
+      "delivery": "53.2%"
+    },
+    {
+      "symbol": "BLUESTARCO",
+      "name": "Blue Star Limited",
+      "price": "1,760",
+      "change": "1.32%",
+      "volume": "10,29,278",
+      "delivery": "20.9%"
+    },
+    {
+      "symbol": "SOLARINDS",
+      "name": "Solar Industries India Limited",
+      "price": "20,550",
+      "change": "1.23%",
+      "volume": "1,43,393",
+      "delivery": "48.3%"
+    },
+    {
+      "symbol": "NHPC",
+      "name": "Nhpc Limited",
+      "price": "78.75",
+      "change": "0.77%",
+      "volume": "1,30,00,436",
+      "delivery": "31.2%"
+    },
+    {
+      "symbol": "ETERNAL",
+      "name": "Eternal Ltd",
+      "price": "375.95",
+      "change": "0.63%",
+      "volume": "1,74,59,596",
+      "delivery": "42.7%"
+    },
+    {
+      "symbol": "ICICIGI",
+      "name": "ICICI Lombard General Insurance Company Ltd",
+      "price": "1,700",
+      "change": "0.62%",
+      "volume": "17,04,640",
+      "delivery": "65.0%"
+    },
+    {
+      "symbol": "BDL",
+      "name": "Bharat Dynamics Ltd",
+      "price": "1,133",
+      "change": "0.53%",
+      "volume": "12,82,542",
+      "delivery": "24.6%"
+    },
+    {
+      "symbol": "NTPC",
+      "name": "Ntpc Limited",
+      "price": "326.3",
+      "change": "0.4%",
+      "volume": "1,05,30,534",
+      "delivery": "64.3%"
+    },
+    {
+      "symbol": "DIXON",
+      "name": "Dixon Technologies Ltd",
+      "price": "13,200",
+      "change": "0.1%",
+      "volume": "2,28,270",
+      "delivery": "28.9%"
+    },
+    {
+      "symbol": "UNITDSPR",
+      "name": "United Spirits Ltd",
+      "price": "1,450",
+      "change": "0.03%",
+      "volume": "5,84,011",
+      "delivery": "52.6%"
+    },
+    {
+      "symbol": "LTTS",
+      "name": "L&t Technology Services Limited",
+      "price": "4,358.8",
+      "change": "-0.01%",
+      "volume": "1,35,786",
+      "delivery": "37.9%"
+    },
+    {
+      "symbol": "BHEL",
+      "name": "Bharat Heavy Electricals Limited",
+      "price": "445.8",
+      "change": "-0.16%",
+      "volume": "72,11,808",
+      "delivery": "44.2%"
     }
   ],
   "Swing Trading - Find Higher low from uptrend stocks.": [
     {
-      "symbol": "ADANIPORTS",
-      "name": "Adani Ports And Special Economic Zone Limited",
-      "price": "1,904",
-      "change": "1.95%",
-      "volume": "38,27,906",
-      "delivery": "46.1%"
+      "symbol": "ABBOTINDIA",
+      "name": "Abbott India Limited",
+      "price": "28,470",
+      "change": "4.06%",
+      "volume": "15,125",
+      "delivery": "54.4%"
+    },
+    {
+      "symbol": "UNOMINDA",
+      "name": "Uno Minda Ltd",
+      "price": "1,430",
+      "change": "3.62%",
+      "volume": "33,49,916",
+      "delivery": "34.8%"
+    },
+    {
+      "symbol": "ENRIN",
+      "name": "Siemens Energy India Ltd",
+      "price": "3,418",
+      "change": "2.95%",
+      "volume": "15,10,880",
+      "delivery": "29.1%"
+    },
+    {
+      "symbol": "DRREDDY",
+      "name": "Dr. Reddy's Laboratories Limited",
+      "price": "1,405",
+      "change": "2.87%",
+      "volume": "25,38,489",
+      "delivery": "54.9%"
+    },
+    {
+      "symbol": "TATACOMM",
+      "name": "Tata Communications Limited",
+      "price": "1,745.2",
+      "change": "1.38%",
+      "volume": "3,37,122",
+      "delivery": "53.2%"
+    },
+    {
+      "symbol": "BLUESTARCO",
+      "name": "Blue Star Limited",
+      "price": "1,760",
+      "change": "1.32%",
+      "volume": "10,29,278",
+      "delivery": "20.9%"
+    },
+    {
+      "symbol": "SRF",
+      "name": "Srf Limited",
+      "price": "2,630",
+      "change": "0.69%",
+      "volume": "4,74,553",
+      "delivery": "60.4%"
     }
   ],
   "EMA9/21 - pullback": [
     {
-      "symbol": "TRENT",
-      "name": "Trent Limited",
-      "price": "3,450",
-      "change": "3.76%",
-      "volume": "24,59,615",
-      "delivery": "39.8%"
+      "symbol": "FORTIS",
+      "name": "Fortis Healthcare Limited",
+      "price": "872.75",
+      "change": "8.28%",
+      "volume": "72,64,641",
+      "delivery": "32.8%"
     },
     {
-      "symbol": "ADANIPORTS",
-      "name": "Adani Ports And Special Economic Zone Limited",
-      "price": "1,904",
-      "change": "1.95%",
-      "volume": "38,27,906",
-      "delivery": "46.1%"
+      "symbol": "MAXHEALTH",
+      "name": "Max Healthcare Institute Ltd",
+      "price": "1,110",
+      "change": "5.92%",
+      "volume": "37,62,107",
+      "delivery": "30.8%"
     },
     {
-      "symbol": "ABB",
-      "name": "Abb India Limited",
-      "price": "7,450",
-      "change": "1.5%",
-      "volume": "4,77,428",
-      "delivery": "38.2%"
+      "symbol": "ABBOTINDIA",
+      "name": "Abbott India Limited",
+      "price": "28,470",
+      "change": "4.06%",
+      "volume": "15,125",
+      "delivery": "54.4%"
     },
     {
-      "symbol": "SIEMENS",
-      "name": "Siemens Limited",
-      "price": "3,749.5",
-      "change": "1.1%",
-      "volume": "3,32,109",
-      "delivery": "18.5%"
+      "symbol": "UNOMINDA",
+      "name": "Uno Minda Ltd",
+      "price": "1,430",
+      "change": "3.62%",
+      "volume": "33,49,916",
+      "delivery": "34.8%"
     },
     {
-      "symbol": "HAL",
-      "name": "Hindustan Aeronautics Ltd",
-      "price": "5,460",
-      "change": "0.92%",
-      "volume": "16,48,875",
-      "delivery": "47.6%"
+      "symbol": "ENRIN",
+      "name": "Siemens Energy India Ltd",
+      "price": "3,418",
+      "change": "2.95%",
+      "volume": "15,10,880",
+      "delivery": "29.1%"
+    },
+    {
+      "symbol": "DRREDDY",
+      "name": "Dr. Reddy's Laboratories Limited",
+      "price": "1,405",
+      "change": "2.87%",
+      "volume": "25,38,489",
+      "delivery": "54.9%"
+    },
+    {
+      "symbol": "AUROPHARMA",
+      "name": "Aurobindo Pharma Limited",
+      "price": "1,878.4",
+      "change": "2.64%",
+      "volume": "19,46,213",
+      "delivery": "57.0%"
+    },
+    {
+      "symbol": "CIPLA",
+      "name": "Cipla Limited",
+      "price": "1,464",
+      "change": "2.15%",
+      "volume": "45,44,629",
+      "delivery": "64.6%"
+    },
+    {
+      "symbol": "MEDANTA",
+      "name": "Global Health Ltd",
+      "price": "1,469.4",
+      "change": "1.65%",
+      "volume": "8,64,805",
+      "delivery": "48.6%"
+    },
+    {
+      "symbol": "BEL",
+      "name": "Bharat Electronics Limited",
+      "price": "424.2",
+      "change": "1.6%",
+      "volume": "1,84,08,919",
+      "delivery": "48.8%"
+    },
+    {
+      "symbol": "BLUESTARCO",
+      "name": "Blue Star Limited",
+      "price": "1,760",
+      "change": "1.32%",
+      "volume": "10,29,278",
+      "delivery": "20.9%"
+    },
+    {
+      "symbol": "SOLARINDS",
+      "name": "Solar Industries India Limited",
+      "price": "20,550",
+      "change": "1.23%",
+      "volume": "1,43,393",
+      "delivery": "48.3%"
+    },
+    {
+      "symbol": "SRF",
+      "name": "Srf Limited",
+      "price": "2,630",
+      "change": "0.69%",
+      "volume": "4,74,553",
+      "delivery": "60.4%"
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "name": "Bajaj Finance Limited",
+      "price": "1,091.1",
+      "change": "0.58%",
+      "volume": "99,95,768",
+      "delivery": "64.0%"
     }
   ]
 }
