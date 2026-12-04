@@ -1,5 +1,5 @@
 ═════════════════════════════════════════════════════════════════
-CHARTINK SCAN RESULTS (BY FILTER) — 3/12/2026, 2:54:37 pm
+CHARTINK SCAN RESULTS (BY FILTER) — 4/12/2026, 2:04:44 pm
 ═════════════════════════════════════════════════════════════════
 
 📋 FILTER: Sniper OB Retest Bounce Scanner (0 stocks)
@@ -8,40 +8,36 @@ CHARTINK SCAN RESULTS (BY FILTER) — 3/12/2026, 2:54:37 pm
 
 📋 FILTER: Inst.Dynamic OB Retest Scan (5 stocks)
 --------------------------------------------------
-   1. NSE:FORTIS          | Fortis Healthcare Limited | LTP: ₹872.75   | 8.28%   | Vol: 72,64,641   | Deliv: 32.8%
-   2. NSE:MAXHEALTH       | Max Healthcare Institute Ltd | LTP: ₹1,110    | 5.92%   | Vol: 37,62,107   | Deliv: 30.8%
-   3. NSE:BIOCON          | Biocon Limited            | LTP: ₹378.8    | 3.71%   | Vol: 58,02,539   | Deliv: 40.1%
-   4. NSE:AUROPHARMA      | Aurobindo Pharma Limited  | LTP: ₹1,878.4  | 2.64%   | Vol: 19,46,213   | Deliv: 57.0%
-   5. NSE:POLICYBZR       | PB Fintech Ltd            | LTP: ₹1,205    | 0.36%   | Vol: 25,57,169   | Deliv: 20.5%
+   1. NSE:TATAINVEST      | Tata Investment Corporation Limited | LTP: ₹640.7    | 4.42%   | Vol: 16,00,478   | Deliv: 16.5%
+   2. NSE:KOTAKBANK       | Kotak Mahindra Bank Limited | LTP: ₹529.95   | 2.44%   | Vol: 2,19,94,409 | Deliv: 55.1%
+   3. NSE:HINDUNILVR      | Hindustan Unilever Limited | LTP: ₹2,207    | 1.83%   | Vol: 31,49,237   | Deliv: 51.3%
+   4. NSE:LAURUSLABS      | Laurus Labs Limited       | LTP: ₹2,592    | 1.53%   | Vol: 17,31,941   | Deliv: 49.3%
+   5. NSE:BSE             | BSE (Bombay stock exchange) Ltd | LTP: ₹4,121.4  | 1.05%   | Vol: 29,62,755   | Deliv: 40.2%
 
-📋 FILTER: Inst. Entry AG 2 (2 stocks)
+📋 FILTER: Inst. Entry AG 2 (1 stocks)
 --------------------------------------------------
-   1. NSE:FORTIS          | Fortis Healthcare Limited | LTP: ₹872.75   | 8.28%   | Vol: 72,64,641   | Deliv: 32.8%
-   2. NSE:CIPLA           | Cipla Limited             | LTP: ₹1,464    | 2.15%   | Vol: 45,44,629   | Deliv: 64.6%
+   1. NSE:BANKINDIA       | Bank Of India Ltd         | LTP: ₹168.59   | 4.73%   | Vol: 2,82,09,059 | Deliv: 31.6%
 
-📋 FILTER: Inst. Entry AG 4 (0 stocks)
+📋 FILTER: Inst. Entry AG 4 (1 stocks)
 --------------------------------------------------
-  (No stocks matched this filter)
+   1. NSE:BANKBARODA      | Bank Of Baroda Ltd        | LTP: ₹289      | 4.39%   | Vol: 2,59,76,931 | Deliv: 43.0%
 
-📋 FILTER: Cup and Handle (3 stocks)
---------------------------------------------------
-   1. NSE:TATACOMM        | Tata Communications Limited | LTP: ₹1,745.2  | 1.38%   | Vol: 3,37,122    | Deliv: 53.2%
-   2. NSE:SOLARINDS       | Solar Industries India Limited | LTP: ₹20,550   | 1.23%   | Vol: 1,43,393    | Deliv: 48.3%
-   3. NSE:TATACAP         | Tata Capital Ltd          | LTP: ₹342.15   | 0.34%   | Vol: 15,14,115   | Deliv: 69.8%
-
-📋 FILTER: EMA9/21 - InvertedHammer (0 stocks)
+📋 FILTER: Cup and Handle (0 stocks)
 --------------------------------------------------
   (No stocks matched this filter)
 
-📋 FILTER: EMA9/21 - Hammer (2 stocks)
+📋 FILTER: EMA9/21 - InvertedHammer (1 stocks)
 --------------------------------------------------
-   1. NSE:UPL             | Upl Limited               | LTP: ₹566.95   | 1.4%    | Vol: 26,47,455   | Deliv: 36.8%
-   2. NSE:BERGEPAINT      | Berger Paints (i) Limited | LTP: ₹481      | 0.59%   | Vol: 5,04,943    | Deliv: 59.9%
+   1. NSE:TATAELXSI       | Tata Elxsi Limited        | LTP: ₹3,810    | 1.76%   | Vol: 4,67,175    | Deliv: 12.5%
+
+📋 FILTER: EMA9/21 - Hammer (0 stocks)
+--------------------------------------------------
+  (No stocks matched this filter)
 
 📋 FILTER: EMA9/21 - MARUBOZU (2 stocks)
 --------------------------------------------------
-   1. NSE:MAXHEALTH       | Max Healthcare Institute Ltd | LTP: ₹1,110    | 5.92%   | Vol: 37,62,107   | Deliv: 30.8%
-   2. NSE:DRREDDY         | Dr. Reddy's Laboratories Limited | LTP: ₹1,405    | 2.87%   | Vol: 25,38,489   | Deliv: 54.9%
+   1. NSE:HCLTECH         | Hcl Technologies Limited  | LTP: ₹1,438.8  | 4.37%   | Vol: 51,07,889   | Deliv: 32.2%
+   2. NSE:PETRONET        | Petronet Lng Limited      | LTP: ₹345      | 3.37%   | Vol: 43,23,971   | Deliv: 60.5%
 
 📋 FILTER: EMA50 - hammer pattern (0 stocks)
 --------------------------------------------------
@@ -49,104 +45,103 @@ CHARTINK SCAN RESULTS (BY FILTER) — 3/12/2026, 2:54:37 pm
 
 📋 FILTER: EMA50 Pullback Zone - Green Candle (7 stocks)
 --------------------------------------------------
-   1. NSE:TATACOMM        | Tata Communications Limited | LTP: ₹1,745.2  | 1.38%   | Vol: 3,37,122    | Deliv: 53.2%
-   2. NSE:CGPOWER         | CG Power and Industrial Solutions Ltd | LTP: ₹828.45   | 1.28%   | Vol: 35,03,392   | Deliv: 50.8%
-   3. NSE:PAYTM           | One 97 Communications Ltd | LTP: ₹1,762    | 0.86%   | Vol: 25,15,689   | Deliv: 55.0%
-   4. NSE:ADANIPOWER      | Adani Power Limited       | LTP: ₹200      | 0.77%   | Vol: 1,55,85,977 | Deliv: 33.4%
-   5. NSE:AJANTPHARM      | Ajanta Pharma Limited     | LTP: ₹3,350.9  | 0.64%   | Vol: 43,959      | Deliv: 69.8%
-   6. NSE:TITAN           | Titan Company Limited     | LTP: ₹4,612.4  | 0.25%   | Vol: 13,33,961   | Deliv: 56.3%
-   7. NSE:AIIL            | Authum Investment & Infrastructure Ltd | LTP: ₹546.25   | 0.19%   | Vol: 47,064      | Deliv: 53.8%
+   1. NSE:TMCV            | Tata Motors Commercial Vehicles Ltd | LTP: ₹433.55   | 4.99%   | Vol: 83,76,041   | Deliv: 50.1%
+   2. NSE:AIIL            | Authum Investment & Infrastructure Ltd | LTP: ₹557.15   | 2%      | Vol: 88,101      | Deliv: 37.5%
+   3. NSE:FEDERALBNK      | The Federal Bank Limited  | LTP: ₹355.9    | 1.98%   | Vol: 1,18,70,370 | Deliv: 53.0%
+   4. NSE:NAUKRI          | Info Edge (india) Limited | LTP: ₹1,207.4  | 1.96%   | Vol: 9,41,623    | Deliv: 49.6%
+   5. NSE:HEROMOTOCO      | Hero Motocorp Limited     | LTP: ₹5,413    | 0.99%   | Vol: 8,98,538    | Deliv: 57.5%
+   6. NSE:TATACOMM        | Tata Communications Limited | LTP: ₹1,760.9  | 0.9%    | Vol: 1,98,291    | Deliv: 64.4%
+   7. NSE:PAYTM           | One 97 Communications Ltd | LTP: ₹1,745    | -0.96%  | Vol: 55,51,915   | Deliv: 39.4%
 
 📋 FILTER: Updated Swing Trading (20 stocks)
 --------------------------------------------------
-   1. NSE:APARINDS        | Apar Industries Limited   | LTP: ₹15,701   | 4.6%    | Vol: 2,79,620    | Deliv: 24.6%
-   2. NSE:BIOCON          | Biocon Limited            | LTP: ₹378.8    | 3.71%   | Vol: 58,02,539   | Deliv: 40.1%
-   3. NSE:AUROPHARMA      | Aurobindo Pharma Limited  | LTP: ₹1,878.4  | 2.64%   | Vol: 19,46,213   | Deliv: 57.0%
-   4. NSE:VOLTAS          | Voltas Limited            | LTP: ₹1,214.3  | 2.27%   | Vol: 21,43,834   | Deliv: 17.7%
-   5. NSE:FLUOROCHEM      | Gujarat Fluorochemicals Ltd | LTP: ₹4,981.9  | 2.25%   | Vol: 86,783      | Deliv: 40.6%
-   6. NSE:CIPLA           | Cipla Limited             | LTP: ₹1,464    | 2.15%   | Vol: 45,44,629   | Deliv: 64.6%
-   7. NSE:BHARATFORG      | Bharat Forge Limited      | LTP: ₹1,830    | 2.09%   | Vol: 14,52,562   | Deliv: 40.1%
-   8. NSE:MARICO          | Marico Limited            | LTP: ₹939.3    | 1.55%   | Vol: 20,99,167   | Deliv: 72.7%
-   9. NSE:TATACOMM        | Tata Communications Limited | LTP: ₹1,745.2  | 1.38%   | Vol: 3,37,122    | Deliv: 53.2%
-  10. NSE:BLUESTARCO      | Blue Star Limited         | LTP: ₹1,760    | 1.32%   | Vol: 10,29,278   | Deliv: 20.9%
-  11. NSE:SOLARINDS       | Solar Industries India Limited | LTP: ₹20,550   | 1.23%   | Vol: 1,43,393    | Deliv: 48.3%
-  12. NSE:NHPC            | Nhpc Limited              | LTP: ₹78.75    | 0.77%   | Vol: 1,30,00,436 | Deliv: 31.2%
-  13. NSE:ETERNAL         | Eternal Ltd               | LTP: ₹375.95   | 0.63%   | Vol: 1,74,59,596 | Deliv: 42.7%
-  14. NSE:ICICIGI         | ICICI Lombard General Insurance Company Ltd | LTP: ₹1,700    | 0.62%   | Vol: 17,04,640   | Deliv: 65.0%
-  15. NSE:BDL             | Bharat Dynamics Ltd       | LTP: ₹1,133    | 0.53%   | Vol: 12,82,542   | Deliv: 24.6%
-  16. NSE:NTPC            | Ntpc Limited              | LTP: ₹326.3    | 0.4%    | Vol: 1,05,30,534 | Deliv: 64.3%
-  17. NSE:DIXON           | Dixon Technologies Ltd    | LTP: ₹13,200   | 0.1%    | Vol: 2,28,270    | Deliv: 28.9%
-  18. NSE:UNITDSPR        | United Spirits Ltd        | LTP: ₹1,450    | 0.03%   | Vol: 5,84,011    | Deliv: 52.6%
-  19. NSE:LTTS            | L&t Technology Services Limited | LTP: ₹4,358.8  | -0.01%  | Vol: 1,35,786    | Deliv: 37.9%
-  20. NSE:BHEL            | Bharat Heavy Electricals Limited | LTP: ₹445.8    | -0.16%  | Vol: 72,11,808   | Deliv: 44.2%
+   1. NSE:TATAINVEST      | Tata Investment Corporation Limited | LTP: ₹640.7    | 4.42%   | Vol: 16,00,478   | Deliv: 16.5%
+   2. NSE:HCLTECH         | Hcl Technologies Limited  | LTP: ₹1,438.8  | 4.37%   | Vol: 51,07,889   | Deliv: 32.2%
+   3. NSE:WIPRO           | Wipro Limited             | LTP: ₹195.49   | 2.59%   | Vol: 1,36,44,738 | Deliv: 58.1%
+   4. NSE:PRESTIGE        | Prestige Estates Projects Limited | LTP: ₹1,810    | 1.97%   | Vol: 9,52,009    | Deliv: 43.1%
+   5. NSE:TCS             | Tata Consultancy Services Limited | LTP: ₹2,546    | 1.84%   | Vol: 37,88,761   | Deliv: 43.0%
+   6. NSE:TATAELXSI       | Tata Elxsi Limited        | LTP: ₹3,810    | 1.76%   | Vol: 4,67,175    | Deliv: 12.5%
+   7. NSE:INFY            | Infosys Limited           | LTP: ₹1,171.3  | 1.69%   | Vol: 99,32,814   | Deliv: 52.6%
+   8. NSE:LTM             | LTIMindtree Ltd           | LTP: ₹4,260.8  | 1.48%   | Vol: 3,28,142    | Deliv: 43.5%
+   9. NSE:OBEROIRLTY      | Oberoi Realty Limited     | LTP: ₹1,934    | 1.36%   | Vol: 7,48,028    | Deliv: 46.4%
+  10. NSE:VBL             | Varun Beverages Limited   | LTP: ₹432.9    | 1.33%   | Vol: 33,10,301   | Deliv: 49.8%
+  11. NSE:360ONE          | 360 ONE WAM Ltd           | LTP: ₹1,220    | 1.24%   | Vol: 7,52,372    | Deliv: 52.9%
+  12. NSE:INDIGO          | Interglobe Aviation Limited | LTP: ₹5,563.5  | 1.17%   | Vol: 8,37,673    | Deliv: 36.0%
+  13. NSE:LODHA           | Lodha Developers Ltd      | LTP: ₹1,244    | -0.08%  | Vol: 17,58,299   | Deliv: 26.4%
+  14. NSE:BAJAJHLDNG      | Bajaj Holdings & Investment Limited | LTP: ₹12,015   | -0.34%  | Vol: 1,34,182    | Deliv: 28.0%
+  15. NSE:BIOCON          | Biocon Limited            | LTP: ₹377      | -0.48%  | Vol: 30,97,019   | Deliv: 40.3%
+  16. NSE:LTTS            | L&t Technology Services Limited | LTP: ₹4,336.3  | -0.52%  | Vol: 96,244      | Deliv: 38.5%
+  17. NSE:APARINDS        | Apar Industries Limited   | LTP: ₹15,567   | -0.85%  | Vol: 1,77,180    | Deliv: 29.8%
+  18. NSE:MARICO          | Marico Limited            | LTP: ₹929.75   | -1.02%  | Vol: 23,38,467   | Deliv: 67.6%
+  19. NSE:SRF             | Srf Limited               | LTP: ₹2,602.9  | -1.03%  | Vol: 2,12,435    | Deliv: 47.8%
+  20. NSE:BERGEPAINT      | Berger Paints (i) Limited | LTP: ₹475.5    | -1.14%  | Vol: 13,30,905   | Deliv: 73.7%
 
-📋 FILTER: Swing Trading - Find Higher low from uptrend stocks. (7 stocks)
+📋 FILTER: Swing Trading - Find Higher low from uptrend stocks. (5 stocks)
 --------------------------------------------------
-   1. NSE:ABBOTINDIA      | Abbott India Limited      | LTP: ₹28,470   | 4.06%   | Vol: 15,125      | Deliv: 54.4%
-   2. NSE:UNOMINDA        | Uno Minda Ltd             | LTP: ₹1,430    | 3.62%   | Vol: 33,49,916   | Deliv: 34.8%
-   3. NSE:ENRIN           | Siemens Energy India Ltd  | LTP: ₹3,418    | 2.95%   | Vol: 15,10,880   | Deliv: 29.1%
-   4. NSE:DRREDDY         | Dr. Reddy's Laboratories Limited | LTP: ₹1,405    | 2.87%   | Vol: 25,38,489   | Deliv: 54.9%
-   5. NSE:TATACOMM        | Tata Communications Limited | LTP: ₹1,745.2  | 1.38%   | Vol: 3,37,122    | Deliv: 53.2%
-   6. NSE:BLUESTARCO      | Blue Star Limited         | LTP: ₹1,760    | 1.32%   | Vol: 10,29,278   | Deliv: 20.9%
-   7. NSE:SRF             | Srf Limited               | LTP: ₹2,630    | 0.69%   | Vol: 4,74,553    | Deliv: 60.4%
+   1. NSE:BANKINDIA       | Bank Of India Ltd         | LTP: ₹168.59   | 4.73%   | Vol: 2,82,09,059 | Deliv: 31.6%
+   2. NSE:HCLTECH         | Hcl Technologies Limited  | LTP: ₹1,438.8  | 4.37%   | Vol: 51,07,889   | Deliv: 32.2%
+   3. NSE:WIPRO           | Wipro Limited             | LTP: ₹195.49   | 2.59%   | Vol: 1,36,44,738 | Deliv: 58.1%
+   4. NSE:KOTAKBANK       | Kotak Mahindra Bank Limited | LTP: ₹529.95   | 2.44%   | Vol: 2,19,94,409 | Deliv: 55.1%
+   5. NSE:HINDUNILVR      | Hindustan Unilever Limited | LTP: ₹2,207    | 1.83%   | Vol: 31,49,237   | Deliv: 51.3%
 
 📋 FILTER: EMA9/21 - pullback (14 stocks)
 --------------------------------------------------
-   1. NSE:FORTIS          | Fortis Healthcare Limited | LTP: ₹872.75   | 8.28%   | Vol: 72,64,641   | Deliv: 32.8%
-   2. NSE:MAXHEALTH       | Max Healthcare Institute Ltd | LTP: ₹1,110    | 5.92%   | Vol: 37,62,107   | Deliv: 30.8%
-   3. NSE:ABBOTINDIA      | Abbott India Limited      | LTP: ₹28,470   | 4.06%   | Vol: 15,125      | Deliv: 54.4%
-   4. NSE:UNOMINDA        | Uno Minda Ltd             | LTP: ₹1,430    | 3.62%   | Vol: 33,49,916   | Deliv: 34.8%
-   5. NSE:ENRIN           | Siemens Energy India Ltd  | LTP: ₹3,418    | 2.95%   | Vol: 15,10,880   | Deliv: 29.1%
-   6. NSE:DRREDDY         | Dr. Reddy's Laboratories Limited | LTP: ₹1,405    | 2.87%   | Vol: 25,38,489   | Deliv: 54.9%
-   7. NSE:AUROPHARMA      | Aurobindo Pharma Limited  | LTP: ₹1,878.4  | 2.64%   | Vol: 19,46,213   | Deliv: 57.0%
-   8. NSE:CIPLA           | Cipla Limited             | LTP: ₹1,464    | 2.15%   | Vol: 45,44,629   | Deliv: 64.6%
-   9. NSE:MEDANTA         | Global Health Ltd         | LTP: ₹1,469.4  | 1.65%   | Vol: 8,64,805    | Deliv: 48.6%
-  10. NSE:BEL             | Bharat Electronics Limited | LTP: ₹424.2    | 1.6%    | Vol: 1,84,08,919 | Deliv: 48.8%
-  11. NSE:BLUESTARCO      | Blue Star Limited         | LTP: ₹1,760    | 1.32%   | Vol: 10,29,278   | Deliv: 20.9%
-  12. NSE:SOLARINDS       | Solar Industries India Limited | LTP: ₹20,550   | 1.23%   | Vol: 1,43,393    | Deliv: 48.3%
-  13. NSE:SRF             | Srf Limited               | LTP: ₹2,630    | 0.69%   | Vol: 4,74,553    | Deliv: 60.4%
-  14. NSE:BAJFINANCE      | Bajaj Finance Limited     | LTP: ₹1,091.1  | 0.58%   | Vol: 99,95,768   | Deliv: 64.0%
+   1. NSE:GROWW           | Billionbrains Garage Ventures Ltd | LTP: ₹241.09   | 5.02%   | Vol: 6,41,73,072 | Deliv: 45.4%
+   2. NSE:BANKINDIA       | Bank Of India Ltd         | LTP: ₹168.59   | 4.73%   | Vol: 2,82,09,059 | Deliv: 31.6%
+   3. NSE:BANKBARODA      | Bank Of Baroda Ltd        | LTP: ₹289      | 4.39%   | Vol: 2,59,76,931 | Deliv: 43.0%
+   4. NSE:HCLTECH         | Hcl Technologies Limited  | LTP: ₹1,438.8  | 4.37%   | Vol: 51,07,889   | Deliv: 32.2%
+   5. NSE:FLUOROCHEM      | Gujarat Fluorochemicals Ltd | LTP: ₹5,180.3  | 3.98%   | Vol: 3,71,673    | Deliv: 40.7%
+   6. NSE:PETRONET        | Petronet Lng Limited      | LTP: ₹345      | 3.37%   | Vol: 43,23,971   | Deliv: 60.5%
+   7. NSE:WIPRO           | Wipro Limited             | LTP: ₹195.49   | 2.59%   | Vol: 1,36,44,738 | Deliv: 58.1%
+   8. NSE:AXISBANK        | Axis Bank Limited         | LTP: ₹1,443    | 2.52%   | Vol: 1,29,56,996 | Deliv: 49.2%
+   9. NSE:KOTAKBANK       | Kotak Mahindra Bank Limited | LTP: ₹529.95   | 2.44%   | Vol: 2,19,94,409 | Deliv: 55.1%
+  10. NSE:CANBK           | Canara Bank Ltd           | LTP: ₹131.47   | 2.41%   | Vol: 4,35,38,808 | Deliv: 37.8%
+  11. NSE:ANTHEM          | Anthem Biosciences Ltd    | LTP: ₹1,042.4  | 2.09%   | Vol: 5,21,970    | Deliv: 47.7%
+  12. NSE:BALKRISIND      | Balkrishna Industries Limited | LTP: ₹2,356.7  | 1.83%   | Vol: 1,46,165    | Deliv: 61.7%
+  13. NSE:HINDUNILVR      | Hindustan Unilever Limited | LTP: ₹2,207    | 1.83%   | Vol: 31,49,237   | Deliv: 51.3%
+  14. NSE:GAIL            | Gail (india) Limited      | LTP: ₹192.28   | 1.22%   | Vol: 1,05,58,236 | Deliv: 58.3%
 
 ═════════════════════════════════════════════════════════════════
-TOTAL UNIQUE SYMBOLS (40 stocks):
+TOTAL UNIQUE SYMBOLS (41 stocks):
 ═════════════════════════════════════════════════════════════════
-NSE:FORTIS
-NSE:MAXHEALTH
-NSE:BIOCON
-NSE:AUROPHARMA
-NSE:POLICYBZR
-NSE:CIPLA
-NSE:TATACOMM
-NSE:SOLARINDS
-NSE:TATACAP
-NSE:UPL
-NSE:BERGEPAINT
-NSE:DRREDDY
-NSE:CGPOWER
-NSE:PAYTM
-NSE:ADANIPOWER
-NSE:AJANTPHARM
-NSE:TITAN
+NSE:TATAINVEST
+NSE:KOTAKBANK
+NSE:HINDUNILVR
+NSE:LAURUSLABS
+NSE:BSE
+NSE:BANKINDIA
+NSE:BANKBARODA
+NSE:TATAELXSI
+NSE:HCLTECH
+NSE:PETRONET
+NSE:TMCV
 NSE:AIIL
-NSE:APARINDS
-NSE:VOLTAS
-NSE:FLUOROCHEM
-NSE:BHARATFORG
-NSE:MARICO
-NSE:BLUESTARCO
-NSE:NHPC
-NSE:ETERNAL
-NSE:ICICIGI
-NSE:BDL
-NSE:NTPC
-NSE:DIXON
-NSE:UNITDSPR
+NSE:FEDERALBNK
+NSE:NAUKRI
+NSE:HEROMOTOCO
+NSE:TATACOMM
+NSE:PAYTM
+NSE:WIPRO
+NSE:PRESTIGE
+NSE:TCS
+NSE:INFY
+NSE:LTM
+NSE:OBEROIRLTY
+NSE:VBL
+NSE:360ONE
+NSE:INDIGO
+NSE:LODHA
+NSE:BAJAJHLDNG
+NSE:BIOCON
 NSE:LTTS
-NSE:BHEL
-NSE:ABBOTINDIA
-NSE:UNOMINDA
-NSE:ENRIN
+NSE:APARINDS
+NSE:MARICO
 NSE:SRF
-NSE:MEDANTA
-NSE:BEL
-NSE:BAJFINANCE
+NSE:BERGEPAINT
+NSE:GROWW
+NSE:FLUOROCHEM
+NSE:AXISBANK
+NSE:CANBK
+NSE:ANTHEM
+NSE:BALKRISIND
+NSE:GAIL
