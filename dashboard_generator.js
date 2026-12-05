@@ -909,6 +909,35 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       font-weight: 800;
       font-size: 0.72rem;
     }
+    .pat-learn-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      margin-left: 3px;
+      border-radius: 4px;
+      background: rgba(192, 132, 252, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      color: #c084fc;
+      font-size: 0.62rem;
+      font-weight: 800;
+      text-decoration: none;
+      line-height: 1;
+      transition: var(--transition);
+      vertical-align: middle;
+    }
+    .pat-learn-link:hover {
+      background: rgba(192, 132, 252, 0.3);
+      border-color: #c084fc;
+      color: #f3e8ff;
+      transform: translateY(-1px);
+    }
+    body[data-theme="light"] .pat-learn-link {
+      background: rgba(126, 34, 206, 0.1);
+      border-color: rgba(126, 34, 206, 0.28);
+      color: #7e22ce;
+    }
     .stock-actions-row {
       display: flex;
       align-items: center;
@@ -1209,6 +1238,55 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       display: flex;
       flex-direction: column;
       gap: 4px;
+      transition: var(--transition);
+    }
+    .signal-kpi-card.clickable-kpi {
+      cursor: pointer;
+    }
+    .signal-kpi-card.clickable-kpi:hover {
+      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(251, 191, 36, 0.06);
+      transform: translateY(-1px);
+    }
+    .token-modal-card.hit5-modal-card {
+      max-width: 820px;
+      width: 94vw;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .hit5-list-wrap {
+      overflow: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      max-height: 56vh;
+    }
+    .hit5-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.76rem;
+    }
+    .hit5-table th {
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      color: var(--text-muted);
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 0.67rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid var(--border);
+      z-index: 1;
+    }
+    .hit5-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      color: var(--text);
+      vertical-align: middle;
+    }
+    .hit5-table tr:hover td {
+      background: rgba(56, 189, 248, 0.05);
     }
     .signal-kpi-label {
       font-size: 0.7rem;
@@ -1652,15 +1730,17 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       background: transparent;
       border: 1px solid transparent;
       color: var(--text-muted);
-      font-size: 0.72rem;
+      font-size: 0.78rem;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 3px 7px;
+      height: 23px;
       border-radius: 6px;
       cursor: pointer;
       transition: var(--transition);
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      gap: 3px;
       line-height: 1;
       white-space: nowrap;
       flex-shrink: 0;
@@ -1683,21 +1763,23 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 6px 10px;
       user-select: none;
       flex-shrink: 0;
     }
     .card-title-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 3px 8px;
       min-width: 0;
       flex: 1 1 auto;
     }
     .card-symbol {
       font-family: 'JetBrains Mono', monospace;
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       color: var(--accent);
       display: flex;
       align-items: center;
@@ -1707,11 +1789,9 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     }
     .card-ohlc {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.69rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .card-actions {
       display: flex;
@@ -1738,10 +1818,46 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       flex-shrink: 0;
       transition: var(--transition);
     }
+    .ind-toggle-btn {
+      padding: 3px 6px;
+      gap: 5px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .ind-switch-track {
+      position: relative;
+      width: 24px;
+      height: 13px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.28);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      transition: var(--transition);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .ind-switch-thumb {
+      position: absolute;
+      top: 1px;
+      left: 1px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
     .card-btn.ind-active {
-      background: rgba(56, 189, 248, 0.14);
+      background: rgba(56, 189, 248, 0.12);
       border-color: rgba(56, 189, 248, 0.4);
       color: var(--accent);
+    }
+    .card-btn.ind-active .ind-switch-track {
+      background: rgba(56, 189, 248, 0.35);
+      border-color: var(--accent);
+    }
+    .card-btn.ind-active .ind-switch-thumb {
+      transform: translateX(11px);
+      background: var(--accent);
     }
     .card-btn:hover {
       color: var(--text);
@@ -2325,24 +2441,24 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         <span class="card-ohlc" id="cardOhlcDisplay">O: - H: - L: - C: -</span>
       </div>
       <div class="card-actions">
-        <!-- Dual Chart Mode Switcher: 2-Chart LuxAlgo SMC & TradingView -->
+        <!-- Dual Chart Mode Switcher: 2-Chart LuxAlgo SMC & TradingView (Logo-only) -->
         <div class="chart-mode-tabs" id="chartModeTabs">
-          <button type="button" class="chart-tab-btn active" id="tabSmcChart" onclick="event.stopPropagation(); setChartMode('smc')" title="ConfluX 2-Chart Engine (Candlesticks + LuxAlgo SMC & RSI/MFI)">
-            <span>⚡ LuxAlgo SMC</span>
+          <button type="button" class="chart-tab-btn active" id="tabSmcChart" onclick="event.stopPropagation(); setChartMode('smc')" title="LuxAlgo SMC Engine (Candlesticks + SMC & RSI/MFI)">
+            <span style="font-size:0.86rem; line-height:1;">⚡</span>
           </button>
           <button type="button" class="chart-tab-btn" id="tabTvChart" onclick="event.stopPropagation(); setChartMode('tv')" title="Official TradingView Real-Time Chart">
-            <svg class="tv-logo-svg" role="img" viewBox="0 0 24 24" width="13" height="13" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <svg class="tv-logo-svg" role="img" viewBox="0 0 24 24" width="15" height="14" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
               <path d="M15.8654 8.2789c0 1.3541 -1.0978 2.4519 -2.452 2.4519 -1.354 0 -2.4519 -1.0978 -2.4519 -2.452 0 -1.354 1.0978 -2.4518 2.452 -2.4518 1.3541 0 2.4519 1.0977 2.4519 2.4519zM9.75 6H0v4.9038h4.8462v7.2692H9.75Zm8.5962 0H24l-5.1058 12.173h-5.6538z"/>
             </svg>
-            <span>TradingView</span>
           </button>
         </div>
 
         <a href="#" target="_blank" class="card-btn" id="cardTvAccountBtn" title="Open full chart on TradingView.com">
           <span>↗ TV</span>
         </a>
-        <button type="button" class="card-btn ind-active" id="toggleIndicatorsBtn" onclick="event.stopPropagation(); toggleChartIndicators()" title="Hide / Show Chart Indicators (EMA, SMC, RSI/MFI)">
-          <span>📊 Indicators</span>
+        <button type="button" class="card-btn ind-toggle-btn ind-active" id="toggleIndicatorsBtn" onclick="event.stopPropagation(); toggleChartIndicators()" title="Toggle Chart Indicators (EMA, SMC, RSI/MFI)" aria-pressed="true">
+          <span>Ind</span>
+          <span class="ind-switch-track"><span class="ind-switch-thumb"></span></span>
         </button>
         <button type="button" class="card-btn" id="cardFavBtn" onclick="event.stopPropagation(); toggleFavourite(currentHoverSymbol)" title="Add/Remove from Scan Favourites (resets on next scan)">
           <span>☆</span>
@@ -2443,6 +2559,25 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         <button type="button" class="btn btn-secondary" onclick="closeConfirmModal()">Cancel</button>
         <button type="button" class="btn" id="confirmModalOkBtn" style="background:#ef4444; color:#fff;">Delete</button>
       </div>
+    </div>
+  </div>
+
+  <!-- +5% Peak Hit Stocks Modal -->
+  <div class="token-modal-backdrop" id="hit5ModalBackdrop" onclick="closeHit5Modal()">
+    <div class="token-modal-card hit5-modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <div>
+          <h3 style="font-size:1.02rem; font-weight:800; color:#fbbf24; display:flex; align-items:center; gap:6px;">
+            <span>🎯</span> +5% Peak Hit Stocks (15D)
+          </h3>
+          <p id="hit5ModalSubtitle" style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;"></p>
+        </div>
+        <div style="display:flex; align-items:center; gap:6px;">
+          <button type="button" class="mini-action-btn" onclick="applyHit5TableFilter()">Filter in Table</button>
+          <button type="button" style="background:none; border:none; color:var(--text-muted); font-size:1.2rem; cursor:pointer;" onclick="closeHit5Modal()">✕</button>
+        </div>
+      </div>
+      <div class="hit5-list-wrap" id="hit5ModalBody"></div>
     </div>
   </div>
 
@@ -3323,7 +3458,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
 
       if (btn) {
         btn.classList.toggle("ind-active", showChartIndicators);
-        btn.innerHTML = showChartIndicators ? "<span>📊 Indicators</span>" : "<span>📊 Ind: Off</span>";
+        btn.setAttribute("aria-pressed", showChartIndicators ? "true" : "false");
+        btn.title = showChartIndicators ? "Indicators ON (Click to hide)" : "Indicators OFF (Click to show)";
         btn.style.display = currentChartMode === "tv" ? "none" : "inline-flex";
       }
       if (legend) legend.style.display = showChartIndicators ? "flex" : "none";
@@ -4230,6 +4366,54 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
             ctx.fillText(lbl, lblX, lblY);
           }
 
+          // Light, non-intrusive Pattern Target (TP) & Stop Loss (SL) guide lines
+          const drawLightLevel = (priceVal, tagPrefix, lineCol, textCol, bgCol, isTarget) => {
+            if (!priceVal || isNaN(priceVal)) return;
+            const yPos = candleSeries.priceToCoordinate(priceVal);
+            if (yPos === null || isNaN(yPos)) return;
+            const lblText = tagPrefix + " ₹" + priceVal;
+            const textW = lblText.length * 5.3 + 8;
+            ctx.font = "600 8.5px 'JetBrains Mono', monospace";
+
+            if (yPos > 8 && yPos < h - 8) {
+              const x0 = Math.max(20, endX - 165);
+              ctx.strokeStyle = lineCol;
+              ctx.lineWidth = 1;
+              ctx.setLineDash([3, 4]);
+              ctx.beginPath();
+              ctx.moveTo(x0, yPos);
+              ctx.lineTo(endX - 4, yPos);
+              ctx.stroke();
+              ctx.setLineDash([]);
+
+              const tx = Math.max(8, x0 - textW - 4);
+              const ty = yPos > 16 ? yPos + 3 : yPos + 10;
+              ctx.fillStyle = bgCol;
+              ctx.fillRect(tx - 3, ty - 8, textW, 11);
+              ctx.fillStyle = textCol;
+              ctx.fillText(lblText, tx, ty);
+            } else {
+              // Off current Y-scale: show a subtle pinned hint near top or bottom edge left of "Last 3"
+              const atTop = yPos <= 8;
+              const edgeY = atTop ? 15 : h - 8;
+              const arrow = atTop ? "▲ " : "▼ ";
+              const edgeLbl = arrow + lblText;
+              const edgeW = edgeLbl.length * 5.3 + 8;
+              const edgeX = Math.max(8, endX - edgeW - (isTarget ? 120 : 235));
+              ctx.fillStyle = bgCol;
+              ctx.fillRect(edgeX - 3, edgeY - 8, edgeW, 11);
+              ctx.fillStyle = textCol;
+              ctx.fillText(edgeLbl, edgeX, edgeY);
+            }
+          };
+
+          if (cp.target) {
+            drawLightLevel(cp.target, "TP", "rgba(52, 211, 153, 0.34)", "rgba(52, 211, 153, 0.72)", "rgba(16, 185, 129, 0.10)", true);
+          }
+          if (cp.sl) {
+            drawLightLevel(cp.sl, "SL", "rgba(248, 113, 113, 0.32)", "rgba(248, 113, 113, 0.70)", "rgba(239, 68, 68, 0.10)", false);
+          }
+
           ctx.restore();
         }
 
@@ -4935,6 +5119,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       const latestClose = latest.close;
       const { highs, lows } = findChartPivots(sub, 4);
       const found = [];
+      const r2 = (v) => Math.round(v * 100) / 100;
 
       // 1. Cup & Handle (multi-window with strict rim, U-shape & handle integrity)
       if (n >= 40) {
@@ -4997,12 +5182,15 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
 
           const dist = (neckline - latestClose) / neckline;
           const status = latestClose > neckline ? "Breakout" : (dist <= 0.04 ? "Near Breakout" : "Forming");
+          const cupDepth = Math.max(0.01, rimMax - tLow);
           const cand = {
             name: "Cup & Handle",
             bias: "bullish",
             status,
             level: neckline,
             levelLabel: "@ ₹" + neckline,
+            target: r2(neckline + cupDepth * 0.8),
+            sl: r2(handleLow * 0.992),
             startTime: sub[p1Idx].time,
             minIdx: offset + p1Idx,
             shapes: [{
@@ -5061,6 +5249,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
                 status,
                 level: neckline,
                 levelLabel: "@ ₹" + neckline,
+                target: r2(neckline + (peak - minBottom) * 0.9),
+                sl: r2(minBottom * 0.992),
                 startTime: l1.time,
                 minIdx: offset + preIdx,
                 shapes: [{
@@ -5121,6 +5311,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
                 status,
                 level: neckline,
                 levelLabel: "@ ₹" + neckline,
+                target: r2(Math.max(1, neckline - (maxTop - valley) * 0.9)),
+                sl: r2(maxTop * 1.008),
                 startTime: h1.time,
                 minIdx: offset + preIdx,
                 shapes: [{
@@ -5175,6 +5367,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
             status: latestClose > neck ? "Breakout" : "Near Neckline",
             level: neck,
             levelLabel: "@ ₹" + neck,
+            target: r2(neck + Math.max(0.01, neck - hd.price) * 0.9),
+            sl: r2(rs.price * 0.992),
             startTime: ls.time,
             minIdx: offset + preIdx,
             shapes: [{
@@ -5227,6 +5421,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
             status: latestClose < neck ? "Breakdown" : "Forming",
             level: neck,
             levelLabel: "@ ₹" + neck,
+            target: r2(Math.max(1, neck - Math.max(0.01, hd.price - neck) * 0.9)),
+            sl: r2(rs.price * 1.008),
             startTime: ls.time,
             minIdx: offset + preIdx,
             shapes: [{
@@ -5291,16 +5487,21 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
                 botEnd: { time: latest.time, idx: offset + n - 1, price: projBotEnd }
               };
 
+              const triBullTp = r2(resLvl + startW * 0.75);
+              const triBullSl = r2(supLvl * 0.994);
+              const triBearTp = r2(Math.max(1, supLvl - startW * 0.75));
+              const triBearSl = r2(resLvl * 1.006);
+
               if (Math.abs(hSlope) <= 0.07 && lSlope > 0.07) {
-                found.push({ name: "Ascending Triangle", bias: "bullish", status: latestClose > resLvl ? "Breakout" : "Coiling", level: resLvl, levelLabel: "@ ₹" + resLvl, startTime: triStart, minIdx: offset + triStartIdx, shapes: [triShape], score: 85 });
+                found.push({ name: "Ascending Triangle", bias: "bullish", status: latestClose > resLvl ? "Breakout" : "Coiling", level: resLvl, levelLabel: "@ ₹" + resLvl, target: triBullTp, sl: triBullSl, startTime: triStart, minIdx: offset + triStartIdx, shapes: [triShape], score: 85 });
               } else if (Math.abs(lSlope) <= 0.07 && hSlope < -0.07) {
-                found.push({ name: "Descending Triangle", bias: "bearish", status: latestClose < supLvl ? "Breakdown" : "Coiling", level: supLvl, levelLabel: "@ ₹" + supLvl, startTime: triStart, minIdx: offset + triStartIdx, shapes: [triShape], score: 83 });
+                found.push({ name: "Descending Triangle", bias: "bearish", status: latestClose < supLvl ? "Breakdown" : "Coiling", level: supLvl, levelLabel: "@ ₹" + supLvl, target: triBearTp, sl: triBearSl, startTime: triStart, minIdx: offset + triStartIdx, shapes: [triShape], score: 83 });
               } else if (hSlope < -0.05 && lSlope > 0.05) {
-                found.push({ name: "Symmetrical Triangle", bias: "neutral", status: latestClose > resLvl ? "Breakout" : "Squeeze", level: resLvl, levelLabel: "@ ₹" + resLvl, startTime: triStart, minIdx: offset + triStartIdx, shapes: [triShape], score: 80 });
+                found.push({ name: "Symmetrical Triangle", bias: "neutral", status: latestClose > resLvl ? "Breakout" : "Squeeze", level: resLvl, levelLabel: "@ ₹" + resLvl, target: triBullTp, sl: triBullSl, startTime: triStart, minIdx: offset + triStartIdx, shapes: [triShape], score: 80 });
               } else if (hSlope < -0.06 && lSlope < -0.02 && hSlope < lSlope * 1.15) {
-                found.push({ name: "Falling Wedge", bias: "bullish", status: latestClose > resLvl ? "Breakout" : "Reversal Watch", level: resLvl, levelLabel: "@ ₹" + resLvl, startTime: triStart, minIdx: offset + triStartIdx, shapes: [triShape], score: 82 });
+                found.push({ name: "Falling Wedge", bias: "bullish", status: latestClose > resLvl ? "Breakout" : "Reversal Watch", level: resLvl, levelLabel: "@ ₹" + resLvl, target: triBullTp, sl: triBullSl, startTime: triStart, minIdx: offset + triStartIdx, shapes: [triShape], score: 82 });
               } else if (hSlope > 0.02 && lSlope > 0.06 && lSlope > hSlope * 1.15) {
-                found.push({ name: "Rising Wedge", bias: "bearish", status: latestClose < supLvl ? "Breakdown" : "Caution", level: supLvl, levelLabel: "@ ₹" + supLvl, startTime: triStart, minIdx: offset + triStartIdx, shapes: [triShape], score: 79 });
+                found.push({ name: "Rising Wedge", bias: "bearish", status: latestClose < supLvl ? "Breakdown" : "Caution", level: supLvl, levelLabel: "@ ₹" + supLvl, target: triBearTp, sl: triBearSl, startTime: triStart, minIdx: offset + triStartIdx, shapes: [triShape], score: 79 });
               }
             }
           }
@@ -5332,6 +5533,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
               status: latestClose >= brk * 0.992 ? "Breakout" : "Flagging",
               level: brk,
               levelLabel: "@ ₹" + brk,
+              target: r2(brk + (poleHigh - poleLow) * 0.75),
+              sl: r2(fCh.lo * 0.992),
               startTime: flagBars[0].time,
               minIdx: offset + pLowIdx,
               shapes: [
@@ -5372,12 +5575,15 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         const rngPct = (ch.hi - ch.lo) / ch.hi;
 
         if (rngPct <= 0.068 && Math.abs(ch.slopePct) <= 0.10) {
+          const boxH = Math.max(0.01, ch.hi - ch.lo);
           found.push({
             name: "Tight Box Range",
             bias: "neutral",
             status: latestClose >= ch.hi * 0.992 ? "Near High" : "Consolidation",
             level: ch.hi,
             levelLabel: "@ ₹" + ch.hi,
+            target: r2(ch.hi + boxH),
+            sl: r2(ch.lo * 0.994),
             startTime: recent[0].time,
             minIdx: offset + chStart,
             shapes: [{
@@ -5401,6 +5607,9 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           const chFill = isUp ? "rgba(16, 185, 129, 0.06)" : (isSideways ? "rgba(168, 85, 247, 0.06)" : "rgba(248, 113, 113, 0.06)");
           const name = isSideways ? "Sideways Channel" : (isUp ? (pctFromLow < 0.72 ? "Pullback in Uptrend" : "Uptrend Channel") : "Downtrend Channel");
           const lvl = isUp || isSideways ? ch.hi : ch.lo;
+          const chSpan = Math.max(0.01, ch.hi - ch.lo);
+          const chTarget = (!isSideways && !isUp) ? r2(Math.max(1, ch.lo - chSpan * 0.6)) : r2(ch.hi + chSpan * 0.6);
+          const chSl = (!isSideways && !isUp) ? r2(ch.hi * 1.005) : r2((isUp ? Math.max(ch.lo, Math.min(ch.botEndY, latestClose * 0.97)) : ch.lo) * 0.994);
 
           found.push({
             name,
@@ -5408,6 +5617,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
             status: pctFromLow >= 0.88 ? "Near Resistance" : (pctFromLow <= 0.25 ? "At Support" : "Active"),
             level: lvl,
             levelLabel: "@ ₹" + lvl,
+            target: chTarget,
+            sl: chSl,
             startTime: recent[0].time,
             minIdx: offset + chStart,
             shapes: [{
@@ -5478,7 +5689,10 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         const cls = idx === 0 ? "pat-chart" : biasToClass(cp.bias);
         const statusPart = cp.status ? " • " + cp.status : "";
         const lvlPart = cp.levelLabel ? " " + cp.levelLabel : "";
-        return '<span class="candle-step ' + cls + '">' + cp.name + statusPart + lvlPart + '</span>';
+        const q = encodeURIComponent((cp.name || "") + " chart pattern trading");
+        const safeName = String(cp.name || "").replace(/"/g, "&quot;");
+        const learnLink = '<a class="pat-learn-link" href="https://www.google.com/search?q=' + q + '" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Learn &quot;' + safeName + '&quot; on Google">↗</a>';
+        return '<span class="candle-step ' + cls + '">' + cp.name + statusPart + lvlPart + learnLink + '</span>';
       }).join(' <span class="pat-arrow">|</span> ');
 
       strip.innerHTML =
@@ -5661,6 +5875,73 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       renderContent();
     }
 
+    function getHit5SignalsList() {
+      const list = (signalTrackerData && Array.isArray(signalTrackerData.signals)) ? signalTrackerData.signals : [];
+      return list
+        .filter(sig => {
+          const lm = getSignalLiveMetrics(sig);
+          const hasData = (sig.daysElapsed || 0) >= 1 || (sig.latest && typeof sig.latest.peakPct === "number");
+          return hasData && lm.peakPct >= 5;
+        })
+        .map(sig => ({ sig, lm: getSignalLiveMetrics(sig) }))
+        .sort((a, b) => (b.lm.peakPct - a.lm.peakPct) || String(b.sig.scanDate || "").localeCompare(String(a.sig.scanDate || "")));
+    }
+
+    function openHit5Modal() {
+      const backdrop = document.getElementById("hit5ModalBackdrop");
+      const sub = document.getElementById("hit5ModalSubtitle");
+      const body = document.getElementById("hit5ModalBody");
+      if (!backdrop || !body) return;
+
+      const hits = getHit5SignalsList();
+      const ov = (signalTrackerData && signalTrackerData.scannerReport && signalTrackerData.scannerReport.overall) || {};
+      const activeTotal = ov.activeWithData || 0;
+      if (sub) {
+        sub.innerText = hits.length + " signal" + (hits.length === 1 ? "" : "s") + (activeTotal ? " out of " + activeTotal + " tracked" : "") + " hit +5% or higher within 15D";
+      }
+
+      if (hits.length === 0) {
+        body.innerHTML = '<div style="padding:26px; text-align:center; color:var(--text-muted); font-size:0.82rem;">No signals have reached +5% peak gain within 15D yet.</div>';
+      } else {
+        const rowsHtml = hits.map(({ sig, lm }, idx) => {
+          const symAttr = String(sig.symbol || "").replace(/"/g, "&quot;");
+          const safeScan = String(sig.scanName || "-");
+          const curColor = lm.currentReturnPct > 0 ? "#10b981" : (lm.currentReturnPct < 0 ? "#ef4444" : "var(--text-muted)");
+          return '<tr>' +
+            '<td style="color:var(--text-muted); font-family:JetBrains Mono,monospace;">' + (idx + 1) + '</td>' +
+            '<td><button type="button" class="symbol-pill" style="cursor:pointer; border:none;" data-sym="' + symAttr + '" onclick="openHit5StockChart(this.dataset.sym)" title="View Chart & Patterns">' + sig.symbol + '</button></td>' +
+            '<td style="max-width:210px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="' + safeScan.replace(/"/g, "&quot;") + '">' + safeScan + '</td>' +
+            '<td style="font-family:JetBrains Mono,monospace; color:var(--text-muted);">' + (sig.scanDateDisplay || sig.scanDate || "-") + '</td>' +
+            '<td style="font-family:JetBrains Mono,monospace;">₹' + (sig.entryPriceFormatted || lm.entryPrice) + '</td>' +
+            '<td style="font-family:JetBrains Mono,monospace; font-weight:800; color:#fbbf24;">+' + lm.peakPct.toFixed(2) + '%</td>' +
+            '<td style="font-family:JetBrains Mono,monospace; font-weight:700; color:' + curColor + ';">' + fmtSignedPct(lm.currentReturnPct) + '</td>' +
+            '<td style="text-align:center;"><a href="https://www.tradingview.com/chart/?symbol=NSE:' + encodeURIComponent(sig.symbol || "") + '" target="_blank" style="color:var(--accent); text-decoration:none; font-weight:700;">↗</a></td>' +
+          '</tr>';
+        }).join("");
+
+        body.innerHTML = '<table class="hit5-table"><thead><tr>' +
+          '<th>#</th><th>Stock</th><th>Scanner</th><th>Date</th><th>Entry</th><th>15D Peak</th><th>Latest %</th><th style="text-align:center;">TV</th>' +
+          '</tr></thead><tbody>' + rowsHtml + '</tbody></table>';
+      }
+      backdrop.classList.add("visible");
+    }
+
+    function closeHit5Modal() {
+      const backdrop = document.getElementById("hit5ModalBackdrop");
+      if (backdrop) backdrop.classList.remove("visible");
+    }
+
+    function applyHit5TableFilter() {
+      closeHit5Modal();
+      signalFilterStatus = "HIT5";
+      renderContent();
+    }
+
+    function openHit5StockChart(symbol) {
+      closeHit5Modal();
+      showCardForSymbol(symbol, null);
+    }
+
     function fmtSignedPct(val) {
       if (val === null || val === undefined || isNaN(val)) return "-";
       const n = Number(val);
@@ -5796,10 +6077,10 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           '<div class="signal-kpi-value" style="color:' + (d15.completed ? (d15.winRate >= 50 ? '#10b981' : '#ef4444') : 'var(--text-muted)') + ';">' + (d15.completed ? d15.winRate.toFixed(1) + '%' : 'Pending') + '</div>' +
           '<div class="signal-kpi-sub">' + (d15.completed ? (d15.wins + '/' + d15.completed + ' wins • Avg ' + fmtSignedPct(d15.avgReturnPct)) : 'Unlocks after 15 trading days') + '</div>' +
         '</div>' +
-        '<div class="signal-kpi-card">' +
-          '<div class="signal-kpi-label">+5% Peak Hit Rate</div>' +
+        '<div class="signal-kpi-card clickable-kpi" onclick="openHit5Modal()" title="Click to view all stocks that hit +5% peak within 15D">' +
+          '<div class="signal-kpi-label" style="display:flex; justify-content:space-between; align-items:center;"><span>+5% Peak Hit Rate</span><span style="color:#fbbf24; font-size:0.66rem;">View ↗</span></div>' +
           '<div class="signal-kpi-value" style="color:#fbbf24;">' + (ov.hit5PctRate != null ? ov.hit5PctRate.toFixed(1) + '%' : 'Pending') + '</div>' +
-          '<div class="signal-kpi-sub">' + (ov.activeWithData ? (ov.hit5PctCount + '/' + ov.activeWithData + ' hit +5% high in 15D') : 'Starts next trading day') + '</div>' +
+          '<div class="signal-kpi-sub">' + (ov.activeWithData ? (ov.hit5PctCount + '/' + ov.activeWithData + ' hit +5% high in 15D • Click list') : 'Starts next trading day') + '</div>' +
         '</div>' +
       '</div>';
 
@@ -5847,6 +6128,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
 
       const statusOptions = [
         { key: "ALL", label: "All Signals" },
+        { key: "HIT5", label: "🎯 +5% Peak Hit" },
         { key: "PENDING", label: "⏳ Pending (<5D)" },
         { key: "D5", label: "5D Done" },
         { key: "D10", label: "10D Done" },
@@ -6077,7 +6359,13 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         if (signalFilterScanner !== "ALL") {
           list = list.filter(sig => sig.scanName === signalFilterScanner);
         }
-        if (signalFilterStatus === "PENDING") {
+        if (signalFilterStatus === "HIT5") {
+          list = list.filter(sig => {
+            const lm = getSignalLiveMetrics(sig);
+            const hasData = (sig.daysElapsed || 0) >= 1 || (sig.latest && typeof sig.latest.peakPct === "number");
+            return hasData && lm.peakPct >= 5;
+          });
+        } else if (signalFilterStatus === "PENDING") {
           list = list.filter(sig => !sig.d5 || sig.d5.status !== "done");
         } else if (signalFilterStatus === "D5") {
           list = list.filter(sig => sig.d5 && sig.d5.status === "done");
