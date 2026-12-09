@@ -2,6 +2,8 @@ name: ConfluX Scanner & Dashboard
 
 on:
   workflow_dispatch: # Manual 1-click trigger from mobile GitHub app or website
+  schedule:
+    - cron: "5 13 * * 1-5" # Auto-run Mon-Fri at 6:35 PM IST (after NSE close & Delivery Bhavcopy)
 
 permissions:
   contents: write
@@ -26,6 +28,9 @@ jobs:
           npx playwright install --with-deps chromium
 
       - name: Run Chartink Scans & Update Dashboard
+        env:
+          CHARTINK_EMAIL: ${{ secrets.CHARTINK_EMAIL }}
+          CHARTINK_PASSWORD: ${{ secrets.CHARTINK_PASSWORD }}
         run: node main.js
 
       - name: Commit and Push Updated Results

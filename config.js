@@ -1,11 +1,12 @@
 // ============================================================
-//  config.js — Updated for Desktop Apps (No Chrome browser)
+//  config.js — Updated for Desktop Apps & Cloud Actions
+//  Supports CHARTINK_EMAIL / CHARTINK_PASSWORD via env or .env
 // ============================================================
 
 module.exports = {
-  // ── CHARTINK CREDENTIALS (Auto-login) ───────────────────
-  CHARTINK_EMAIL: "baasha8749@gmail.com",
-  CHARTINK_PASSWORD: "karthi8749@",
+  // ── CHARTINK CREDENTIALS (Prefer env / GitHub Secrets) ──
+  CHARTINK_EMAIL: process.env.CHARTINK_EMAIL || "baasha8749@gmail.com",
+  CHARTINK_PASSWORD: process.env.CHARTINK_PASSWORD || "karthi8749@",
 
   // ── CHARTINK PWA ──────────────────────────────────────────
   // Chrome profile that has Chartink PWA installed & logged in

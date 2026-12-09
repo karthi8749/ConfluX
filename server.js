@@ -4,6 +4,7 @@
 // ============================================================
 
 const http = require("http");
+const fs = require("fs");
 const { spawn } = require("child_process");
 const path = require("path");
 
@@ -108,10 +109,33 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // Serve local ConfluX dashboard & static assets safely
+  const MIME_TYPES = {
+    ".html": "text/html; charset=utf-8",
+    ".js": "application/javascript; charset=utf-8",
+    ".json": "application/json; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".svg": "image/svg+xml",
+    ".ico": "image/x-icon",
+    ".txt": "text/plain; charset=utf-8"
+  };
+  let reqPath = decodeURIComponent(url.pathname || "/");
+  if (reqPath === "/") reqPath = "/index.html";
+  const relPath = reqPath.replace(/^\/+/, "");
+  const fullPath = path.resolve(__dirname, relPath);
+  if (fullPath.startsWith(__dirname + path.sep) && fs.existsSync(fullPath) && fs.statSync(fullPath).isFile()) {
+    const ext = path.extname(fullPath).toLowerCase();
+    res.writeHead(200, { "Content-Type": MIME_TYPES[ext] || "application/octet-stream" });
+    fs.createReadStream(fullPath).pipe(res);
+    return;
+  }
+
   res.writeHead(404, { "Content-Type": "text/plain" });
   res.end("Not Found");
 });
 
 server.listen(PORT, "127.0.0.1", () => {
-  console.log(`⚡ ConfluX Local Runner active on http://127.0.0.1:${PORT}`);
+  console.log(`⚡ ConfluX Local Runner & Dashboard active on http://127.0.0.1:${PORT}`);
 });

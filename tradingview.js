@@ -7,7 +7,7 @@ const { execSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 const { generateDashboardHtml } = require("./dashboard_generator");
-const { fetchAllCandles } = require("./candle_fetcher");
+const { fetchAllCandles, fetchNiftyMoodContext } = require("./candle_fetcher");
 const { fetchLatestDeliveryMap, attachDeliveryToResults } = require("./delivery_fetcher");
 const { getTrackedSymbolsForCandles, updateSignalTracker } = require("./signal_tracker");
 
@@ -93,6 +93,13 @@ class TradingViewManager {
     const scanDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(now);
     const scanDateDisplay = new Intl.DateTimeFormat("en-IN", { day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }).format(now);
     const signalTrackerData = updateSignalTracker(results, candleMap, { scanDate, scanDateDisplay });
+    let marketContext = null;
+    try {
+      marketContext = await fetchNiftyMoodContext();
+      if (marketContext) {
+        console.log(`[Market] Nifty 50: ${marketContext.close} (${marketContext.changePct >= 0 ? "+" : ""}${marketContext.changePct}%) -> ${marketContext.mood}`);
+      }
+    } catch (_) {}
 
     // 6. Generate Interactive Visual Dashboard with PineScripts Engine
     const dashboardPath = path.resolve("dashboard.html");
@@ -102,7 +109,7 @@ class TradingViewManager {
       scanId: String(now.getTime()),
       scanDate,
       scanDateDisplay
-    }, candleMap, signalTrackerData);
+    }, candleMap, signalTrackerData, marketContext);
     fs.writeFileSync(dashboardPath, htmlContent, "utf-8");
     fs.writeFileSync(indexPath, htmlContent, "utf-8");
     fs.writeFileSync(path.resolve("cached_data.json"), JSON.stringify(results, null, 2), "utf-8");

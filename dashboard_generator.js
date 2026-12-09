@@ -13,9 +13,10 @@
 const fs = require("fs");
 const path = require("path");
 
-function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerData = null) {
+function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerData = null, marketContext = null) {
   const jsonResults = JSON.stringify(results);
   const jsonCandles = JSON.stringify(candleMap);
+  const jsonMarketContext = JSON.stringify(marketContext || null);
   const safeSignalTracker = signalTrackerData || {
     updatedAt: null,
     signals: [],
@@ -650,6 +651,147 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       padding: 1px 6px;
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.28);
+      font-weight: 700;
+    }
+    .btn-hdr-aplus {
+      background: rgba(249, 115, 22, 0.12);
+      color: #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.38);
+      white-space: nowrap;
+    }
+    .btn-hdr-aplus:hover {
+      background: rgba(249, 115, 22, 0.22);
+      border-color: #f97316;
+      transform: translateY(-1px);
+    }
+    .btn-hdr-aplus.active {
+      background: linear-gradient(135deg, #f97316, #ea580c);
+      color: #ffffff;
+      border-color: #fb923c;
+      box-shadow: 0 2px 12px rgba(249, 115, 22, 0.45);
+      font-weight: 800;
+    }
+    .market-indices-strip {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px 14px;
+      margin-top: 4px;
+    }
+    .market-idx-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: rgba(148, 163, 184, 0.85);
+      transition: var(--transition);
+    }
+    .market-idx-item:hover {
+      opacity: 1;
+    }
+    .market-idx-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .market-idx-item.bull .market-idx-dot { background: rgba(52, 211, 153, 0.85); }
+    .market-idx-item.choppy .market-idx-dot { background: rgba(251, 191, 36, 0.85); }
+    .market-idx-item.bear .market-idx-dot { background: rgba(248, 113, 113, 0.85); }
+    .market-idx-name { color: rgba(203, 213, 225, 0.8); font-weight: 700; }
+    .market-idx-val { color: rgba(148, 163, 184, 0.88); font-weight: 500; }
+    .market-idx-item.bull .market-idx-trend { color: rgba(52, 211, 153, 0.82); font-weight: 700; }
+    .market-idx-item.choppy .market-idx-trend { color: rgba(251, 191, 36, 0.82); font-weight: 700; }
+    .market-idx-item.bear .market-idx-trend { color: rgba(248, 113, 113, 0.82); font-weight: 700; }
+    body[data-theme="light"] .market-idx-name { color: #334155; }
+    body[data-theme="light"] .market-idx-val { color: #64748b; }
+    body[data-theme="light"] .market-idx-item.bull .market-idx-trend { color: #059669; }
+    body[data-theme="light"] .market-idx-item.choppy .market-idx-trend { color: #d97706; }
+    body[data-theme="light"] .market-idx-item.bear .market-idx-trend { color: #dc2626; }
+    .setup-score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 5px;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 800;
+      white-space: nowrap;
+      cursor: help;
+    }
+    .setup-score-badge.aplus {
+      background: rgba(16, 185, 129, 0.16);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+    .setup-score-badge.good {
+      background: rgba(56, 189, 248, 0.12);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+    }
+    .setup-score-badge.weak {
+      background: rgba(148, 163, 184, 0.1);
+      color: var(--text-muted);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .setup-warn-tag {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .pos-calc-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      padding: 4px 14px;
+      background: rgba(8, 13, 25, 0.78);
+      border-bottom: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      flex-shrink: 0;
+    }
+    body[data-theme="light"] .pos-calc-bar {
+      background: #f1f5f9;
+    }
+    .pos-calc-inputs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+    }
+    .pos-calc-input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 1px 5px;
+      outline: none;
+    }
+    .pos-calc-input:focus {
+      border-color: var(--accent);
+    }
+    .pos-calc-metrics {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
       font-weight: 700;
     }
     body[data-theme="light"] .btn-hdr-fav {
@@ -2421,8 +2563,12 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           </div>
         </div>
 
-        <!-- Quick Header Access: Favourites, Watchlist & Auto-Signal Tracker -->
+        <!-- Quick Header Access: Favourites, Watchlist, Signals & A+ Filter -->
         <div class="header-quick-lists">
+          <button type="button" class="btn btn-hdr-aplus" id="hdrAplusBtn" onclick="toggleAplusFilter()" title="Show ONLY Top A+ Pullback Setups (Score >= 75)">
+            <span>🔥 A+</span>
+            <span class="hdr-list-count" id="hdrAplusCount">0</span>
+          </button>
           <button type="button" class="btn btn-hdr-fav" id="hdrFavBtn" onclick="selectFavourites()" title="Scan Favourites (Auto-resets on next scan)">
             <span>⭐ Favourites</span>
             <span class="hdr-list-count" id="hdrFavCount">0</span>
@@ -2459,6 +2605,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           </button>
         </div>
       </div>
+      <div id="niftyMoodContainer" style="width:100%;"></div>
     </div>
 
     <!-- Full-Width Table Workspace -->
@@ -2562,6 +2709,17 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         <!-- Last 3 Candles (Day-2 -> Day-1 -> Today) & Chart Pattern Strip -->
         <div class="pattern-strip" id="patternStrip" style="display:none;"></div>
 
+        <!-- Auto Position Sizing & Risk-Reward Strip -->
+        <div class="pos-calc-bar" id="posCalcBar" style="display:none;">
+          <div class="pos-calc-inputs">
+            <span>Cap ₹</span>
+            <input type="number" class="pos-calc-input" id="riskCapInput" style="width:68px;" min="1000" step="5000" oninput="onRiskSettingsChange()">
+            <span>Risk%</span>
+            <input type="number" class="pos-calc-input" id="riskPctInput" style="width:44px;" min="0.25" max="10" step="0.25" oninput="onRiskSettingsChange()">
+          </div>
+          <div class="pos-calc-metrics" id="posCalcMetrics"></div>
+        </div>
+
         <div id="mainCandleChart" style="width: 100%; flex: 7; min-height: 0; position: relative;">
           <!-- GPU Zero-Lag Canvas Overlay -->
           <canvas id="smcCanvas"></canvas>
@@ -2643,6 +2801,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     const currentScanId = "${scanId}";
     const currentScanDate = "${scanDate}";
     const currentScanDateDisplay = "${scanDateDisplay}";
+    const marketContext = ${jsonMarketContext};
     const SCAN_ORDER_STORAGE_KEY = "conflux_scan_order_v1";
     const defaultScanNames = Object.keys(data);
 
@@ -2686,6 +2845,16 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     let currentPatternData = null;
     let smcAnimFrame = null;
     const patternCache = {};
+    const setupScoreCache = {};
+    let onlyAplusFilter = false;
+    let liveMarketContext = marketContext || null;
+
+    let riskCapital = (function() {
+      try { return Math.max(1000, parseFloat(localStorage.getItem("conflux_risk_capital")) || 100000); } catch (_) { return 100000; }
+    })();
+    let riskPct = (function() {
+      try { return Math.max(0.25, Math.min(10, parseFloat(localStorage.getItem("conflux_risk_pct")) || 1)); } catch (_) { return 1; }
+    })();
 
     // Real-Time Live Market Quotes Store (TradingView Scanner Engine)
     let liveQuotesMap = {};
@@ -4868,6 +5037,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       // 5b. Last 3 Candles & Classical Chart Pattern Analysis
       currentPatternData = getPatternsForSymbol(symbol);
       renderPatternStrip(symbol, currentPatternData);
+      updatePositionCalcDisplay(symbol, currentPatternData);
       applyIndicatorsVisibility();
 
       // 6. AUTO-FRAME TO SHOW FULL PATTERN + LAST 48 BARS WITH 5.5 BARS RIGHT PADDING
@@ -4901,6 +5071,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       const favBtn = document.getElementById("hdrFavBtn");
       const watchBtn = document.getElementById("hdrWatchBtn");
       const sigBtn = document.getElementById("hdrSignalsBtn");
+      const aplusBtn = document.getElementById("hdrAplusBtn");
       const favCountEl = document.getElementById("hdrFavCount");
       const watchCountEl = document.getElementById("hdrWatchCount");
       const sigCountEl = document.getElementById("hdrSignalCount");
@@ -4914,6 +5085,238 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       if (favBtn) favBtn.classList.toggle("active", activeMode === "favourites");
       if (watchBtn) watchBtn.classList.toggle("active", activeMode === "watchlist");
       if (sigBtn) sigBtn.classList.toggle("active", activeMode === "signals");
+      if (aplusBtn) aplusBtn.classList.toggle("active", onlyAplusFilter);
+    }
+
+    function renderMarketMoodPill() {
+      const box = document.getElementById("niftyMoodContainer");
+      if (!box) return;
+      const mc = liveMarketContext;
+      const list = (mc && Array.isArray(mc.indices) && mc.indices.length)
+        ? mc.indices
+        : ((mc && mc.close) ? [mc] : []);
+      if (list.length === 0) {
+        box.innerHTML = "";
+        return;
+      }
+
+      const itemsHtml = list.map(idx => {
+        const cls = idx.mood === "BULLISH" ? "bull" : (idx.mood === "BEARISH" ? "bear" : "choppy");
+        const trendWord = idx.mood === "BULLISH" ? "Uptrend" : (idx.mood === "BEARISH" ? "Risk-Off" : "Mixed");
+        const sign = idx.changePct > 0 ? "+" : "";
+        const chgStr = (idx.changePct != null && !isNaN(idx.changePct)) ? (" (" + sign + Number(idx.changePct).toFixed(2) + "%)") : "";
+        const emaTxt = (idx.ema20 && idx.ema50) ? (" • 20E:" + Math.round(idx.ema20) + " / 50E:" + Math.round(idx.ema50)) : "";
+        const tip = (idx.advice || idx.symbol) + emaTxt + (idx.date ? " (" + idx.date + ")" : "");
+        return '<span class="market-idx-item ' + cls + '" title="' + tip.replace(/"/g, "&quot;") + '" onclick="showToast(this.title)">' +
+          '<span class="market-idx-dot"></span>' +
+          '<span class="market-idx-name">' + idx.symbol + '</span>' +
+          '<span class="market-idx-val">' + formatInrNum(idx.close) + chgStr + '</span>' +
+          '<span class="market-idx-trend">' + trendWord + '</span>' +
+        '</span>';
+      }).join("");
+
+      box.innerHTML = '<div class="market-indices-strip">' + itemsHtml + '</div>';
+    }
+
+    function computeSetupScore(symbol, rowObj) {
+      const sym = (symbol || "").toUpperCase();
+      const cacheKey = sym + "__" + (rowObj && rowObj.delivery ? rowObj.delivery : "-");
+      if (setupScoreCache[cacheKey]) return setupScoreCache[cacheKey];
+
+      const candles = getCandlesForSymbol(sym);
+      const pd = getPatternsForSymbol(sym);
+      if (!candles || candles.length < 22) {
+        return { score: 45, grade: "WEAK", warnings: [], breakdown: "Insufficient candles" };
+      }
+
+      const last = candles[candles.length - 1];
+      const c = last.close || 0;
+      const ema9Arr = calcEMA(candles, 9);
+      const ema21Arr = calcEMA(candles, 21);
+      const rsiArr = calcRSI(candles, 14);
+      const mfiArr = calcMFI(candles, 14);
+      const e9 = ema9Arr.length ? ema9Arr[ema9Arr.length - 1].value : c;
+      const e21 = ema21Arr.length ? ema21Arr[ema21Arr.length - 1].value : c;
+      const rsi = rsiArr.length ? rsiArr[rsiArr.length - 1].value : 50;
+      const mfi = mfiArr.length ? mfiArr[mfiArr.length - 1].value : 50;
+
+      const warnings = [];
+      const parts = [];
+      let score = 0;
+
+      // 1. Trend Alignment (25)
+      if (c > e21 && e9 > e21) {
+        score += 25;
+        parts.push("Trend +25");
+      } else if (c > e21) {
+        score += 14;
+        parts.push("Above21 +14");
+      } else if (c > e9) {
+        score += 6;
+        parts.push("Bounce +6");
+      } else {
+        parts.push("Trend +0");
+        warnings.push("⚠️ Below EMA21");
+      }
+
+      // 2. Institutional Delivery % (20)
+      const deliv = parseNumeric(rowObj && rowObj.delivery ? rowObj.delivery : 0);
+      if (deliv >= 55) { score += 20; parts.push("Deliv +20"); }
+      else if (deliv >= 45) { score += 15; parts.push("Deliv +15"); }
+      else if (deliv >= 35) { score += 8; parts.push("Deliv +8"); }
+      else { score += 2; parts.push("Deliv +2"); }
+
+      // 3. Pullback Proximity / Anti-Chasing (20)
+      const dist21 = e21 > 0 ? ((c - e21) / e21) * 100 : 0;
+      const prev3Close = candles.length >= 4 ? candles[candles.length - 4].close : c;
+      const gain3d = prev3Close > 0 ? ((c - prev3Close) / prev3Close) * 100 : 0;
+      if (dist21 >= -1.5 && dist21 <= 4.0 && gain3d <= 7.0) {
+        score += 20;
+        parts.push("Pullback +20");
+      } else if (dist21 > 4.0 && dist21 <= 7.0 && gain3d <= 8.0) {
+        score += 10;
+        parts.push("MidDist +10");
+      } else if (dist21 > 7.5 || gain3d > 7.5) {
+        parts.push("Extended +0");
+        warnings.push("⚠️ Extended +" + Math.max(dist21, gain3d).toFixed(1) + "%");
+      } else {
+        score += 5;
+        parts.push("Deep +5");
+      }
+
+      // 4. Momentum Sweet Spot (15)
+      if (rsi >= 48 && rsi <= 70 && mfi >= 50) {
+        score += 15;
+        parts.push("Mom +15");
+      } else if (rsi >= 44 && rsi <= 74) {
+        score += 9;
+        parts.push("Mom +9");
+      } else if (rsi >= 78) {
+        parts.push("OB +0");
+        warnings.push("⚠️ RSI Overbought (" + rsi.toFixed(0) + ")");
+      } else {
+        score += 4;
+        parts.push("Mom +4");
+      }
+
+      // 5. Pattern & Historical Scanner Edge (20)
+      const cp = pd && pd.chartPattern && pd.chartPattern.primary;
+      const conf = confluenceMap[sym];
+      const patPts = ((cp && cp.bias === "bullish") || (conf && conf.count >= 2)) ? 10 : 4;
+      score += patPts;
+
+      let bestWr = null, maxCompleted = 0;
+      const scanNamesForSym = (conf && conf.scans) ? conf.scans : (rowObj && rowObj.matchedFilters ? rowObj.matchedFilters : []);
+      const reportScanners = (signalTrackerData && signalTrackerData.scannerReport && signalTrackerData.scannerReport.scanners) || [];
+      scanNamesForSym.forEach(sn => {
+        const rep = reportScanners.find(r => r.scanName === sn);
+        if (rep && rep.d5 && rep.d5.completed >= 2 && typeof rep.d5.winRate === "number") {
+          maxCompleted = Math.max(maxCompleted, rep.d5.completed);
+          if (bestWr === null || rep.d5.winRate > bestWr) bestWr = rep.d5.winRate;
+        }
+      });
+      let edgePts = 5;
+      if (bestWr !== null) {
+        if (bestWr >= 55) edgePts = 10;
+        else if (bestWr >= 42) edgePts = 6;
+        else if (bestWr < 25 && maxCompleted >= 5) {
+          edgePts = 0;
+          warnings.push("⚠️ Low 5D WR (" + bestWr.toFixed(0) + "%)");
+        } else edgePts = 3;
+      }
+      score += edgePts;
+      parts.push("Edge +" + (patPts + edgePts));
+
+      const finalScore = Math.max(0, Math.min(100, Math.round(score)));
+      const grade = finalScore >= 75 ? "A+" : (finalScore >= 58 ? "B" : "LOW");
+      const out = {
+        score: finalScore,
+        grade,
+        warnings,
+        breakdown: "Score " + finalScore + "/100: " + parts.join(" | ") + " | RSI " + rsi.toFixed(0) + " | MFI " + mfi.toFixed(0)
+      };
+      setupScoreCache[cacheKey] = out;
+      return out;
+    }
+
+    function toggleAplusFilter() {
+      if (activeMode === "signals") {
+        activeMode = "confluence";
+      }
+      onlyAplusFilter = !onlyAplusFilter;
+      renderSidebar();
+      renderContent();
+      showToast(onlyAplusFilter ? "🔥 Showing ONLY A+ High-Probability Setups (Score >= 75)" : "Showing all stocks in view");
+    }
+
+    function onRiskSettingsChange() {
+      const capEl = document.getElementById("riskCapInput");
+      const pctEl = document.getElementById("riskPctInput");
+      if (capEl) riskCapital = Math.max(1000, parseFloat(capEl.value) || 100000);
+      if (pctEl) riskPct = Math.max(0.25, Math.min(10, parseFloat(pctEl.value) || 1));
+      try {
+        localStorage.setItem("conflux_risk_capital", String(riskCapital));
+        localStorage.setItem("conflux_risk_pct", String(riskPct));
+      } catch (_) {}
+      if (currentHoverSymbol) updatePositionCalcDisplay(currentHoverSymbol, currentPatternData);
+    }
+
+    function updatePositionCalcDisplay(symbol, patData) {
+      const bar = document.getElementById("posCalcBar");
+      const metricsEl = document.getElementById("posCalcMetrics");
+      const capEl = document.getElementById("riskCapInput");
+      const pctEl = document.getElementById("riskPctInput");
+      if (!bar || !metricsEl || !symbol) return;
+
+      if (capEl && document.activeElement !== capEl) capEl.value = String(riskCapital);
+      if (pctEl && document.activeElement !== pctEl) pctEl.value = String(riskPct);
+
+      const pd = patData || getPatternsForSymbol(symbol);
+      const candles = (pd && pd.candles && pd.candles.length) ? pd.candles : getCandlesForSymbol(symbol);
+      if (!candles || candles.length === 0) {
+        bar.style.display = "none";
+        return;
+      }
+
+      const last = candles[candles.length - 1];
+      const entry = last.close || 0;
+      if (entry <= 0) {
+        bar.style.display = "none";
+        return;
+      }
+
+      const ema21Arr = calcEMA(candles, 21);
+      const e21 = ema21Arr.length ? ema21Arr[ema21Arr.length - 1].value : entry * 0.96;
+      const cp = pd && pd.chartPattern && pd.chartPattern.primary;
+
+      let sl = (cp && cp.sl && cp.bias !== "bearish" && cp.sl < entry)
+        ? cp.sl
+        : Math.round(Math.min(e21 * 0.992, entry * 0.96) * 100) / 100;
+      if (sl >= entry * 0.995) sl = Math.round(entry * 0.965 * 100) / 100;
+
+      const riskPerShare = Math.max(0.05, entry - sl);
+      const slPct = (riskPerShare / entry) * 100;
+
+      let tp = (cp && cp.target && cp.bias !== "bearish" && cp.target > entry)
+        ? cp.target
+        : Math.round((entry + riskPerShare * 2.5) * 100) / 100;
+      const tpPct = ((tp - entry) / entry) * 100;
+      const rr = tpPct / Math.max(0.1, slPct);
+
+      const riskBudget = riskCapital * (riskPct / 100);
+      const qty = Math.max(0, Math.floor(riskBudget / riskPerShare));
+      const posVal = Math.round(qty * entry);
+
+      const snap = findStockSnapshot(symbol);
+      const sc = computeSetupScore(symbol, snap ? snap.stock : {});
+      const scCls = sc.grade === "A+" ? "#34d399" : (sc.grade === "B" ? "#7dd3fc" : "#94a3b8");
+
+      metricsEl.innerHTML =
+        '<span style="color:' + scCls + ';" title="' + sc.breakdown.replace(/"/g, "&quot;") + '">🎯 ' + sc.score + ' ' + sc.grade + '</span>' +
+        '<span style="color:var(--text);">Qty: <b style="color:#38bdf8;">' + qty + '</b> <span style="color:var(--text-muted); font-weight:500;">(₹' + formatInrNum(posVal) + ')</span></span>' +
+        '<span style="color:#f87171;">SL: ₹' + sl + ' (-' + slPct.toFixed(1) + '% | Risk ₹' + Math.round(qty * riskPerShare).toLocaleString("en-IN") + ')</span>' +
+        '<span style="color:#34d399;">R:R 1:' + rr.toFixed(1) + ' (+' + tpPct.toFixed(1) + '%)</span>';
+      bar.style.display = "flex";
     }
 
     // ── CANDLESTICK (LAST 3 DAYS) & CHART PATTERN ENGINE ─────
@@ -6461,6 +6864,9 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       }
 
       delete patternCache[sym];
+      Object.keys(setupScoreCache).forEach(k => {
+        if (k.startsWith(sym + "__")) delete setupScoreCache[k];
+      });
     }
 
     function applyLiveQuoteToStockRow(s) {
@@ -6655,6 +7061,33 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           (s.scanName || "").toLowerCase().includes(searchQuery) ||
           (s.scanDateDisplay || "").toLowerCase().includes(searchQuery)
         );
+      }
+
+      // Compute A+ Trade Quality Score for non-signal views
+      let aplusCount = 0;
+      if (activeMode !== "signals") {
+        stocks.forEach(s => {
+          s._setup = computeSetupScore(s.symbol, s);
+          if (s._setup && s._setup.score >= 75) aplusCount++;
+        });
+      } else {
+        // Count A+ across unique scan stocks when viewing Signal Tracker
+        Object.values(confluenceMap).forEach(s => {
+          const sc = computeSetupScore(s.symbol, s);
+          if (sc && sc.score >= 75) aplusCount++;
+        });
+      }
+      const aplusCountEl = document.getElementById("hdrAplusCount");
+      if (aplusCountEl) aplusCountEl.innerText = String(aplusCount);
+      const aplusBtnEl = document.getElementById("hdrAplusBtn");
+      if (aplusBtnEl) aplusBtnEl.classList.toggle("active", onlyAplusFilter && activeMode !== "signals");
+
+      if (onlyAplusFilter && activeMode !== "signals") {
+        stocks = stocks.filter(s => s._setup && s._setup.score >= 75);
+        desc = desc + " • 🔥 Filtered to " + stocks.length + " A+ Setup" + (stocks.length === 1 ? "" : "s") + " (Score ≥ 75)";
+        if (!sortColumn) {
+          stocks.sort((a, b) => (b._setup ? b._setup.score : 0) - (a._setup ? a._setup.score : 0));
+        }
       }
 
       // Apply Sorting
@@ -6919,6 +7352,14 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           rowPatternsHtml = '<div class="tbl-pat-row"><div class="pat-text-line" title="' + chainTitle + '">🕯️ ' + chainTextHtml + '</div>' + cpLine + '</div>';
         }
 
+        const sc = s._setup || computeSetupScore(s.symbol, s);
+        const scCls = sc.grade === "A+" ? "aplus" : (sc.grade === "B" ? "good" : "weak");
+        const scPrefix = sc.grade === "A+" ? "🔥 " : "";
+        const scoreBadgeHtml = '<span class="setup-score-badge ' + scCls + '" title="' + sc.breakdown.replace(/"/g, "&quot;") + '">' + scPrefix + sc.score + (sc.grade !== "LOW" ? ' ' + sc.grade : '') + '</span>';
+        const warnTagsHtml = (sc.warnings && sc.warnings.length > 0)
+          ? '<div style="display:flex; flex-wrap:wrap; gap:3px; margin-top:2px;">' + sc.warnings.map(w => '<span class="setup-warn-tag">' + w + '</span>').join('') + '</div>'
+          : '';
+
         tr.innerHTML = \`
           <td style="color:var(--text-muted); font-size:0.75rem;">\${i + 1}</td>
           <td>
@@ -6929,6 +7370,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
                     onclick="onSymbolClick(event, '\${s.symbol}')"
                     title="Hover to view PineScript Chart | Click to Pin">\${s.symbol}</span>
               \${confluenceHtml}
+              \${scoreBadgeHtml}
             </div>
             <div class="stock-actions-row">
               \${favBtnHtml}
@@ -6941,6 +7383,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
                 </svg>
               </button>
             </div>
+            \${warnTagsHtml}
             \${extraTags}
           </td>
           <td class="company-name-cell">
@@ -7041,7 +7484,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           method: "POST",
           headers: { "Content-Type": "text/plain" },
           body: JSON.stringify({
-            symbols: { tickers: nseTickers },
+            symbols: { tickers: [...nseTickers, "NSE:NIFTY", "NSE:BANKNIFTY", "NSE:CNXIT"] },
             columns: ["open", "high", "low", "close", "change", "change_abs", "volume"]
           })
         });
@@ -7049,8 +7492,29 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         const json = await res.json();
         let updatedCount = 0;
         const touchedSymbols = [];
+        const indexTickers = new Set(["NSE:NIFTY", "NSE:BANKNIFTY", "NSE:CNXIT"]);
         if (json && json.data) {
           json.data.forEach(item => {
+            if (indexTickers.has(item.s)) {
+              const nClose = Number(item.d[3]);
+              const nChg = Number(item.d[4]);
+              if (nClose > 0 && liveMarketContext) {
+                const list = Array.isArray(liveMarketContext.indices) ? liveMarketContext.indices : [liveMarketContext];
+                const match = list.find(x => x.tvSymbol === item.s || (item.s === "NSE:NIFTY" && x.symbol && x.symbol.toUpperCase().includes("NIFTY 50")));
+                if (match) {
+                  match.close = Math.round(nClose * 100) / 100;
+                  match.changePct = Math.round(nChg * 100) / 100;
+                  match.date = "Live";
+                  const e20 = match.ema20 || nClose;
+                  const e50 = match.ema50 || nClose;
+                  if (nClose > e20 && e20 >= e50) { match.mood = "BULLISH"; match.advice = match.symbol + ": Uptrend (Above 20 & 50 EMA)"; }
+                  else if (nClose < e20 && nClose < e50) { match.mood = "BEARISH"; match.advice = match.symbol + ": Risk-Off (Below 20 & 50 EMA)"; }
+                  else { match.mood = "CHOPPY"; match.advice = match.symbol + ": Mixed / Sideways"; }
+                }
+                renderMarketMoodPill();
+              }
+              return;
+            }
             const clean = item.s.replace(/^NSE:/, "").replace(/^BSE:/, "");
             const quoteObj = {
               open: item.d[0],
@@ -7221,6 +7685,9 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         syms.forEach(sym => {
           if (updatedLiveMap[sym]) applyLiveCandleUpdate(sym, updatedLiveMap[sym]);
           delete patternCache[sym];
+      Object.keys(setupScoreCache).forEach(k => {
+        if (k.startsWith(sym + "__")) delete setupScoreCache[k];
+      });
         });
 
         // 4. Recompute and save updated patterns (keeping item.prevPatterns untouched)
@@ -7308,6 +7775,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     });
 
     initTheme();
+    renderMarketMoodPill();
     renderSidebar();
     renderContent();
 

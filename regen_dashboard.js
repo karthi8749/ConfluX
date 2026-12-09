@@ -2,7 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { generateDashboardHtml } = require('./dashboard_generator.js');
 const { fetchLatestDeliveryMap, attachDeliveryToResults } = require('./delivery_fetcher.js');
-const { fetchAllCandles } = require('./candle_fetcher.js');
+const { fetchAllCandles, fetchNiftyMoodContext } = require('./candle_fetcher.js');
 const { getTrackedSymbolsForCandles, updateSignalTracker } = require('./signal_tracker.js');
 
 (async () => {
@@ -58,13 +58,20 @@ const { getTrackedSymbolsForCandles, updateSignalTracker } = require('./signal_t
   }
 
   const signalTrackerData = updateSignalTracker(data, candleStore, { scanDate, scanDateDisplay });
+  let marketContext = null;
+  try {
+    marketContext = await fetchNiftyMoodContext();
+    if (marketContext) {
+      console.log(`[Market] Nifty 50: ${marketContext.close} (${marketContext.changePct >= 0 ? '+' : ''}${marketContext.changePct}%) -> ${marketContext.mood}`);
+    }
+  } catch (_) {}
 
   const newHtml = generateDashboardHtml(data, {
     totalUnique: uniqueSyms.size || 145,
     scanId: String(scanTime.getTime()),
     scanDate,
     scanDateDisplay
-  }, candleStore, signalTrackerData);
+  }, candleStore, signalTrackerData, marketContext);
 
   fs.writeFileSync('index.html', newHtml, 'utf8');
   fs.writeFileSync('dashboard.html', newHtml, 'utf8');
