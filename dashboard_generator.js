@@ -1458,6 +1458,47 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     .table-container.signals-mode td {
       padding: 8px 6px;
     }
+    /* Clean numbers-only display in Signal Tracker (no outer boxes) */
+    .table-container.signals-mode .movement-pill,
+    .table-container.signals-mode .horizon-pill,
+    .table-container.signals-mode .peak-hit-badge {
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+    .table-container.signals-mode .horizon-pill.pending {
+      font-size: 0.74rem;
+    }
+    .pat-compare-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .pat-ver-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .pat-ver-row.prev-row {
+      opacity: 0.72;
+    }
+    .pat-ver-row.upd-row {
+      padding-left: 6px;
+      border-left: 2px solid rgba(56, 189, 248, 0.58);
+    }
+    .pat-ver-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+    }
+    .pat-ver-row.upd-row .pat-ver-tag {
+      color: #38bdf8;
+    }
     @media (max-width: 768px) {
       .signal-kpi-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1505,6 +1546,20 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       border-color: #ef4444;
       color: #f87171;
       background: rgba(239, 68, 68, 0.12);
+    }
+    .mini-action-btn.pat-refresh-btn {
+      background: rgba(168, 85, 247, 0.14);
+      border-color: rgba(192, 132, 252, 0.42);
+      color: #d8b4fe;
+    }
+    .mini-action-btn.pat-refresh-btn:hover {
+      background: rgba(168, 85, 247, 0.25);
+      border-color: #c084fc;
+      color: #f3e8ff;
+    }
+    .mini-action-btn.pat-refresh-btn.loading {
+      opacity: 0.65;
+      pointer-events: none;
     }
 
     .filter-date-cell {
@@ -2876,6 +2931,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           delivery: s.delivery || "-",
           sourceFilter: snap.filterName,
           matchedFilters: snap.matchedFilters,
+          prevPatterns: capturePatternSnapshot(s.symbol, currentScanDateDisplay),
+          updatedPatterns: null,
           addedAt: Date.now()
         });
         saveFavourites();
@@ -2941,7 +2998,9 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         lastPriceFormatted: (liveInfo && typeof liveInfo.price === "number") ? formatInrNum(liveInfo.price) : (s.price || "-"),
         lastChange: (liveInfo && typeof liveInfo.change === "number") ? ((liveInfo.change >= 0 ? "+" : "") + liveInfo.change.toFixed(2) + "%") : (s.change || "-"),
         lastVolume: (liveInfo && liveInfo.volume) ? formatInrNum(liveInfo.volume) : (s.volume || "-"),
-        lastDelivery: s.delivery || "-"
+        lastDelivery: s.delivery || "-",
+        prevPatterns: capturePatternSnapshot(s.symbol, currentScanDateDisplay),
+        updatedPatterns: null
       });
       saveWatchlist();
       showToast("👁️ Added " + s.symbol + " to Long-Term Watchlist");
@@ -5663,6 +5722,77 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       return res;
     }
 
+    function capturePatternSnapshot(symbol, dateLabel, timeLabel) {
+      const pd = getPatternsForSymbol(symbol);
+      if (!pd) return null;
+      const cp = pd.chartPattern && pd.chartPattern.primary;
+      return {
+        date: dateLabel || currentScanDateDisplay || "-",
+        updatedAt: timeLabel || null,
+        candles: Array.isArray(pd.last3Candles)
+          ? pd.last3Candles.map(c => ({
+              shortName: c.shortName || c.name,
+              name: c.name,
+              bias: c.bias,
+              dayLabel: c.dayLabel,
+              dateLabel: c.dateLabel
+            }))
+          : [],
+        chartPattern: cp ? {
+          name: cp.name,
+          bias: cp.bias,
+          status: cp.status || "",
+          levelLabel: cp.levelLabel || ""
+        } : null
+      };
+    }
+
+    (function syncSavedListPrevPatternsOnBoot() {
+      let favChanged = false;
+      favourites.forEach(f => {
+        if (f && f.symbol && !f.prevPatterns) {
+          f.prevPatterns = capturePatternSnapshot(f.symbol, currentScanDateDisplay);
+          favChanged = true;
+        }
+      });
+      if (favChanged) saveFavourites();
+
+      let watchChanged = false;
+      watchlist.forEach(w => {
+        if (w && w.symbol && !w.prevPatterns) {
+          w.prevPatterns = capturePatternSnapshot(w.symbol, w.addedDateDisplay || currentScanDateDisplay);
+          watchChanged = true;
+        }
+      });
+      if (watchChanged) saveWatchlist();
+    })();
+
+    function getSavedPatternItem(symbol) {
+      const sym = (symbol || "").toUpperCase();
+      if (activeMode === "favourites") {
+        return favourites.find(f => (f.symbol || "").toUpperCase() === sym) || watchlist.find(w => (w.symbol || "").toUpperCase() === sym) || null;
+      }
+      if (activeMode === "watchlist") {
+        return watchlist.find(w => (w.symbol || "").toUpperCase() === sym) || favourites.find(f => (f.symbol || "").toUpperCase() === sym) || null;
+      }
+      return watchlist.find(w => (w.symbol || "").toUpperCase() === sym) || favourites.find(f => (f.symbol || "").toUpperCase() === sym) || null;
+    }
+
+    function buildSnapshotTableLines(snap) {
+      if (!snap || !Array.isArray(snap.candles) || snap.candles.length === 0) return "";
+      const chainTitle = snap.candles.map(c => (c.dayLabel || "") + " (" + (c.dateLabel || "") + "): " + (c.name || "")).join(" | ");
+      const chainTextHtml = snap.candles.map(c => {
+        const cls = c.bias === "bullish" ? "pat-txt-bull" : (c.bias === "bearish" ? "pat-txt-bear" : "pat-txt-neut");
+        return '<span class="' + cls + '">' + (c.shortName || c.name) + '</span>';
+      }).join(' <span class="pat-arrow">→</span> ');
+      const cp = snap.chartPattern;
+      const cpTitle = cp ? (cp.name + (cp.status ? " (" + cp.status + ")" : "") + " " + (cp.levelLabel || "")) : "";
+      const cpLine = cp
+        ? '<div class="pat-text-line" title="' + cpTitle.replace(/"/g, "&quot;") + '">📐 <span class="pat-txt-chart">' + cp.name + '</span></div>'
+        : "";
+      return '<div class="pat-text-line" title="' + chainTitle.replace(/"/g, "&quot;") + '">🕯️ ' + chainTextHtml + '</div>' + cpLine;
+    }
+
     function biasToClass(bias) {
       if (bias === "bullish") return "pat-bull";
       if (bias === "bearish") return "pat-bear";
@@ -5695,9 +5825,22 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         return '<span class="candle-step ' + cls + '">' + cp.name + statusPart + lvlPart + learnLink + '</span>';
       }).join(' <span class="pat-arrow">|</span> ');
 
+      let prevStripHtml = "";
+      const savedItem = getSavedPatternItem(symbol);
+      if (savedItem && savedItem.prevPatterns && savedItem.updatedPatterns) {
+        const prev = savedItem.prevPatterns;
+        const prevCandles = (prev.candles || []).map(c => c.shortName || c.name).join(" → ");
+        const prevCp = prev.chartPattern ? (prev.chartPattern.name + (prev.chartPattern.levelLabel ? " " + prev.chartPattern.levelLabel : "")) : "-";
+        prevStripHtml = '<div class="pat-line" style="opacity:0.74;"><span class="pat-lbl">🕒 Prev (' + (prev.date || "-") + ')</span>' +
+          '<span class="candle-step pat-neut">🕯️ ' + prevCandles + '</span>' +
+          '<span class="pat-arrow">|</span>' +
+          '<span class="candle-step pat-chart">📐 ' + prevCp + '</span></div>';
+      }
+
       strip.innerHTML =
         '<div class="pat-line"><span class="pat-lbl">🕯️ Last 3 Candles</span>' + stepsHtml + '</div>' +
-        '<div class="pat-line"><span class="pat-lbl">📐 Chart Pattern</span>' + cpHtml + '</div>';
+        '<div class="pat-line"><span class="pat-lbl">📐 Chart Pattern</span>' + cpHtml + '</div>' +
+        prevStripHtml;
       strip.style.display = "flex";
     }
 
@@ -6459,7 +6602,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
               <span class="context-stat-pill" style="color:#facc15; border-color:rgba(250,204,21,0.3);">⭐ Session Picks: \${stocks.length}</span>
               <span>Scan Date: <b>\${currentScanDateDisplay}</b> • Automatically resets on next scan run</span>
             </div>
-            \${stocks.length > 0 ? '<button type="button" class="mini-action-btn danger" onclick="clearFavourites()">' + TRASH_SVG + ' Clear Favourites</button>' : ''}
+            \${stocks.length > 0 ? '<div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><button type="button" class="mini-action-btn pat-refresh-btn" id="updateSavedPatBtn" onclick="updateSavedListPatterns(&quot;favourites&quot;)" title="Refresh latest candles & detect updated patterns while keeping Prev patterns">🔄 Update Patterns</button><button type="button" class="mini-action-btn danger" onclick="clearFavourites()">' + TRASH_SVG + ' Clear Favourites</button></div>' : ''}
           \`;
         }
       } else if (activeMode === "watchlist") {
@@ -6487,7 +6630,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
                 <span class="context-stat-pill" style="color:\${avgColor};">Avg Move: \${avgSign}\${avgMove.toFixed(2)}%</span>
               \` : '<span>Tap 👁️ on any stock row or chart popup to watch long-term</span>'}
             </div>
-            \${stocks.length > 0 ? '<button type="button" class="mini-action-btn" onclick="updateLivePercentage()">🔄 Refresh Live Movement</button>' : ''}
+            \${stocks.length > 0 ? '<div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;"><button type="button" class="mini-action-btn pat-refresh-btn" id="updateSavedPatBtn" onclick="updateSavedListPatterns(&quot;watchlist&quot;)" title="Refresh latest candles & detect updated patterns while keeping Prev patterns">🔄 Update Patterns</button><button type="button" class="mini-action-btn" onclick="updateLivePercentage()">🔄 Refresh Live Movement</button></div>' : ''}
           \`;
         }
       } else if (activeMode === "signals") {
@@ -6751,7 +6894,18 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
 
         const patData = getPatternsForSymbol(s.symbol);
         let rowPatternsHtml = "";
-        if (patData && patData.last3Candles && patData.last3Candles.length > 0) {
+        if ((activeMode === "favourites" || activeMode === "watchlist") && s.updatedPatterns && s.prevPatterns) {
+          const prevDateTag = s.prevPatterns.date || s.addedDateDisplay || currentScanDateDisplay;
+          const updTag = s.updatedPatterns.date + (s.updatedPatterns.updatedAt ? " • " + s.updatedPatterns.updatedAt : "");
+          const prevBody = buildSnapshotTableLines(s.prevPatterns);
+          const updBody = buildSnapshotTableLines(s.updatedPatterns);
+          rowPatternsHtml = '<div class="pat-compare-block">' +
+            '<div class="pat-ver-row prev-row"><span class="pat-ver-tag">Prev (' + prevDateTag + ')</span>' + prevBody + '</div>' +
+            '<div class="pat-ver-row upd-row"><span class="pat-ver-tag">Updated (' + updTag + ')</span>' + updBody + '</div>' +
+          '</div>';
+        } else if ((activeMode === "favourites" || activeMode === "watchlist") && s.prevPatterns) {
+          rowPatternsHtml = '<div class="tbl-pat-row">' + buildSnapshotTableLines(s.prevPatterns) + '</div>';
+        } else if (patData && patData.last3Candles && patData.last3Candles.length > 0) {
           const l3 = patData.last3Candles;
           const chainTitle = l3.map(c => c.dayLabel + " (" + c.dateLabel + "): " + c.name).join(" | ");
           const chainTextHtml = l3.map(c => {
@@ -6987,6 +7141,128 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       } finally {
         if (btn) btn.classList.remove("loading");
         if (text) text.innerText = "Live %";
+      }
+    }
+
+    async function updateSavedListPatterns(listType) {
+      const targetList = listType === "watchlist" ? watchlist : favourites;
+      if (!targetList || targetList.length === 0) {
+        showToast("No stocks in " + (listType === "watchlist" ? "Watchlist" : "Favourites") + " to update.");
+        return;
+      }
+
+      const btn = document.getElementById("updateSavedPatBtn");
+      if (btn) {
+        btn.classList.add("loading");
+        btn.innerText = "⏳ Updating...";
+      }
+
+      try {
+        // Lock previous snapshot BEFORE updating candles so Prev patterns are always preserved
+        targetList.forEach(item => {
+          if (item && item.symbol && !item.prevPatterns) {
+            item.prevPatterns = capturePatternSnapshot(item.symbol, item.addedDateDisplay || currentScanDateDisplay);
+          }
+        });
+
+        const syms = [...new Set(targetList.map(item => (item.symbol || "").toUpperCase()).filter(Boolean))];
+        const updatedLiveMap = {};
+
+        // 1. Fetch latest TradingView OHLCV for live candle
+        try {
+          const tvRes = await fetch("https://scanner.tradingview.com/india/scan", {
+            method: "POST",
+            headers: { "Content-Type": "text/plain" },
+            body: JSON.stringify({
+              symbols: { tickers: syms.map(s => "NSE:" + s) },
+              columns: ["open", "high", "low", "close", "change", "change_abs", "volume"]
+            })
+          });
+          const tvJson = await tvRes.json();
+          if (tvJson && tvJson.data) {
+            tvJson.data.forEach(row => {
+              const clean = row.s.replace(/^NSE:/, "").replace(/^BSE:/, "");
+              const qObj = {
+                open: row.d[0], high: row.d[1], low: row.d[2], price: row.d[3],
+                change: row.d[4], changeAbs: row.d[5], volume: row.d[6],
+                updatedAt: new Date().toLocaleTimeString("en-IN")
+              };
+              liveQuotesMap[clean] = qObj;
+              updatedLiveMap[clean] = qObj;
+            });
+          }
+          const missing = syms.filter(s => !updatedLiveMap[s]);
+          if (missing.length > 0 && missing.length <= 50) {
+            const bseRes = await fetch("https://scanner.tradingview.com/india/scan", {
+              method: "POST",
+              headers: { "Content-Type": "text/plain" },
+              body: JSON.stringify({
+                symbols: { tickers: missing.map(s => "BSE:" + s) },
+                columns: ["open", "high", "low", "close", "change", "change_abs", "volume"]
+              })
+            });
+            const bseJson = await bseRes.json();
+            if (bseJson && bseJson.data) {
+              bseJson.data.forEach(row => {
+                const clean = row.s.replace(/^NSE:/, "").replace(/^BSE:/, "");
+                const qObj = {
+                  open: row.d[0], high: row.d[1], low: row.d[2], price: row.d[3],
+                  change: row.d[4], changeAbs: row.d[5], volume: row.d[6],
+                  updatedAt: new Date().toLocaleTimeString("en-IN")
+                };
+                liveQuotesMap[clean] = qObj;
+                updatedLiveMap[clean] = qObj;
+              });
+            }
+          }
+        } catch (_) {}
+
+        // 2. Apply live OHLC on top of stored candles and recompute patterns cleanly
+        syms.forEach(sym => {
+          if (updatedLiveMap[sym]) applyLiveCandleUpdate(sym, updatedLiveMap[sym]);
+          delete patternCache[sym];
+        });
+
+        // 4. Recompute and save updated patterns (keeping item.prevPatterns untouched)
+        const now = new Date();
+        const updDateDisp = new Intl.DateTimeFormat("en-IN", { day: "2-digit", month: "short", timeZone: "Asia/Kolkata" }).format(now);
+        const updTimeDisp = new Intl.DateTimeFormat("en-IN", { hour: "2-digit", minute: "2-digit", hour12: true, timeZone: "Asia/Kolkata" }).format(now);
+
+        targetList.forEach(item => {
+          if (!item || !item.symbol) return;
+          const sym = item.symbol.toUpperCase();
+          item.updatedPatterns = capturePatternSnapshot(sym, updDateDisp, updTimeDisp);
+          const lq = updatedLiveMap[sym];
+          if (listType === "watchlist" && lq && typeof lq.price === "number" && lq.price > 0) {
+            item.lastPrice = lq.price;
+            item.lastPriceFormatted = formatInrNum(lq.price);
+            if (typeof lq.change === "number") item.lastChange = (lq.change >= 0 ? "+" : "") + lq.change.toFixed(2) + "%";
+            if (lq.volume) item.lastVolume = formatInrNum(lq.volume);
+          }
+        });
+
+        try {
+          sessionStorage.setItem("conflux_live_quotes", JSON.stringify(liveQuotesMap));
+        } catch (_) {}
+
+        if (listType === "watchlist") saveWatchlist();
+        else saveFavourites();
+
+        renderContent();
+        const hoverCardEl = document.getElementById("hoverCard");
+        if (hoverCardEl && hoverCardEl.classList.contains("visible") && currentHoverSymbol) {
+          renderActiveChart(currentHoverSymbol);
+        }
+        showToast("🔄 Updated Candlestick & Chart Patterns for " + syms.length + " stocks (Prev + Updated kept)");
+      } catch (err) {
+        console.error("Pattern update error:", err);
+        showToast("⚠️ Pattern update failed. Check internet connection.");
+      } finally {
+        const curBtn = document.getElementById("updateSavedPatBtn");
+        if (curBtn) {
+          curBtn.classList.remove("loading");
+          curBtn.innerText = "🔄 Update Patterns";
+        }
       }
     }
 

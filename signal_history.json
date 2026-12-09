@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-09T03:33:03.571Z",
+  "updatedAt": "2026-12-09T15:37:25.941Z",
   "signals": [
     {
       "id": "2026-12-09__Inst.Dynamic OB Retest Scan__ENRIN",
@@ -13,7 +13,7 @@
       "entryPriceFormatted": "3,355",
       "entryChange": "2.13%",
       "entryVolume": "3,18,743",
-      "entryDelivery": "36.4%",
+      "entryDelivery": "42.4%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -72,7 +72,7 @@
       "entryPriceFormatted": "370.4",
       "entryChange": "2.04%",
       "entryVolume": "50,62,372",
-      "entryDelivery": "47.6%",
+      "entryDelivery": "50.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -131,7 +131,7 @@
       "entryPriceFormatted": "4,546.8",
       "entryChange": "1.71%",
       "entryVolume": "7,27,485",
-      "entryDelivery": "26.3%",
+      "entryDelivery": "38.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -190,7 +190,7 @@
       "entryPriceFormatted": "555.75",
       "entryChange": "1.43%",
       "entryVolume": "30,92,160",
-      "entryDelivery": "13.1%",
+      "entryDelivery": "32.1%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -249,7 +249,7 @@
       "entryPriceFormatted": "202.36",
       "entryChange": "0.73%",
       "entryVolume": "1,26,56,209",
-      "entryDelivery": "48.3%",
+      "entryDelivery": "41.6%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -308,7 +308,7 @@
       "entryPriceFormatted": "2,667.1",
       "entryChange": "0.09%",
       "entryVolume": "39,49,184",
-      "entryDelivery": "43.4%",
+      "entryDelivery": "40.6%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -367,7 +367,7 @@
       "entryPriceFormatted": "1,151.9",
       "entryChange": "3.77%",
       "entryVolume": "14,12,090",
-      "entryDelivery": "62.6%",
+      "entryDelivery": "54.5%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -426,7 +426,7 @@
       "entryPriceFormatted": "1,205",
       "entryChange": "0%",
       "entryVolume": "15,77,514",
-      "entryDelivery": "42.8%",
+      "entryDelivery": "60.8%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -485,7 +485,7 @@
       "entryPriceFormatted": "1,967.2",
       "entryChange": "6.8%",
       "entryVolume": "1,17,33,547",
-      "entryDelivery": "57.8%",
+      "entryDelivery": "26.1%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -544,7 +544,7 @@
       "entryPriceFormatted": "1,666.5",
       "entryChange": "0.87%",
       "entryVolume": "1,64,52,848",
-      "entryDelivery": "59.5%",
+      "entryDelivery": "34.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -603,7 +603,7 @@
       "entryPriceFormatted": "1,948",
       "entryChange": "0.41%",
       "entryVolume": "14,44,532",
-      "entryDelivery": "26.7%",
+      "entryDelivery": "19.7%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -662,7 +662,7 @@
       "entryPriceFormatted": "1,151.9",
       "entryChange": "3.77%",
       "entryVolume": "14,12,090",
-      "entryDelivery": "62.6%",
+      "entryDelivery": "54.5%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -721,7 +721,7 @@
       "entryPriceFormatted": "201",
       "entryChange": "2.34%",
       "entryVolume": "1,20,56,672",
-      "entryDelivery": "39.2%",
+      "entryDelivery": "58.8%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -780,7 +780,7 @@
       "entryPriceFormatted": "4,275",
       "entryChange": "3.14%",
       "entryVolume": "11,40,387",
-      "entryDelivery": "51.3%",
+      "entryDelivery": "55.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -839,7 +839,7 @@
       "entryPriceFormatted": "1,845.4",
       "entryChange": "2.59%",
       "entryVolume": "2,12,594",
-      "entryDelivery": "61.3%",
+      "entryDelivery": "67.8%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -898,7 +898,7 @@
       "entryPriceFormatted": "1,759.5",
       "entryChange": "2.49%",
       "entryVolume": "32,59,512",
-      "entryDelivery": "63.3%",
+      "entryDelivery": "63.6%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -957,7 +957,7 @@
       "entryPriceFormatted": "1,762",
       "entryChange": "1.56%",
       "entryVolume": "29,33,958",
-      "entryDelivery": "38.6%",
+      "entryDelivery": "50.2%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1016,7 +1016,7 @@
       "entryPriceFormatted": "15,661",
       "entryChange": "1.54%",
       "entryVolume": "1,79,261",
-      "entryDelivery": "38.5%",
+      "entryDelivery": "33.5%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1075,7 +1075,7 @@
       "entryPriceFormatted": "3,119.1",
       "entryChange": "1.43%",
       "entryVolume": "7,94,571",
-      "entryDelivery": "68.4%",
+      "entryDelivery": "51.9%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1134,7 +1134,7 @@
       "entryPriceFormatted": "1,571.5",
       "entryChange": "1.2%",
       "entryVolume": "8,28,358",
-      "entryDelivery": "70.1%",
+      "entryDelivery": "55.9%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1193,7 +1193,7 @@
       "entryPriceFormatted": "337.9",
       "entryChange": "0.93%",
       "entryVolume": "4,80,892",
-      "entryDelivery": "58.6%",
+      "entryDelivery": "59.2%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1252,7 +1252,7 @@
       "entryPriceFormatted": "3,696.1",
       "entryChange": "0.66%",
       "entryVolume": "1,22,811",
-      "entryDelivery": "31.8%",
+      "entryDelivery": "40.7%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1311,7 +1311,7 @@
       "entryPriceFormatted": "937.5",
       "entryChange": "0.59%",
       "entryVolume": "23,51,457",
-      "entryDelivery": "51.7%",
+      "entryDelivery": "51.3%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1370,7 +1370,7 @@
       "entryPriceFormatted": "4,377.6",
       "entryChange": "0.29%",
       "entryVolume": "6,82,190",
-      "entryDelivery": "53.0%",
+      "entryDelivery": "56.1%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1429,7 +1429,7 @@
       "entryPriceFormatted": "83.69",
       "entryChange": "-0.35%",
       "entryVolume": "2,54,71,711",
-      "entryDelivery": "50.8%",
+      "entryDelivery": "60.2%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1488,7 +1488,7 @@
       "entryPriceFormatted": "4,275",
       "entryChange": "3.14%",
       "entryVolume": "11,40,387",
-      "entryDelivery": "51.3%",
+      "entryDelivery": "55.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1547,7 +1547,7 @@
       "entryPriceFormatted": "370.4",
       "entryChange": "2.04%",
       "entryVolume": "50,62,372",
-      "entryDelivery": "47.6%",
+      "entryDelivery": "50.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1606,7 +1606,7 @@
       "entryPriceFormatted": "20,250",
       "entryChange": "1.94%",
       "entryVolume": "1,01,715",
-      "entryDelivery": "44.8%",
+      "entryDelivery": "37.7%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1665,7 +1665,7 @@
       "entryPriceFormatted": "2,599.6",
       "entryChange": "1.83%",
       "entryVolume": "12,05,606",
-      "entryDelivery": "61.9%",
+      "entryDelivery": "35.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1724,7 +1724,7 @@
       "entryPriceFormatted": "15,661",
       "entryChange": "1.54%",
       "entryVolume": "1,79,261",
-      "entryDelivery": "38.5%",
+      "entryDelivery": "33.5%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1783,7 +1783,7 @@
       "entryPriceFormatted": "100.12",
       "entryChange": "1.23%",
       "entryVolume": "3,27,08,801",
-      "entryDelivery": "51.1%",
+      "entryDelivery": "33.3%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1842,7 +1842,7 @@
       "entryPriceFormatted": "633.7",
       "entryChange": "0.95%",
       "entryVolume": "9,99,812",
-      "entryDelivery": "33.3%",
+      "entryDelivery": "25.2%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1901,7 +1901,7 @@
       "entryPriceFormatted": "1,666.5",
       "entryChange": "0.87%",
       "entryVolume": "1,64,52,848",
-      "entryDelivery": "59.5%",
+      "entryDelivery": "34.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -1960,7 +1960,7 @@
       "entryPriceFormatted": "1,924.7",
       "entryChange": "0.77%",
       "entryVolume": "5,40,594",
-      "entryDelivery": "54.4%",
+      "entryDelivery": "65.5%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2019,7 +2019,7 @@
       "entryPriceFormatted": "202.36",
       "entryChange": "0.73%",
       "entryVolume": "1,26,56,209",
-      "entryDelivery": "48.3%",
+      "entryDelivery": "41.6%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2078,7 +2078,7 @@
       "entryPriceFormatted": "1,228.9",
       "entryChange": "0.57%",
       "entryVolume": "2,23,16,496",
-      "entryDelivery": "48.1%",
+      "entryDelivery": "58.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2137,7 +2137,7 @@
       "entryPriceFormatted": "1,920",
       "entryChange": "0.26%",
       "entryVolume": "17,04,819",
-      "entryDelivery": "64.5%",
+      "entryDelivery": "54.6%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2196,7 +2196,7 @@
       "entryPriceFormatted": "943",
       "entryChange": "0.13%",
       "entryVolume": "16,88,918",
-      "entryDelivery": "65.8%",
+      "entryDelivery": "67.8%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2255,7 +2255,7 @@
       "entryPriceFormatted": "1,205",
       "entryChange": "0%",
       "entryVolume": "15,77,514",
-      "entryDelivery": "42.8%",
+      "entryDelivery": "60.8%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2314,7 +2314,7 @@
       "entryPriceFormatted": "1,278.1",
       "entryChange": "-0.03%",
       "entryVolume": "1,32,895",
-      "entryDelivery": "61.3%",
+      "entryDelivery": "68.3%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2373,7 +2373,7 @@
       "entryPriceFormatted": "1,126.5",
       "entryChange": "-0.31%",
       "entryVolume": "12,11,172",
-      "entryDelivery": "32.2%",
+      "entryDelivery": "24.1%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2432,7 +2432,7 @@
       "entryPriceFormatted": "1,890.7",
       "entryChange": "-1.27%",
       "entryVolume": "11,64,042",
-      "entryDelivery": "48.8%",
+      "entryDelivery": "53.8%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2491,7 +2491,7 @@
       "entryPriceFormatted": "4,925",
       "entryChange": "-1.53%",
       "entryVolume": "4,18,276",
-      "entryDelivery": "64.3%",
+      "entryDelivery": "75.7%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2550,7 +2550,7 @@
       "entryPriceFormatted": "1,427",
       "entryChange": "-1.86%",
       "entryVolume": "69,27,421",
-      "entryDelivery": "56.2%",
+      "entryDelivery": "55.9%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2609,7 +2609,7 @@
       "entryPriceFormatted": "409.25",
       "entryChange": "-2.77%",
       "entryVolume": "2,75,85,929",
-      "entryDelivery": "52.6%",
+      "entryDelivery": "41.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2668,7 +2668,7 @@
       "entryPriceFormatted": "1,151.9",
       "entryChange": "3.77%",
       "entryVolume": "14,12,090",
-      "entryDelivery": "62.6%",
+      "entryDelivery": "54.5%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2727,7 +2727,7 @@
       "entryPriceFormatted": "4,828.7",
       "entryChange": "3.43%",
       "entryVolume": "20,72,977",
-      "entryDelivery": "53.6%",
+      "entryDelivery": "50.4%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2786,7 +2786,7 @@
       "entryPriceFormatted": "2,599.6",
       "entryChange": "1.83%",
       "entryVolume": "12,05,606",
-      "entryDelivery": "61.9%",
+      "entryDelivery": "35.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2845,7 +2845,7 @@
       "entryPriceFormatted": "4,160",
       "entryChange": "0.24%",
       "entryVolume": "22,83,433",
-      "entryDelivery": "47.3%",
+      "entryDelivery": "42.1%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2904,7 +2904,7 @@
       "entryPriceFormatted": "1,967.2",
       "entryChange": "6.8%",
       "entryVolume": "1,17,33,547",
-      "entryDelivery": "57.8%",
+      "entryDelivery": "26.1%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -2963,7 +2963,7 @@
       "entryPriceFormatted": "1,873.1",
       "entryChange": "4.58%",
       "entryVolume": "15,48,777",
-      "entryDelivery": "53.7%",
+      "entryDelivery": "23.8%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -3022,7 +3022,7 @@
       "entryPriceFormatted": "2,722.4",
       "entryChange": "3.81%",
       "entryVolume": "12,39,538",
-      "entryDelivery": "42.0%",
+      "entryDelivery": "37.5%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -3081,7 +3081,7 @@
       "entryPriceFormatted": "1,151.9",
       "entryChange": "3.77%",
       "entryVolume": "14,12,090",
-      "entryDelivery": "62.6%",
+      "entryDelivery": "54.5%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -3140,7 +3140,7 @@
       "entryPriceFormatted": "1,555",
       "entryChange": "2.84%",
       "entryVolume": "61,68,913",
-      "entryDelivery": "45.8%",
+      "entryDelivery": "48.1%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -3199,7 +3199,7 @@
       "entryPriceFormatted": "389.8",
       "entryChange": "2.55%",
       "entryVolume": "41,84,733",
-      "entryDelivery": "43.4%",
+      "entryDelivery": "48.2%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -3258,7 +3258,7 @@
       "entryPriceFormatted": "201",
       "entryChange": "2.34%",
       "entryVolume": "1,20,56,672",
-      "entryDelivery": "39.2%",
+      "entryDelivery": "58.8%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -3317,7 +3317,7 @@
       "entryPriceFormatted": "370.4",
       "entryChange": "2.04%",
       "entryVolume": "50,62,372",
-      "entryDelivery": "47.6%",
+      "entryDelivery": "50.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -3376,7 +3376,7 @@
       "entryPriceFormatted": "4,589.3",
       "entryChange": "1.9%",
       "entryVolume": "1,43,661",
-      "entryDelivery": "44.7%",
+      "entryDelivery": "50.9%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -3435,7 +3435,7 @@
       "entryPriceFormatted": "2,599.6",
       "entryChange": "1.83%",
       "entryVolume": "12,05,606",
-      "entryDelivery": "61.9%",
+      "entryDelivery": "35.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -3494,7 +3494,7 @@
       "entryPriceFormatted": "4,546.8",
       "entryChange": "1.71%",
       "entryVolume": "7,27,485",
-      "entryDelivery": "26.3%",
+      "entryDelivery": "38.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -3553,7 +3553,7 @@
       "entryPriceFormatted": "885.8",
       "entryChange": "1.7%",
       "entryVolume": "72,85,786",
-      "entryDelivery": "54.7%",
+      "entryDelivery": "30.7%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -3671,7 +3671,7 @@
       "entryPriceFormatted": "4,718",
       "entryChange": "1.42%",
       "entryVolume": "4,78,071",
-      "entryDelivery": "52.7%",
+      "entryDelivery": "55.5%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -3730,7 +3730,7 @@
       "entryPriceFormatted": "13,666",
       "entryChange": "1.4%",
       "entryVolume": "4,11,295",
-      "entryDelivery": "31.2%",
+      "entryDelivery": "26.9%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -3789,7 +3789,7 @@
       "entryPriceFormatted": "100.12",
       "entryChange": "1.23%",
       "entryVolume": "3,27,08,801",
-      "entryDelivery": "51.1%",
+      "entryDelivery": "33.3%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -3848,7 +3848,7 @@
       "entryPriceFormatted": "2,253.3",
       "entryChange": "1.14%",
       "entryVolume": "31,71,158",
-      "entryDelivery": "68.0%",
+      "entryDelivery": "64.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -3907,7 +3907,7 @@
       "entryPriceFormatted": "202.36",
       "entryChange": "0.73%",
       "entryVolume": "1,26,56,209",
-      "entryDelivery": "48.3%",
+      "entryDelivery": "41.6%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -3966,7 +3966,7 @@
       "entryPriceFormatted": "1,446.8",
       "entryChange": "0.68%",
       "entryVolume": "26,48,940",
-      "entryDelivery": "44.5%",
+      "entryDelivery": "57.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
@@ -4025,7 +4025,7 @@
       "entryPriceFormatted": "1,228.9",
       "entryChange": "0.57%",
       "entryVolume": "2,23,16,496",
-      "entryDelivery": "48.1%",
+      "entryDelivery": "58.0%",
       "loggedAt": "2026-12-09T03:33:03.547Z",
       "daysElapsed": 0,
       "d5": {
