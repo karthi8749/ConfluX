@@ -474,6 +474,147 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       text-overflow: ellipsis;
       max-width: 220px;
     }
+    /* ─── SLIM HORIZONTAL FILTER STRIP (WHEN SIDEBAR COLLAPSED) ─── */
+    .h-filter-strip-wrap {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 12px;
+      background: rgba(8, 13, 24, 0.92);
+      border-bottom: 1px solid var(--border);
+      box-shadow: inset 0 -1px 0 rgba(56, 189, 248, 0.06);
+      flex-shrink: 0;
+      width: 100%;
+    }
+    body.sidebar-collapsed .h-filter-strip-wrap {
+      display: flex;
+    }
+    body[data-theme="light"] .h-filter-strip-wrap {
+      background: rgba(248, 250, 252, 0.96);
+    }
+    .h-filter-arrow {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(15, 23, 42, 0.72);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-size: 0.95rem;
+      line-height: 1;
+      transition: all 0.16s ease;
+    }
+    .h-filter-arrow:hover {
+      border-color: rgba(56, 189, 248, 0.55);
+      color: #38bdf8;
+      background: rgba(14, 165, 233, 0.12);
+    }
+    body[data-theme="light"] .h-filter-arrow {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #475569;
+    }
+    .h-filter-strip-scroll {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 2px 0;
+    }
+    .h-filter-strip-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .h-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+    .h-filter-chip:hover {
+      border-color: rgba(56, 189, 248, 0.42);
+      color: var(--text);
+      background: rgba(30, 41, 59, 0.85);
+    }
+    .h-filter-chip.is-empty {
+      opacity: 0.72;
+    }
+    .h-filter-chip.is-empty:hover,
+    .h-filter-chip.is-empty.active {
+      opacity: 1;
+    }
+    .h-filter-chip.active {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(56, 189, 248, 0.08));
+      border-color: #38bdf8;
+      color: #f8fafc;
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.22), inset 0 0 0 1px rgba(56, 189, 248, 0.2);
+    }
+    body[data-theme="light"] .h-filter-chip {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #475569;
+    }
+    body[data-theme="light"] .h-filter-chip:hover {
+      border-color: #0284c7;
+      color: #0f172a;
+      background: #f0f9ff;
+    }
+    body[data-theme="light"] .h-filter-chip.active {
+      background: rgba(14, 165, 233, 0.12);
+      border-color: #0284c7;
+      color: #0f172a;
+      box-shadow: 0 0 0 1px rgba(2, 132, 199, 0.22);
+    }
+    .h-filter-cnt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      font-weight: 700;
+      min-width: 18px;
+      height: 17px;
+      padding: 0 5px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(148, 163, 184, 0.18);
+      color: #94a3b8;
+      line-height: 1;
+    }
+    .h-filter-chip.has-stocks .h-filter-cnt {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+    }
+    .h-filter-chip.is-confluence .h-filter-cnt {
+      background: rgba(249, 115, 22, 0.88);
+      color: #ffffff;
+    }
+    .h-filter-chip.active:not(.is-confluence) .h-filter-cnt {
+      background: rgba(56, 189, 248, 0.26);
+      color: #38bdf8;
+    }
     .topbar-actions {
       margin-left: auto;
       display: flex;
@@ -2530,7 +2671,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         <button class="sidebar-expand-btn" onclick="toggleSidebar()" title="Show Sidebar Scans">
           ☰ Scans
         </button>
-        <div>
+        <div class="topbar-title-meta">
           <h2 id="activeScanName">Select a Scan</h2>
           <p id="activeScanDesc">Tap on any SYMBOL to inspect 30-Day PineScript Chart</p>
         </div>
@@ -2610,6 +2751,13 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           </button>
         </div>
       </div>
+    </div>
+
+    <!-- Slim Horizontal Filter Strip (visible when Sidebar is collapsed) -->
+    <div class="h-filter-strip-wrap" id="hFilterStripBar" aria-label="Collapsed Filter Switcher">
+      <button class="h-filter-arrow" id="hFilterScrollLeft" type="button" onclick="scrollHFilterStrip(-240)" title="Scroll filters left">&#8249;</button>
+      <div class="h-filter-strip-scroll" id="hFilterStripScroll"></div>
+      <button class="h-filter-arrow" id="hFilterScrollRight" type="button" onclick="scrollHFilterStrip(240)" title="Scroll filters right">&#8250;</button>
     </div>
 
     <!-- Full-Width Table Workspace -->
@@ -3561,6 +3709,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     function toggleSidebar() {
       const isCollapsed = document.body.classList.toggle("sidebar-collapsed");
       localStorage.setItem("conflux_sidebar_collapsed", isCollapsed ? "true" : "false");
+      renderHorizontalFilterStrip(true);
     }
 
     initSidebar();
@@ -6299,9 +6448,88 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       renderSidebar();
     }
 
+    // ── Slim Horizontal Filter Strip (when Sidebar is Collapsed) ──
+    function getHorizontalFilterList() {
+      const list = [{ type: "confluence", idx: -1, name: "Confluence Strong", count: confluenceStocks.length }];
+      scanNames.forEach((name, idx) => {
+        list.push({ type: "scan", idx, name, count: (data[name] || []).length });
+      });
+      return list;
+    }
+
+    function selectHorizontalFilter(type, idx) {
+      if (type === "confluence") {
+        if (activeMode !== "confluence") selectConfluence();
+      } else {
+        if (activeMode !== "scan" || activeIndex !== idx) selectScan(idx);
+      }
+    }
+
+    function scrollHFilterStrip(deltaPx) {
+      const scrollEl = document.getElementById("hFilterStripScroll");
+      if (!scrollEl) return;
+      scrollEl.scrollBy({ left: deltaPx, behavior: "smooth" });
+    }
+
+    function bindHorizontalFilterStripEvents(scrollEl) {
+      if (!scrollEl || scrollEl.dataset.bound === "true") return;
+      scrollEl.dataset.bound = "true";
+
+      scrollEl.addEventListener("wheel", (e) => {
+        if (Math.abs(e.deltaY) >= Math.abs(e.deltaX) && Math.abs(e.deltaY) > 0) {
+          e.preventDefault();
+          scrollEl.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+    }
+
+    function renderHorizontalFilterStrip(scrollToActive = false) {
+      const scrollEl = document.getElementById("hFilterStripScroll");
+      if (!scrollEl) return;
+
+      bindHorizontalFilterStripEvents(scrollEl);
+      const list = getHorizontalFilterList();
+      const sig = list.map(it => it.name + ":" + it.count).join("|");
+
+      if (scrollEl.dataset.stripSig !== sig) {
+        scrollEl.dataset.stripSig = sig;
+        scrollEl.innerHTML = list.map(it => {
+          const isConf = it.type === "confluence";
+          const cls = [
+            "h-filter-chip",
+            isConf ? "is-confluence" : "",
+            it.count > 0 ? "has-stocks" : "is-empty"
+          ].filter(Boolean).join(" ");
+          const safeTitle = String(it.name).replace(/"/g, "&quot;");
+          const clickArg = isConf ? "'confluence', -1" : "'scan', " + it.idx;
+          return '<button type="button" class="' + cls + '" data-htype="' + it.type + '" data-hidx="' + it.idx + '" title="' + safeTitle + '" onclick="selectHorizontalFilter(' + clickArg + ')">' +
+            '<span>' + it.name + '</span>' +
+            '<span class="h-filter-cnt">' + it.count + '</span>' +
+          '</button>';
+        }).join("");
+      }
+
+      let activeChip = null;
+      scrollEl.querySelectorAll(".h-filter-chip").forEach(chip => {
+        const type = chip.dataset.htype;
+        const idx = Number(chip.dataset.hidx);
+        const isActive = (type === "confluence" && activeMode === "confluence") ||
+          (type === "scan" && activeMode === "scan" && activeIndex === idx);
+        chip.classList.toggle("active", isActive);
+        if (isActive) activeChip = chip;
+      });
+
+      if (scrollToActive && activeChip && document.body.classList.contains("sidebar-collapsed")) {
+        requestAnimationFrame(() => {
+          activeChip.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
+        });
+      }
+    }
+
     // ── Sidebar Render ───────────────────────────────────────
     function renderSidebar() {
       updateHeaderQuickLists();
+      renderHorizontalFilterStrip(true);
       const container = document.getElementById("scanList");
       container.innerHTML = "";
       container.classList.toggle("reorder-active", isScanReorderMode);
