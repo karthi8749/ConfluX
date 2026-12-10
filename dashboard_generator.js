@@ -674,27 +674,31 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     .market-indices-strip {
       display: flex;
       align-items: center;
+      justify-content: flex-start;
       flex-wrap: wrap;
-      gap: 4px 14px;
-      margin-top: 4px;
+      gap: 4px 11px;
+      margin-bottom: 4px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
     }
     .market-idx-item {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.79rem;
       font-weight: 600;
       cursor: pointer;
-      color: rgba(148, 163, 184, 0.85);
+      color: rgba(148, 163, 184, 0.88);
       transition: var(--transition);
     }
     .market-idx-item:hover {
       opacity: 1;
     }
     .market-idx-dot {
-      width: 6px;
-      height: 6px;
+      width: 7px;
+      height: 7px;
       border-radius: 50%;
       flex-shrink: 0;
     }
@@ -2521,6 +2525,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
   <!-- Main View -->
   <div class="main">
     <div class="topbar">
+      <div id="niftyMoodContainer" style="width:100%;"></div>
       <div class="topbar-left">
         <button class="sidebar-expand-btn" onclick="toggleSidebar()" title="Show Sidebar Scans">
           ☰ Scans
@@ -2605,7 +2610,6 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           </button>
         </div>
       </div>
-      <div id="niftyMoodContainer" style="width:100%;"></div>
     </div>
 
     <!-- Full-Width Table Workspace -->
