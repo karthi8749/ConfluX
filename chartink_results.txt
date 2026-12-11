@@ -1,127 +1,93 @@
 ═════════════════════════════════════════════════════════════════
-CHARTINK SCAN RESULTS (BY FILTER) — 10/12/2026, 3:13:09 pm
+CHARTINK SCAN RESULTS (BY FILTER) — 11/12/2026, 6:34:59 am
 ═════════════════════════════════════════════════════════════════
 
-📋 FILTER: Sniper OB Retest Bounce Scanner (0 stocks)
+📋 FILTER: Sniper OB Retest Bounce Scanner (1 stocks)
+--------------------------------------------------
+   1. NSE:SYRMA           | Syrma SGS Technology Ltd  | LTP: ₹1,634.4  | -0.12%  | Vol: 4,80,400    | Deliv: 24.6%
+
+📋 FILTER: Inst.Dynamic OB Retest Scan (3 stocks)
+--------------------------------------------------
+   1. NSE:SWIGGY          | Swiggy Ltd                | LTP: ₹214.99   | 11.51%  | Vol: 15,28,13,702 | Deliv: 18.9%
+   2. NSE:APOLLOTYRE      | Apollo Tyres Limited      | LTP: ₹453      | 3.97%   | Vol: 27,51,564   | Deliv: 40.0%
+   3. NSE:ZYDUSLIFE       | Zydus Lifesciences Ltd    | LTP: ₹1,255.6  | 0.53%   | Vol: 8,04,789    | Deliv: 34.4%
+
+📋 FILTER: Inst. Entry AG 2 (0 stocks)
 --------------------------------------------------
   (No stocks matched this filter)
 
-📋 FILTER: Inst.Dynamic OB Retest Scan (0 stocks)
+📋 FILTER: Inst. Entry AG 4 (0 stocks)
 --------------------------------------------------
   (No stocks matched this filter)
 
-📋 FILTER: Inst. Entry AG 2 (2 stocks)
+📋 FILTER: Cup and Handle (1 stocks)
 --------------------------------------------------
-   1. NSE:PIDILITIND      | Pidilite Industries Limited | LTP: ₹1,599.8  | 2.55%   | Vol: 18,84,776   | Deliv: 48.7%
-   2. NSE:UBL             | United Breweries Limited  | LTP: ₹1,302.1  | 2.25%   | Vol: 2,92,189    | Deliv: 55.5%
-
-📋 FILTER: Inst. Entry AG 4 (1 stocks)
---------------------------------------------------
-   1. NSE:PIDILITIND      | Pidilite Industries Limited | LTP: ₹1,599.8  | 2.55%   | Vol: 18,84,776   | Deliv: 48.7%
-
-📋 FILTER: Cup and Handle (5 stocks)
---------------------------------------------------
-   1. NSE:COROMANDEL      | Coromandel International Limited | LTP: ₹2,028.3  | 2.15%   | Vol: 2,70,701    | Deliv: 59.9%
-   2. NSE:ZYDUSLIFE       | Zydus Lifesciences Ltd    | LTP: ₹1,249    | 1.54%   | Vol: 18,41,761   | Deliv: 34.4%
-   3. NSE:GRASIM          | Grasim Industries Limited | LTP: ₹3,171.1  | 1.02%   | Vol: 9,04,280    | Deliv: 49.2%
-   4. NSE:ADANIPORTS      | Adani Ports And Special Economic Zone Limited | LTP: ₹1,882.8  | -1.37%  | Vol: 69,55,146   | Deliv: 82.7%
-   5. NSE:MPHASIS         | Mphasis Limited           | LTP: ₹2,459    | -2.57%  | Vol: 25,34,547   | Deliv: 33.9%
+   1. NSE:HINDPETRO       | Hindustan Petroleum Corporation Limited | LTP: ₹388.9    | 1.07%   | Vol: 44,42,888   | Deliv: 55.8%
 
 📋 FILTER: EMA9/21 - InvertedHammer (1 stocks)
 --------------------------------------------------
-   1. NSE:BDL             | Bharat Dynamics Ltd       | LTP: ₹1,133.9  | 0.58%   | Vol: 40,78,511   | Deliv: 19.7%
+   1. NSE:HINDPETRO       | Hindustan Petroleum Corporation Limited | LTP: ₹388.9    | 1.07%   | Vol: 44,42,888   | Deliv: 55.8%
 
 📋 FILTER: EMA9/21 - Hammer (0 stocks)
 --------------------------------------------------
   (No stocks matched this filter)
 
-📋 FILTER: EMA9/21 - MARUBOZU (1 stocks)
+📋 FILTER: EMA9/21 - MARUBOZU (0 stocks)
 --------------------------------------------------
-   1. NSE:COROMANDEL      | Coromandel International Limited | LTP: ₹2,028.3  | 2.15%   | Vol: 2,70,701    | Deliv: 59.9%
+  (No stocks matched this filter)
 
 📋 FILTER: EMA50 - hammer pattern (0 stocks)
 --------------------------------------------------
   (No stocks matched this filter)
 
-📋 FILTER: EMA50 Pullback Zone - Green Candle (3 stocks)
+📋 FILTER: EMA50 Pullback Zone - Green Candle (13 stocks)
 --------------------------------------------------
-   1. NSE:AJANTPHARM      | Ajanta Pharma Limited     | LTP: ₹3,315.9  | 1.55%   | Vol: 85,125      | Deliv: 43.6%
-   2. NSE:BHEL            | Bharat Heavy Electricals Limited | LTP: ₹429.3    | 0.13%   | Vol: 52,77,921   | Deliv: 39.1%
-   3. NSE:IDFCFIRSTB      | IDFC First Bank Ltd       | LTP: ₹83.49    | 0.05%   | Vol: 1,19,97,196 | Deliv: 48.3%
+   1. NSE:TMCV            | Tata Motors Commercial Vehicles Ltd | LTP: ₹423.05   | 1.55%   | Vol: 17,64,649   | Deliv: 48.8%
+   2. NSE:TVSMOTOR        | Tvs Motor Company Limited | LTP: ₹4,364.3  | 1.03%   | Vol: 2,82,614    | Deliv: 56.4%
+   3. NSE:LGEINDIA        | LG Electronics India Ltd  | LTP: ₹1,744.1  | 0.49%   | Vol: 1,19,497    | Deliv: 64.8%
+   4. NSE:HEROMOTOCO      | Hero Motocorp Limited     | LTP: ₹5,431.5  | 0.42%   | Vol: 2,14,665    | Deliv: 54.4%
+   5. NSE:AJANTPHARM      | Ajanta Pharma Limited     | LTP: ₹3,323    | 0.21%   | Vol: 22,718      | Deliv: 43.6%
+   6. NSE:PAYTM           | One 97 Communications Ltd | LTP: ₹1,707.4  | 0.21%   | Vol: 20,64,242   | Deliv: 46.0%
+   7. NSE:BALKRISIND      | Balkrishna Industries Limited | LTP: ₹2,310    | 0.06%   | Vol: 44,636      | Deliv: 64.4%
+   8. NSE:BHEL            | Bharat Heavy Electricals Limited | LTP: ₹429.25   | -0.01%  | Vol: 28,44,871   | Deliv: 39.1%
+   9. NSE:BHARTIARTL      | Bharti Airtel Limited     | LTP: ₹1,997    | -0.15%  | Vol: 18,48,332   | Deliv: 62.0%
+  10. NSE:IDFCFIRSTB      | IDFC First Bank Ltd       | LTP: ₹83.3     | -0.23%  | Vol: 39,43,754   | Deliv: 48.3%
+  11. NSE:LT              | Larsen & Toubro Limited   | LTP: ₹4,102.6  | -0.25%  | Vol: 4,42,691    | Deliv: 49.4%
+  12. NSE:LODHA           | Lodha Developers Ltd      | LTP: ₹1,167.7  | -0.53%  | Vol: 3,48,597    | Deliv: 41.2%
+  13. NSE:LENSKART        | Lenskart Solutions Ltd    | LTP: ₹709.95   | -0.64%  | Vol: 7,79,843    | Deliv: 54.2%
 
-📋 FILTER: Updated Swing Trading (19 stocks)
+📋 FILTER: Updated Swing Trading (2 stocks)
 --------------------------------------------------
-   1. NSE:COROMANDEL      | Coromandel International Limited | LTP: ₹2,028.3  | 2.15%   | Vol: 2,70,701    | Deliv: 59.9%
-   2. NSE:ABB             | Abb India Limited         | LTP: ₹7,419    | 1.76%   | Vol: 2,49,762    | Deliv: 42.4%
-   3. NSE:ZYDUSLIFE       | Zydus Lifesciences Ltd    | LTP: ₹1,249    | 1.54%   | Vol: 18,41,761   | Deliv: 34.4%
-   4. NSE:APOLLOTYRE      | Apollo Tyres Limited      | LTP: ₹435.7    | 1.36%   | Vol: 19,20,424   | Deliv: 40.0%
-   5. NSE:MARICO          | Marico Limited            | LTP: ₹938.5    | 1.13%   | Vol: 28,65,901   | Deliv: 56.2%
-   6. NSE:TITAN           | Titan Company Limited     | LTP: ₹4,813.7  | 1.01%   | Vol: 10,42,747   | Deliv: 45.2%
-   7. NSE:BDL             | Bharat Dynamics Ltd       | LTP: ₹1,133.9  | 0.58%   | Vol: 40,78,511   | Deliv: 19.7%
-   8. NSE:SIEMENS         | Siemens Limited           | LTP: ₹3,670    | -0.27%  | Vol: 2,86,199    | Deliv: 45.3%
-   9. NSE:SOLARINDS       | Solar Industries India Limited | LTP: ₹20,105   | -0.47%  | Vol: 1,29,117    | Deliv: 40.2%
-  10. NSE:TCS             | Tata Consultancy Services Limited | LTP: ₹2,670.1  | -0.85%  | Vol: 31,40,387   | Deliv: 45.1%
-  11. NSE:MANKIND         | Mankind Pharma Ltd        | LTP: ₹2,734    | -0.87%  | Vol: 3,26,834    | Deliv: 65.0%
-  12. NSE:NAUKRI          | Info Edge (india) Limited | LTP: ₹1,283    | -1.31%  | Vol: 11,92,167   | Deliv: 43.7%
-  13. NSE:KOTAKBANK       | Kotak Mahindra Bank Limited | LTP: ₹510      | -1.68%  | Vol: 1,35,46,649 | Deliv: 67.7%
-  14. NSE:BSE             | BSE (Bombay stock exchange) Ltd | LTP: ₹4,039    | -1.84%  | Vol: 31,84,682   | Deliv: 41.4%
-  15. NSE:DRREDDY         | Dr. Reddy's Laboratories Limited | LTP: ₹1,417    | -1.87%  | Vol: 16,17,506   | Deliv: 61.9%
-  16. NSE:LTM             | LTIMindtree Ltd           | LTP: ₹4,480    | -1.97%  | Vol: 5,59,635    | Deliv: 42.0%
-  17. NSE:WIPRO           | Wipro Limited             | LTP: ₹200.03   | -2.09%  | Vol: 1,17,77,575 | Deliv: 52.9%
-  18. NSE:NYKAA           | FSN E-Commerce Ventures Ltd | LTP: ₹370.1    | -2.96%  | Vol: 42,65,847   | Deliv: 52.9%
-  19. NSE:TATAELXSI       | Tata Elxsi Limited        | LTP: ₹4,034.2  | -3.49%  | Vol: 8,63,830    | Deliv: 30.2%
+   1. NSE:HINDPETRO       | Hindustan Petroleum Corporation Limited | LTP: ₹388.35   | 0.92%   | Vol: 44,52,138   | Deliv: 55.8%
+   2. NSE:KALYANKJIL      | Kalyan Jewellers India Ltd | LTP: ₹680.5    | -4.24%  | Vol: 1,05,25,024 | Deliv: 20.2%
 
-📋 FILTER: Swing Trading - Find Higher low from uptrend stocks. (3 stocks)
+📋 FILTER: Swing Trading - Find Higher low from uptrend stocks. (0 stocks)
 --------------------------------------------------
-   1. NSE:BAJAJHLDNG      | Bajaj Holdings & Investment Limited | LTP: ₹11,833   | 3.58%   | Vol: 94,119      | Deliv: 28.9%
-   2. NSE:PIDILITIND      | Pidilite Industries Limited | LTP: ₹1,599.8  | 2.55%   | Vol: 18,84,776   | Deliv: 48.7%
-   3. NSE:COROMANDEL      | Coromandel International Limited | LTP: ₹2,028.3  | 2.15%   | Vol: 2,70,701    | Deliv: 59.9%
+  (No stocks matched this filter)
 
-📋 FILTER: EMA9/21 - pullback (10 stocks)
+📋 FILTER: EMA9/21 - pullback (1 stocks)
 --------------------------------------------------
-   1. NSE:BAJAJHLDNG      | Bajaj Holdings & Investment Limited | LTP: ₹11,833   | 3.58%   | Vol: 94,119      | Deliv: 28.9%
-   2. NSE:PIDILITIND      | Pidilite Industries Limited | LTP: ₹1,599.8  | 2.55%   | Vol: 18,84,776   | Deliv: 48.7%
-   3. NSE:COROMANDEL      | Coromandel International Limited | LTP: ₹2,028.3  | 2.15%   | Vol: 2,70,701    | Deliv: 59.9%
-   4. NSE:BEL             | Bharat Electronics Limited | LTP: ₹419.3    | 1.85%   | Vol: 1,70,44,936 | Deliv: 45.7%
-   5. NSE:BIOCON          | Biocon Limited            | LTP: ₹401.3    | 1.74%   | Vol: 79,71,546   | Deliv: 38.8%
-   6. NSE:EXIDEIND        | Exide Industries Limited  | LTP: ₹392.4    | 1.74%   | Vol: 45,28,231   | Deliv: 34.8%
-   7. NSE:ZYDUSLIFE       | Zydus Lifesciences Ltd    | LTP: ₹1,249    | 1.54%   | Vol: 18,41,761   | Deliv: 34.4%
-   8. NSE:APOLLOTYRE      | Apollo Tyres Limited      | LTP: ₹435.7    | 1.36%   | Vol: 19,20,424   | Deliv: 40.0%
-   9. NSE:ETERNAL         | Eternal Ltd               | LTP: ₹406.65   | 1.07%   | Vol: 3,36,42,003 | Deliv: 47.5%
-  10. NSE:GRASIM          | Grasim Industries Limited | LTP: ₹3,171.1  | 1.02%   | Vol: 9,04,280    | Deliv: 49.2%
+   1. NSE:APOLLOTYRE      | Apollo Tyres Limited      | LTP: ₹452.2    | 3.79%   | Vol: 27,63,092   | Deliv: 40.0%
 
 ═════════════════════════════════════════════════════════════════
-TOTAL UNIQUE SYMBOLS (32 stocks):
+TOTAL UNIQUE SYMBOLS (19 stocks):
 ═════════════════════════════════════════════════════════════════
-NSE:PIDILITIND
-NSE:UBL
-NSE:COROMANDEL
-NSE:ZYDUSLIFE
-NSE:GRASIM
-NSE:ADANIPORTS
-NSE:MPHASIS
-NSE:BDL
-NSE:AJANTPHARM
-NSE:BHEL
-NSE:IDFCFIRSTB
-NSE:ABB
+NSE:SYRMA
+NSE:SWIGGY
 NSE:APOLLOTYRE
-NSE:MARICO
-NSE:TITAN
-NSE:SIEMENS
-NSE:SOLARINDS
-NSE:TCS
-NSE:MANKIND
-NSE:NAUKRI
-NSE:KOTAKBANK
-NSE:BSE
-NSE:DRREDDY
-NSE:LTM
-NSE:WIPRO
-NSE:NYKAA
-NSE:TATAELXSI
-NSE:BAJAJHLDNG
-NSE:BEL
-NSE:BIOCON
-NSE:EXIDEIND
-NSE:ETERNAL
+NSE:ZYDUSLIFE
+NSE:HINDPETRO
+NSE:TMCV
+NSE:TVSMOTOR
+NSE:LGEINDIA
+NSE:HEROMOTOCO
+NSE:AJANTPHARM
+NSE:PAYTM
+NSE:BALKRISIND
+NSE:BHEL
+NSE:BHARTIARTL
+NSE:IDFCFIRSTB
+NSE:LT
+NSE:LODHA
+NSE:LENSKART
+NSE:KALYANKJIL
