@@ -2,7 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("conflux_theme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (_) {}
+  </script>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -21,8 +31,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <!-- Official TradingView Lightweight Charts Library & Official TV Widget -->
-  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
-  <script src="https://s3.tradingview.com/tv.js"></script>
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js" integrity="sha384-JZigAjwiaZtkUbA44CWkPaT3iBb/mU5pO6QOANp+OqHd4q+1+7MG1kzp2OOP9ZfP" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://s3.tradingview.com/tv.js" referrerpolicy="no-referrer"></script>
   <!-- Register Service Worker for PWA Offline & Native App Install -->
   <script>
     if ('serviceWorker' in navigator) {
@@ -33,9 +43,16 @@
   </script>
   <style>
     :root {
+      color-scheme: light dark;
       --green: #089981;
       --red: #f23645;
       --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
     }
 
     /* ─── DEEP NAVY BLUE THEME (Default) ─── */
@@ -994,9 +1011,11 @@
       flex: 1;
       overflow-y: auto;
       overflow-x: auto;
+      scrollbar-gutter: stable;
       padding: 14px 18px;
       width: 100%;
     }
+    td { font-variant-numeric: tabular-nums; }
     .table-container::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -1976,28 +1995,46 @@
       vertical-align: middle;
     }
 
-    /* ─── TOKEN MODAL FOR MOBILE 1-CLICK RUN ─── */
-    .token-modal-backdrop {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
+    /* ─── NATIVE TOP-LAYER DIALOG MODALS ─── */
+    dialog.native-modal-dialog {
+      margin: auto;
+      padding: 0;
+      border: none;
+      background: transparent;
+      max-width: min(94vw, 420px);
+      width: 100%;
+      color: var(--text);
+      overflow: visible;
+    }
+    dialog.native-modal-dialog.hit5-dialog {
+      max-width: min(94vw, 780px);
+    }
+    dialog.native-modal-dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog.native-modal-dialog::backdrop {
       background: rgba(4, 7, 14, 0.78);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
-      z-index: 2200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      overflow: hidden;
+      overscroll-behavior: contain;
     }
-    .token-modal-backdrop.visible {
-      display: flex;
+    dialog.native-modal-dialog[open] .token-modal-card {
+      animation: modalPopIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      dialog.native-modal-dialog[open] .token-modal-card { animation: none; }
     }
     .token-modal-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-      max-width: 380px;
+      max-width: 100%;
       width: 100%;
       box-shadow: var(--shadow);
     }
@@ -2508,6 +2545,17 @@
       }
 
       /* Table Container Mobile */
+      .market-indices-strip {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 8px;
+      }
+      .market-idx-item {
+        font-size: 0.71rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
       .table-container {
         padding: 6px 8px;
         overflow-x: auto;
@@ -2515,6 +2563,20 @@
       }
       table {
         min-width: 540px;
+      }
+      table:not(.hit5-table) thead th:nth-child(2),
+      table:not(.hit5-table) tbody td:nth-child(2) {
+        position: sticky;
+        left: 0;
+        z-index: 3;
+        background: var(--bg);
+      }
+      table:not(.hit5-table) thead th:nth-child(2) {
+        z-index: 5;
+        background: var(--card-bg);
+      }
+      table:not(.hit5-table) tbody tr:hover td:nth-child(2) {
+        background: var(--active-scan);
       }
       th, td {
         padding: 8px 6px;
@@ -2882,22 +2944,22 @@
 
   <div class="toast" id="toast">Copied to Clipboard!</div>
 
-  <!-- Modal to setup 1-Click Mobile Cloud Run -->
-  <div class="token-modal-backdrop" id="tokenModalBackdrop" onclick="closeGhTokenModal()">
-    <div class="token-modal-card" onclick="event.stopPropagation()">
+  <!-- Native Top-Layer Modal to setup 1-Click Mobile Cloud Run -->
+  <dialog class="native-modal-dialog" id="tokenModalBackdrop" closedby="any" aria-labelledby="tokenModalTitle">
+    <div class="token-modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="font-size:1.05rem; font-weight:800; color:var(--text); display:flex; align-items:center; gap:6px;">
+        <h3 id="tokenModalTitle" style="font-size:1.05rem; font-weight:800; color:var(--text); display:flex; align-items:center; gap:6px;">
           <span>⚡</span> Run Scans from Mobile
         </h3>
-        <button style="background:none; border:none; color:var(--text-muted); font-size:1.2rem; cursor:pointer;" onclick="closeGhTokenModal()">✕</button>
+        <button type="button" aria-label="Close" style="background:none; border:none; color:var(--text-muted); font-size:1.2rem; cursor:pointer;" onclick="closeGhTokenModal()">✕</button>
       </div>
 
       <p style="font-size:0.76rem; color:var(--text-muted); line-height:1.4; margin-bottom:8px;">
         GitHub Classic Token (ghp_... with <b>☑ repo + ☑ workflow</b>) உள்ளிட்டு Save செய்:
       </p>
       <div id="tokenErrorMsg" style="display:none; color:#f87171; font-size:0.75rem; background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.3); border-radius:8px; padding:8px 10px; margin-bottom:10px; line-height:1.4;"></div>
-      <input type="password" id="ghTokenInput" class="search-input" style="width:100% !important; padding:8px 12px; margin-bottom:10px; font-size:0.82rem;" placeholder="ghp_xxxxxxxxxxxx...">
-      <button class="btn btn-accent" style="width:100%; justify-content:center; padding:9px; font-size:0.8rem;" onclick="saveTokenAndRun()">
+      <input type="password" id="ghTokenInput" autofocus class="search-input" style="width:100% !important; padding:8px 12px; margin-bottom:10px; font-size:0.82rem;" placeholder="ghp_xxxxxxxxxxxx...">
+      <button type="button" class="btn btn-accent" style="width:100%; justify-content:center; padding:9px; font-size:0.8rem;" onclick="saveTokenAndRun()">
         💾 Save Token & Run Here
       </button>
       <div style="text-align:center; margin-top:8px;">
@@ -2906,43 +2968,43 @@
         </a>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- Dark-Mode Confirmation Modal (for Watchlist Delete / Clear Favourites) -->
-  <div class="token-modal-backdrop" id="confirmModalBackdrop" onclick="closeConfirmModal()">
-    <div class="token-modal-card" style="max-width:340px;" onclick="event.stopPropagation()">
+  <!-- Native Top-Layer Confirmation Modal (for Watchlist Delete / Clear Favourites) -->
+  <dialog class="native-modal-dialog" id="confirmModalBackdrop" closedby="any" aria-labelledby="confirmModalTitle" style="max-width:min(94vw,340px);">
+    <div class="token-modal-card">
       <h3 id="confirmModalTitle" style="font-size:1rem; font-weight:800; color:var(--text); margin-bottom:8px;">Confirm Action</h3>
       <p id="confirmModalMessage" style="font-size:0.8rem; color:var(--text-muted); line-height:1.45; margin-bottom:16px;"></p>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn btn-secondary" onclick="closeConfirmModal()">Cancel</button>
+        <button type="button" class="btn btn-secondary" autofocus onclick="closeConfirmModal()">Cancel</button>
         <button type="button" class="btn" id="confirmModalOkBtn" style="background:#ef4444; color:#fff;">Delete</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- +5% Peak Hit Stocks Modal -->
-  <div class="token-modal-backdrop" id="hit5ModalBackdrop" onclick="closeHit5Modal()">
-    <div class="token-modal-card hit5-modal-card" onclick="event.stopPropagation()">
+  <!-- Native Top-Layer +5% Peak Hit Stocks Modal -->
+  <dialog class="native-modal-dialog hit5-dialog" id="hit5ModalBackdrop" closedby="any" aria-labelledby="hit5ModalTitle">
+    <div class="token-modal-card hit5-modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
         <div>
-          <h3 class="hit5-modal-title">
+          <h3 id="hit5ModalTitle" class="hit5-modal-title">
             <span>🎯</span> +5% Peak Hit Stocks (15D)
           </h3>
           <p id="hit5ModalSubtitle" style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;"></p>
         </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <button type="button" class="mini-action-btn" onclick="applyHit5TableFilter()">Filter in Table</button>
-          <button type="button" style="background:none; border:none; color:var(--text-muted); font-size:1.2rem; cursor:pointer;" onclick="closeHit5Modal()">✕</button>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <button type="button" class="mini-action-btn" style="white-space:nowrap;" onclick="applyHit5TableFilter()">Filter in Table</button>
+          <button type="button" aria-label="Close" style="background:none; border:none; color:var(--text-muted); font-size:1.2rem; cursor:pointer;" onclick="closeHit5Modal()">✕</button>
         </div>
       </div>
       <div class="hit5-list-wrap" id="hit5ModalBody"></div>
     </div>
-  </div>
+  </dialog>
 
   <script>
     const data = {"Sniper OB Retest Bounce Scanner":[{"symbol":"SYRMA","name":"Syrma SGS Technology Ltd","price":"1,637.5","change":"0.07%","volume":"7,34,230","delivery":"35.5%"}],"Inst.Dynamic OB Retest Scan":[{"symbol":"SWIGGY","name":"Swiggy Ltd","price":"217.23","change":"12.67%","volume":"24,22,89,392","delivery":"19.6%"},{"symbol":"APOLLOTYRE","name":"Apollo Tyres Limited","price":"456.8","change":"4.84%","volume":"48,82,732","delivery":"25.8%"},{"symbol":"BANKBARODA","name":"Bank Of Baroda Ltd","price":"300.75","change":"2.02%","volume":"95,06,553","delivery":"51.3%"},{"symbol":"MARICO","name":"Marico Limited","price":"952.8","change":"1.52%","volume":"21,65,947","delivery":"51.4%"},{"symbol":"MOTILALOFS","name":"Motilal Oswal Financial Services Limited","price":"1,295.4","change":"0.97%","volume":"12,20,248","delivery":"30.2%"},{"symbol":"ZYDUSLIFE","name":"Zydus Lifesciences Ltd","price":"1,254.9","change":"0.47%","volume":"15,24,192","delivery":"51.7%"}],"Inst. Entry AG 2":[{"symbol":"JSWENERGY","name":"Jsw Energy Limited","price":"493.75","change":"3.23%","volume":"93,18,568","delivery":"41.3%"},{"symbol":"BPCL","name":"Bharat Petroleum Corporation Limited","price":"305","change":"3.11%","volume":"97,39,093","delivery":"45.8%"},{"symbol":"HINDPETRO","name":"Hindustan Petroleum Corporation Limited","price":"393.5","change":"2.26%","volume":"79,69,168","delivery":"35.2%"}],"Inst. Entry AG 4":[{"symbol":"TMPV","name":"Tata Motors Passenger Vehicles Ltd","price":"266.65","change":"3.35%","volume":"2,54,94,975","delivery":"27.7%"},{"symbol":"JSWENERGY","name":"Jsw Energy Limited","price":"493.75","change":"3.23%","volume":"93,18,568","delivery":"41.3%"}],"Cup and Handle":[{"symbol":"TVSMOTOR","name":"Tvs Motor Company Limited","price":"4,480","change":"3.7%","volume":"9,69,298","delivery":"52.9%"},{"symbol":"HINDPETRO","name":"Hindustan Petroleum Corporation Limited","price":"393.5","change":"2.26%","volume":"79,69,168","delivery":"35.2%"},{"symbol":"BAJAJ-AUTO","name":"Bajaj Auto Limited","price":"10,450","change":"2.2%","volume":"4,79,618","delivery":"63.3%"},{"symbol":"BHEL","name":"Bharat Heavy Electricals Limited","price":"433.75","change":"1.04%","volume":"93,18,945","delivery":"39.8%"},{"symbol":"ZYDUSLIFE","name":"Zydus Lifesciences Ltd","price":"1,254.9","change":"0.47%","volume":"15,24,192","delivery":"51.7%"},{"symbol":"TITAN","name":"Titan Company Limited","price":"4,811.8","change":"-0.04%","volume":"12,39,462","delivery":"55.2%"},{"symbol":"NHPC","name":"Nhpc Limited","price":"77.06","change":"-1.21%","volume":"1,17,39,697","delivery":"62.0%"}],"EMA9/21 - InvertedHammer":[],"EMA9/21 - Hammer":[{"symbol":"TITAN","name":"Titan Company Limited","price":"4,811.8","change":"-0.04%","volume":"12,39,462","delivery":"55.2%"}],"EMA9/21 - MARUBOZU":[{"symbol":"AXISBANK","name":"Axis Bank Limited","price":"1,467.5","change":"3.05%","volume":"89,52,219","delivery":"59.0%"},{"symbol":"INDIGO","name":"Interglobe Aviation Limited","price":"5,820","change":"2.75%","volume":"12,43,133","delivery":"49.9%"},{"symbol":"MARICO","name":"Marico Limited","price":"952.8","change":"1.52%","volume":"21,65,947","delivery":"51.4%"}],"EMA50 - hammer pattern":[],"EMA50 Pullback Zone - Green Candle":[{"symbol":"TMCV","name":"Tata Motors Commercial Vehicles Ltd","price":"426.4","change":"2.35%","volume":"40,78,859","delivery":"43.3%"},{"symbol":"BAJAJ-AUTO","name":"Bajaj Auto Limited","price":"10,450","change":"2.2%","volume":"4,79,618","delivery":"63.3%"},{"symbol":"LGEINDIA","name":"LG Electronics India Ltd","price":"1,757.3","change":"1.25%","volume":"2,57,342","delivery":"44.3%"},{"symbol":"BHARTIARTL","name":"Bharti Airtel Limited","price":"2,024","change":"1.2%","volume":"40,79,179","delivery":"63.0%"},{"symbol":"BHEL","name":"Bharat Heavy Electricals Limited","price":"433.75","change":"1.04%","volume":"93,18,945","delivery":"39.8%"},{"symbol":"CHOLAFIN","name":"Cholamandalam Investment And Finance Company Limited","price":"1,782.7","change":"0.89%","volume":"8,65,729","delivery":"49.5%"},{"symbol":"IDFCFIRSTB","name":"IDFC First Bank Ltd","price":"83.83","change":"0.41%","volume":"1,59,78,652","delivery":"50.5%"},{"symbol":"PAYTM","name":"One 97 Communications Ltd","price":"1,705","change":"0.07%","volume":"41,04,547","delivery":"51.2%"},{"symbol":"LICHSGFIN","name":"Lic Housing Finance Limited","price":"574","change":"-0.26%","volume":"14,28,416","delivery":"44.5%"},{"symbol":"TATACAP","name":"Tata Capital Ltd","price":"338.1","change":"-0.32%","volume":"3,87,971","delivery":"46.2%"},{"symbol":"GRASIM","name":"Grasim Industries Limited","price":"3,156.3","change":"-0.47%","volume":"3,16,561","delivery":"52.6%"}],"Updated Swing Trading":[{"symbol":"BPCL","name":"Bharat Petroleum Corporation Limited","price":"305","change":"3.11%","volume":"97,39,093","delivery":"45.8%"},{"symbol":"HINDPETRO","name":"Hindustan Petroleum Corporation Limited","price":"393.5","change":"2.26%","volume":"79,69,168","delivery":"35.2%"},{"symbol":"BALKRISIND","name":"Balkrishna Industries Limited","price":"2,357","change":"2.1%","volume":"1,20,416","delivery":"54.6%"},{"symbol":"KOTAKBANK","name":"Kotak Mahindra Bank Limited","price":"520.5","change":"2.06%","volume":"1,33,77,402","delivery":"55.5%"},{"symbol":"NYKAA","name":"FSN E-Commerce Ventures Ltd","price":"376.5","change":"1.73%","volume":"40,55,865","delivery":"53.7%"},{"symbol":"ASIANPAINT","name":"Asian Paints Limited","price":"2,616.6","change":"1.71%","volume":"7,19,468","delivery":"46.8%"},{"symbol":"MARICO","name":"Marico Limited","price":"952.8","change":"1.52%","volume":"21,65,947","delivery":"51.4%"},{"symbol":"ITC","name":"Itc Limited","price":"305.5","change":"1.46%","volume":"1,51,76,116","delivery":"50.7%"},{"symbol":"DLF","name":"Dlf Limited","price":"798.8","change":"1.31%","volume":"25,68,221","delivery":"58.0%"},{"symbol":"BSE","name":"BSE (Bombay stock exchange) Ltd","price":"4,085","change":"1.14%","volume":"33,70,125","delivery":"26.0%"},{"symbol":"BDL","name":"Bharat Dynamics Ltd","price":"1,142.8","change":"0.78%","volume":"11,77,826","delivery":"25.4%"},{"symbol":"IOC","name":"Indian Oil Corporation Limited","price":"146.87","change":"0.69%","volume":"1,29,26,241","delivery":"34.2%"},{"symbol":"SUNPHARMA","name":"Sun Pharmaceuticals Industries Limited","price":"1,927","change":"0.47%","volume":"18,09,492","delivery":"59.3%"},{"symbol":"ZYDUSLIFE","name":"Zydus Lifesciences Ltd","price":"1,254.9","change":"0.47%","volume":"15,24,192","delivery":"51.7%"},{"symbol":"MANKIND","name":"Mankind Pharma Ltd","price":"2,744.4","change":"0.38%","volume":"5,65,168","delivery":"56.4%"},{"symbol":"CANBK","name":"Canara Bank Ltd","price":"136","change":"0.15%","volume":"2,42,74,464","delivery":"37.0%"},{"symbol":"TITAN","name":"Titan Company Limited","price":"4,811.8","change":"-0.04%","volume":"12,39,462","delivery":"55.2%"},{"symbol":"360ONE","name":"360 ONE WAM Ltd","price":"1,260","change":"-0.32%","volume":"7,57,121","delivery":"49.1%"},{"symbol":"COROMANDEL","name":"Coromandel International Limited","price":"1,993.5","change":"-1.72%","volume":"1,66,808","delivery":"39.5%"},{"symbol":"INFY","name":"Infosys Limited","price":"1,204","change":"-1.95%","volume":"1,75,54,732","delivery":"70.7%"}],"Swing Trading - Find Higher low from uptrend stocks.":[{"symbol":"HINDPETRO","name":"Hindustan Petroleum Corporation Limited","price":"393.5","change":"2.26%","volume":"79,69,168","delivery":"35.2%"}],"EMA9/21 - pullback":[{"symbol":"APOLLOTYRE","name":"Apollo Tyres Limited","price":"456.8","change":"4.84%","volume":"48,82,732","delivery":"25.8%"},{"symbol":"AXISBANK","name":"Axis Bank Limited","price":"1,467.5","change":"3.05%","volume":"89,52,219","delivery":"59.0%"},{"symbol":"INDIGO","name":"Interglobe Aviation Limited","price":"5,820","change":"2.75%","volume":"12,43,133","delivery":"49.9%"},{"symbol":"PIDILITIND","name":"Pidilite Industries Limited","price":"1,638","change":"2.39%","volume":"11,00,363","delivery":"43.6%"},{"symbol":"FLUOROCHEM","name":"Gujarat Fluorochemicals Ltd","price":"5,667.6","change":"2.36%","volume":"1,94,006","delivery":"45.4%"},{"symbol":"HINDPETRO","name":"Hindustan Petroleum Corporation Limited","price":"393.5","change":"2.26%","volume":"79,69,168","delivery":"35.2%"},{"symbol":"MARICO","name":"Marico Limited","price":"952.8","change":"1.52%","volume":"21,65,947","delivery":"51.4%"},{"symbol":"ZYDUSLIFE","name":"Zydus Lifesciences Ltd","price":"1,254.9","change":"0.47%","volume":"15,24,192","delivery":"51.7%"}]};
     let candleStore = {};
-    let signalTrackerData = {"updatedAt":"2026-12-14T05:49:54.743Z","signals":[],"scannerReport":{"overall":{"scanName":"All Scanners","totalSignals":722,"pending5D":383,"activeWithData":574,"hit5PctCount":132,"hit5PctRate":23,"latestWinRate":45.3,"latestAvgReturnPct":-0.18,"d5":{"completed":339,"wins":141,"losses":198,"winRate":41.6,"avgReturnPct":-0.34,"bestReturnPct":11.14,"worstReturnPct":-12.08},"d10":{"completed":38,"wins":26,"losses":12,"winRate":68.4,"avgReturnPct":2.25,"bestReturnPct":12.4,"worstReturnPct":-8.17},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},"scanners":[{"scanName":"Cup and Handle","totalSignals":47,"pending5D":27,"activeWithData":32,"hit5PctCount":4,"hit5PctRate":12.5,"latestWinRate":25,"latestAvgReturnPct":-1.18,"d5":{"completed":20,"wins":2,"losses":18,"winRate":10,"avgReturnPct":-1.72,"bestReturnPct":4.16,"worstReturnPct":-6.45},"d10":{"completed":2,"wins":2,"losses":0,"winRate":100,"avgReturnPct":2.79,"bestReturnPct":2.92,"worstReturnPct":2.66},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"EMA9/21 - InvertedHammer","totalSignals":13,"pending5D":6,"activeWithData":12,"hit5PctCount":4,"hit5PctRate":33.3,"latestWinRate":66.7,"latestAvgReturnPct":1.43,"d5":{"completed":7,"wins":6,"losses":1,"winRate":85.7,"avgReturnPct":1.6,"bestReturnPct":3.78,"worstReturnPct":-1.22},"d10":{"completed":2,"wins":2,"losses":0,"winRate":100,"avgReturnPct":8.11,"bestReturnPct":10.22,"worstReturnPct":5.99},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"Inst.Dynamic OB Retest Scan","totalSignals":71,"pending5D":35,"activeWithData":56,"hit5PctCount":13,"hit5PctRate":23.2,"latestWinRate":48.2,"latestAvgReturnPct":-0.69,"d5":{"completed":36,"wins":13,"losses":23,"winRate":36.1,"avgReturnPct":-0.54,"bestReturnPct":7.93,"worstReturnPct":-5.64},"d10":{"completed":5,"wins":4,"losses":1,"winRate":80,"avgReturnPct":1.28,"bestReturnPct":4.71,"worstReturnPct":-3.72},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"EMA9/21 - pullback","totalSignals":153,"pending5D":82,"activeWithData":136,"hit5PctCount":28,"hit5PctRate":20.6,"latestWinRate":43.4,"latestAvgReturnPct":-0.33,"d5":{"completed":71,"wins":30,"losses":41,"winRate":42.3,"avgReturnPct":-0.09,"bestReturnPct":9.41,"worstReturnPct":-7.6},"d10":{"completed":4,"wins":3,"losses":1,"winRate":75,"avgReturnPct":3.7,"bestReturnPct":8.09,"worstReturnPct":-0.91},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"Inst. Entry AG 4","totalSignals":12,"pending5D":9,"activeWithData":8,"hit5PctCount":2,"hit5PctRate":25,"latestWinRate":50,"latestAvgReturnPct":3.21,"d5":{"completed":3,"wins":2,"losses":1,"winRate":66.7,"avgReturnPct":-0.26,"bestReturnPct":4.07,"worstReturnPct":-5.06},"d10":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"Inst. Entry AG 2","totalSignals":20,"pending5D":12,"activeWithData":14,"hit5PctCount":6,"hit5PctRate":42.9,"latestWinRate":50,"latestAvgReturnPct":0.21,"d5":{"completed":8,"wins":5,"losses":3,"winRate":62.5,"avgReturnPct":-0.27,"bestReturnPct":6.23,"worstReturnPct":-5.64},"d10":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"Updated Swing Trading","totalSignals":224,"pending5D":104,"activeWithData":182,"hit5PctCount":45,"hit5PctRate":24.7,"latestWinRate":51.1,"latestAvgReturnPct":0.14,"d5":{"completed":120,"wins":56,"losses":64,"winRate":46.7,"avgReturnPct":-0.15,"bestReturnPct":11.14,"worstReturnPct":-12.08},"d10":{"completed":20,"wins":12,"losses":8,"winRate":60,"avgReturnPct":1.97,"bestReturnPct":12.4,"worstReturnPct":-8.17},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"EMA50 Pullback Zone - Green Candle","totalSignals":106,"pending5D":73,"activeWithData":71,"hit5PctCount":15,"hit5PctRate":21.1,"latestWinRate":45.1,"latestAvgReturnPct":-0.21,"d5":{"completed":33,"wins":13,"losses":20,"winRate":39.4,"avgReturnPct":-0.23,"bestReturnPct":5.6,"worstReturnPct":-5.25},"d10":{"completed":5,"wins":3,"losses":2,"winRate":60,"avgReturnPct":0.58,"bestReturnPct":2.96,"worstReturnPct":-3.26},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"Swing Trading - Find Higher low from uptrend stocks.","totalSignals":35,"pending5D":13,"activeWithData":33,"hit5PctCount":7,"hit5PctRate":21.2,"latestWinRate":36.4,"latestAvgReturnPct":-0.4,"d5":{"completed":22,"wins":9,"losses":13,"winRate":40.9,"avgReturnPct":-0.29,"bestReturnPct":6.76,"worstReturnPct":-5.64},"d10":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"EMA9/21 - MARUBOZU","totalSignals":29,"pending5D":15,"activeWithData":23,"hit5PctCount":7,"hit5PctRate":30.4,"latestWinRate":30.4,"latestAvgReturnPct":-0.84,"d5":{"completed":14,"wins":4,"losses":10,"winRate":28.6,"avgReturnPct":-1.65,"bestReturnPct":6.76,"worstReturnPct":-6.45},"d10":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"EMA9/21 - Hammer","totalSignals":7,"pending5D":3,"activeWithData":5,"hit5PctCount":1,"hit5PctRate":20,"latestWinRate":40,"latestAvgReturnPct":-1.29,"d5":{"completed":4,"wins":1,"losses":3,"winRate":25,"avgReturnPct":-1.33,"bestReturnPct":7.24,"worstReturnPct":-8.34},"d10":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"Sniper OB Retest Bounce Scanner","totalSignals":5,"pending5D":4,"activeWithData":2,"hit5PctCount":0,"hit5PctRate":0,"latestWinRate":50,"latestAvgReturnPct":-1.52,"d5":{"completed":1,"wins":0,"losses":1,"winRate":0,"avgReturnPct":-3.82,"bestReturnPct":-3.82,"worstReturnPct":-3.82},"d10":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"EMA50 - hammer pattern","totalSignals":0,"pending5D":0,"activeWithData":0,"hit5PctCount":0,"hit5PctRate":null,"latestWinRate":null,"latestAvgReturnPct":null,"d5":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null},"d10":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}}]}};
+    let signalTrackerData = {"updatedAt":"2026-12-14T06:02:35.933Z","signals":[],"scannerReport":{"overall":{"scanName":"All Scanners","totalSignals":722,"pending5D":383,"activeWithData":574,"hit5PctCount":132,"hit5PctRate":23,"latestWinRate":45.3,"latestAvgReturnPct":-0.18,"d5":{"completed":339,"wins":141,"losses":198,"winRate":41.6,"avgReturnPct":-0.34,"bestReturnPct":11.14,"worstReturnPct":-12.08},"d10":{"completed":38,"wins":26,"losses":12,"winRate":68.4,"avgReturnPct":2.25,"bestReturnPct":12.4,"worstReturnPct":-8.17},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},"scanners":[{"scanName":"Cup and Handle","totalSignals":47,"pending5D":27,"activeWithData":32,"hit5PctCount":4,"hit5PctRate":12.5,"latestWinRate":25,"latestAvgReturnPct":-1.18,"d5":{"completed":20,"wins":2,"losses":18,"winRate":10,"avgReturnPct":-1.72,"bestReturnPct":4.16,"worstReturnPct":-6.45},"d10":{"completed":2,"wins":2,"losses":0,"winRate":100,"avgReturnPct":2.79,"bestReturnPct":2.92,"worstReturnPct":2.66},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"EMA9/21 - InvertedHammer","totalSignals":13,"pending5D":6,"activeWithData":12,"hit5PctCount":4,"hit5PctRate":33.3,"latestWinRate":66.7,"latestAvgReturnPct":1.43,"d5":{"completed":7,"wins":6,"losses":1,"winRate":85.7,"avgReturnPct":1.6,"bestReturnPct":3.78,"worstReturnPct":-1.22},"d10":{"completed":2,"wins":2,"losses":0,"winRate":100,"avgReturnPct":8.11,"bestReturnPct":10.22,"worstReturnPct":5.99},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"Inst.Dynamic OB Retest Scan","totalSignals":71,"pending5D":35,"activeWithData":56,"hit5PctCount":13,"hit5PctRate":23.2,"latestWinRate":48.2,"latestAvgReturnPct":-0.69,"d5":{"completed":36,"wins":13,"losses":23,"winRate":36.1,"avgReturnPct":-0.54,"bestReturnPct":7.93,"worstReturnPct":-5.64},"d10":{"completed":5,"wins":4,"losses":1,"winRate":80,"avgReturnPct":1.28,"bestReturnPct":4.71,"worstReturnPct":-3.72},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"EMA9/21 - pullback","totalSignals":153,"pending5D":82,"activeWithData":136,"hit5PctCount":28,"hit5PctRate":20.6,"latestWinRate":43.4,"latestAvgReturnPct":-0.33,"d5":{"completed":71,"wins":30,"losses":41,"winRate":42.3,"avgReturnPct":-0.09,"bestReturnPct":9.41,"worstReturnPct":-7.6},"d10":{"completed":4,"wins":3,"losses":1,"winRate":75,"avgReturnPct":3.7,"bestReturnPct":8.09,"worstReturnPct":-0.91},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"Inst. Entry AG 4","totalSignals":12,"pending5D":9,"activeWithData":8,"hit5PctCount":2,"hit5PctRate":25,"latestWinRate":50,"latestAvgReturnPct":3.21,"d5":{"completed":3,"wins":2,"losses":1,"winRate":66.7,"avgReturnPct":-0.26,"bestReturnPct":4.07,"worstReturnPct":-5.06},"d10":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"Inst. Entry AG 2","totalSignals":20,"pending5D":12,"activeWithData":14,"hit5PctCount":6,"hit5PctRate":42.9,"latestWinRate":50,"latestAvgReturnPct":0.21,"d5":{"completed":8,"wins":5,"losses":3,"winRate":62.5,"avgReturnPct":-0.27,"bestReturnPct":6.23,"worstReturnPct":-5.64},"d10":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"Updated Swing Trading","totalSignals":224,"pending5D":104,"activeWithData":182,"hit5PctCount":45,"hit5PctRate":24.7,"latestWinRate":51.1,"latestAvgReturnPct":0.14,"d5":{"completed":120,"wins":56,"losses":64,"winRate":46.7,"avgReturnPct":-0.15,"bestReturnPct":11.14,"worstReturnPct":-12.08},"d10":{"completed":20,"wins":12,"losses":8,"winRate":60,"avgReturnPct":1.97,"bestReturnPct":12.4,"worstReturnPct":-8.17},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"EMA50 Pullback Zone - Green Candle","totalSignals":106,"pending5D":73,"activeWithData":71,"hit5PctCount":15,"hit5PctRate":21.1,"latestWinRate":45.1,"latestAvgReturnPct":-0.21,"d5":{"completed":33,"wins":13,"losses":20,"winRate":39.4,"avgReturnPct":-0.23,"bestReturnPct":5.6,"worstReturnPct":-5.25},"d10":{"completed":5,"wins":3,"losses":2,"winRate":60,"avgReturnPct":0.58,"bestReturnPct":2.96,"worstReturnPct":-3.26},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"Swing Trading - Find Higher low from uptrend stocks.","totalSignals":35,"pending5D":13,"activeWithData":33,"hit5PctCount":7,"hit5PctRate":21.2,"latestWinRate":36.4,"latestAvgReturnPct":-0.4,"d5":{"completed":22,"wins":9,"losses":13,"winRate":40.9,"avgReturnPct":-0.29,"bestReturnPct":6.76,"worstReturnPct":-5.64},"d10":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"EMA9/21 - MARUBOZU","totalSignals":29,"pending5D":15,"activeWithData":23,"hit5PctCount":7,"hit5PctRate":30.4,"latestWinRate":30.4,"latestAvgReturnPct":-0.84,"d5":{"completed":14,"wins":4,"losses":10,"winRate":28.6,"avgReturnPct":-1.65,"bestReturnPct":6.76,"worstReturnPct":-6.45},"d10":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"EMA9/21 - Hammer","totalSignals":7,"pending5D":3,"activeWithData":5,"hit5PctCount":1,"hit5PctRate":20,"latestWinRate":40,"latestAvgReturnPct":-1.29,"d5":{"completed":4,"wins":1,"losses":3,"winRate":25,"avgReturnPct":-1.33,"bestReturnPct":7.24,"worstReturnPct":-8.34},"d10":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"Sniper OB Retest Bounce Scanner","totalSignals":5,"pending5D":4,"activeWithData":2,"hit5PctCount":0,"hit5PctRate":0,"latestWinRate":50,"latestAvgReturnPct":-1.52,"d5":{"completed":1,"wins":0,"losses":1,"winRate":0,"avgReturnPct":-3.82,"bestReturnPct":-3.82,"worstReturnPct":-3.82},"d10":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}},{"scanName":"EMA50 - hammer pattern","totalSignals":0,"pending5D":0,"activeWithData":0,"hit5PctCount":0,"hit5PctRate":null,"latestWinRate":null,"latestAvgReturnPct":null,"d5":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null},"d10":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null},"d15":{"completed":0,"wins":0,"losses":0,"winRate":null,"avgReturnPct":null,"bestReturnPct":null,"worstReturnPct":null}}]}};
     let externalDataLoaded = false;
     let externalDataPromise = null;
 
@@ -3146,13 +3208,33 @@
         closeConfirmModal();
         if (cb) cb();
       };
-      backdrop.classList.add("visible");
+      if (typeof backdrop.showModal === "function") {
+        if (!backdrop.open) backdrop.showModal();
+      } else {
+        backdrop.setAttribute("open", "");
+      }
     }
 
     function closeConfirmModal() {
       const backdrop = document.getElementById("confirmModalBackdrop");
-      if (backdrop) backdrop.classList.remove("visible");
+      if (backdrop) {
+        if (typeof backdrop.close === "function" && backdrop.open) backdrop.close();
+        else backdrop.removeAttribute("open");
+      }
       confirmModalCallback = null;
+    }
+
+    // Fallback for browsers without native dialog closedby="any"
+    if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (e, dlg) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      document.querySelectorAll('dialog[closedby="any"]').forEach(dlg => {
+        let pressedOutside = false;
+        dlg.addEventListener("pointerdown", e => { pressedOutside = outside(e, dlg); });
+        dlg.addEventListener("pointerup", e => { if (pressedOutside && outside(e, dlg)) dlg.close(); });
+      });
     }
 
     function formatInrNum(num) {
@@ -3507,12 +3589,18 @@
     // ── 1-Click Mobile Cloud Runner via GitHub Actions API ──
     function openGhTokenModal() {
       const modal = document.getElementById("tokenModalBackdrop");
-      if (modal) modal.classList.add("visible");
+      if (modal) {
+        if (typeof modal.showModal === "function") { if (!modal.open) modal.showModal(); }
+        else modal.setAttribute("open", "");
+      }
     }
 
     function closeGhTokenModal() {
       const modal = document.getElementById("tokenModalBackdrop");
-      if (modal) modal.classList.remove("visible");
+      if (modal) {
+        if (typeof modal.close === "function" && modal.open) modal.close();
+        else modal.removeAttribute("open");
+      }
     }
 
     function saveTokenAndRun() {
@@ -3715,6 +3803,8 @@
 
     function setTheme(theme) {
       document.body.setAttribute("data-theme", theme);
+      const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+      if (schemeMeta) schemeMeta.content = theme;
       localStorage.setItem("conflux_theme", theme);
       const checkbox = document.getElementById("themeCheckbox");
       if (checkbox) checkbox.checked = (theme === "light");
@@ -5296,7 +5386,7 @@
         ? mc.indices
         : ((mc && mc.close) ? [mc] : []);
       if (list.length === 0) {
-        box.innerHTML = "";
+        box.replaceChildren();
         return;
       }
 
@@ -6602,7 +6692,7 @@
       updateHeaderQuickLists();
       renderHorizontalFilterStrip(true);
       const container = document.getElementById("scanList");
-      container.innerHTML = "";
+      container.replaceChildren();
       container.classList.toggle("reorder-active", isScanReorderMode);
 
       // 1. Confluence Tab (Always First)
@@ -6798,12 +6888,19 @@
           '<th>#</th><th>Stock</th><th>Scanner</th><th>Date</th><th>Entry</th><th>15D Peak</th><th>Latest %</th><th style="text-align:center;">TV</th>' +
           '</tr></thead><tbody>' + rowsHtml + '</tbody></table>';
       }
-      backdrop.classList.add("visible");
+      if (typeof backdrop.showModal === "function") {
+        if (!backdrop.open) backdrop.showModal();
+      } else {
+        backdrop.setAttribute("open", "");
+      }
     }
 
     function closeHit5Modal() {
       const backdrop = document.getElementById("hit5ModalBackdrop");
-      if (backdrop) backdrop.classList.remove("visible");
+      if (backdrop) {
+        if (typeof backdrop.close === "function" && backdrop.open) backdrop.close();
+        else backdrop.removeAttribute("open");
+      }
     }
 
     function applyHit5TableFilter() {
@@ -7114,9 +7211,11 @@
         const parentTh = th.parentElement;
         if (sortColumn === col) {
           parentTh.classList.add("sorted");
+          parentTh.setAttribute("aria-sort", sortDirection === "asc" ? "ascending" : "descending");
           th.innerText = sortDirection === "asc" ? "▲" : "▼";
         } else {
           parentTh.classList.remove("sorted");
+          parentTh.removeAttribute("aria-sort");
           th.innerText = "↕";
         }
       });
@@ -7485,7 +7584,7 @@
       const tbody = document.getElementById("stocksTable");
       const emptyNotice = document.getElementById("emptyNotice");
       const emptyText = document.getElementById("emptyNoticeText");
-      tbody.innerHTML = "";
+      tbody.replaceChildren();
 
       if (stocks.length === 0) {
         if (emptyText) {

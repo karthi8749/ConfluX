@@ -58,7 +58,17 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem("conflux_theme");
+      if (savedScheme === "light" || savedScheme === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+      }
+    } catch (_) {}
+  </script>
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
@@ -77,8 +87,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <!-- Official TradingView Lightweight Charts Library & Official TV Widget -->
-  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
-  <script src="https://s3.tradingview.com/tv.js"></script>
+  <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js" integrity="sha384-JZigAjwiaZtkUbA44CWkPaT3iBb/mU5pO6QOANp+OqHd4q+1+7MG1kzp2OOP9ZfP" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script src="https://s3.tradingview.com/tv.js" referrerpolicy="no-referrer"></script>
   <!-- Register Service Worker for PWA Offline & Native App Install -->
   <script>
     if ('serviceWorker' in navigator) {
@@ -89,9 +99,16 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
   </script>
   <style>
     :root {
+      color-scheme: light dark;
       --green: #089981;
       --red: #f23645;
       --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    :root:has(> head > meta[name="color-scheme"][content="dark"]) {
+      color-scheme: dark;
+    }
+    :root:has(> head > meta[name="color-scheme"][content="light"]) {
+      color-scheme: light;
     }
 
     /* ─── DEEP NAVY BLUE THEME (Default) ─── */
@@ -1050,9 +1067,11 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       flex: 1;
       overflow-y: auto;
       overflow-x: auto;
+      scrollbar-gutter: stable;
       padding: 14px 18px;
       width: 100%;
     }
+    td { font-variant-numeric: tabular-nums; }
     .table-container::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -2032,28 +2051,46 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       vertical-align: middle;
     }
 
-    /* ─── TOKEN MODAL FOR MOBILE 1-CLICK RUN ─── */
-    .token-modal-backdrop {
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
+    /* ─── NATIVE TOP-LAYER DIALOG MODALS ─── */
+    dialog.native-modal-dialog {
+      margin: auto;
+      padding: 0;
+      border: none;
+      background: transparent;
+      max-width: min(94vw, 420px);
+      width: 100%;
+      color: var(--text);
+      overflow: visible;
+    }
+    dialog.native-modal-dialog.hit5-dialog {
+      max-width: min(94vw, 780px);
+    }
+    dialog.native-modal-dialog:modal {
+      overscroll-behavior: contain;
+    }
+    dialog.native-modal-dialog::backdrop {
       background: rgba(4, 7, 14, 0.78);
       backdrop-filter: blur(5px);
       -webkit-backdrop-filter: blur(5px);
-      z-index: 2200;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
+      overflow: hidden;
+      overscroll-behavior: contain;
     }
-    .token-modal-backdrop.visible {
-      display: flex;
+    dialog.native-modal-dialog[open] .token-modal-card {
+      animation: modalPopIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes modalPopIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      dialog.native-modal-dialog[open] .token-modal-card { animation: none; }
     }
     .token-modal-card {
       background: var(--card-bg);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
-      max-width: 380px;
+      max-width: 100%;
       width: 100%;
       box-shadow: var(--shadow);
     }
@@ -2564,6 +2601,17 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       }
 
       /* Table Container Mobile */
+      .market-indices-strip {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px 8px;
+      }
+      .market-idx-item {
+        font-size: 0.71rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
       .table-container {
         padding: 6px 8px;
         overflow-x: auto;
@@ -2571,6 +2619,20 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       }
       table {
         min-width: 540px;
+      }
+      table:not(.hit5-table) thead th:nth-child(2),
+      table:not(.hit5-table) tbody td:nth-child(2) {
+        position: sticky;
+        left: 0;
+        z-index: 3;
+        background: var(--bg);
+      }
+      table:not(.hit5-table) thead th:nth-child(2) {
+        z-index: 5;
+        background: var(--card-bg);
+      }
+      table:not(.hit5-table) tbody tr:hover td:nth-child(2) {
+        background: var(--active-scan);
       }
       th, td {
         padding: 8px 6px;
@@ -2938,22 +3000,22 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
 
   <div class="toast" id="toast">Copied to Clipboard!</div>
 
-  <!-- Modal to setup 1-Click Mobile Cloud Run -->
-  <div class="token-modal-backdrop" id="tokenModalBackdrop" onclick="closeGhTokenModal()">
-    <div class="token-modal-card" onclick="event.stopPropagation()">
+  <!-- Native Top-Layer Modal to setup 1-Click Mobile Cloud Run -->
+  <dialog class="native-modal-dialog" id="tokenModalBackdrop" closedby="any" aria-labelledby="tokenModalTitle">
+    <div class="token-modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="font-size:1.05rem; font-weight:800; color:var(--text); display:flex; align-items:center; gap:6px;">
+        <h3 id="tokenModalTitle" style="font-size:1.05rem; font-weight:800; color:var(--text); display:flex; align-items:center; gap:6px;">
           <span>⚡</span> Run Scans from Mobile
         </h3>
-        <button style="background:none; border:none; color:var(--text-muted); font-size:1.2rem; cursor:pointer;" onclick="closeGhTokenModal()">✕</button>
+        <button type="button" aria-label="Close" style="background:none; border:none; color:var(--text-muted); font-size:1.2rem; cursor:pointer;" onclick="closeGhTokenModal()">✕</button>
       </div>
 
       <p style="font-size:0.76rem; color:var(--text-muted); line-height:1.4; margin-bottom:8px;">
         GitHub Classic Token (ghp_... with <b>☑ repo + ☑ workflow</b>) உள்ளிட்டு Save செய்:
       </p>
       <div id="tokenErrorMsg" style="display:none; color:#f87171; font-size:0.75rem; background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.3); border-radius:8px; padding:8px 10px; margin-bottom:10px; line-height:1.4;"></div>
-      <input type="password" id="ghTokenInput" class="search-input" style="width:100% !important; padding:8px 12px; margin-bottom:10px; font-size:0.82rem;" placeholder="ghp_xxxxxxxxxxxx...">
-      <button class="btn btn-accent" style="width:100%; justify-content:center; padding:9px; font-size:0.8rem;" onclick="saveTokenAndRun()">
+      <input type="password" id="ghTokenInput" autofocus class="search-input" style="width:100% !important; padding:8px 12px; margin-bottom:10px; font-size:0.82rem;" placeholder="ghp_xxxxxxxxxxxx...">
+      <button type="button" class="btn btn-accent" style="width:100%; justify-content:center; padding:9px; font-size:0.8rem;" onclick="saveTokenAndRun()">
         💾 Save Token & Run Here
       </button>
       <div style="text-align:center; margin-top:8px;">
@@ -2962,38 +3024,38 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         </a>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- Dark-Mode Confirmation Modal (for Watchlist Delete / Clear Favourites) -->
-  <div class="token-modal-backdrop" id="confirmModalBackdrop" onclick="closeConfirmModal()">
-    <div class="token-modal-card" style="max-width:340px;" onclick="event.stopPropagation()">
+  <!-- Native Top-Layer Confirmation Modal (for Watchlist Delete / Clear Favourites) -->
+  <dialog class="native-modal-dialog" id="confirmModalBackdrop" closedby="any" aria-labelledby="confirmModalTitle" style="max-width:min(94vw,340px);">
+    <div class="token-modal-card">
       <h3 id="confirmModalTitle" style="font-size:1rem; font-weight:800; color:var(--text); margin-bottom:8px;">Confirm Action</h3>
       <p id="confirmModalMessage" style="font-size:0.8rem; color:var(--text-muted); line-height:1.45; margin-bottom:16px;"></p>
       <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn btn-secondary" onclick="closeConfirmModal()">Cancel</button>
+        <button type="button" class="btn btn-secondary" autofocus onclick="closeConfirmModal()">Cancel</button>
         <button type="button" class="btn" id="confirmModalOkBtn" style="background:#ef4444; color:#fff;">Delete</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <!-- +5% Peak Hit Stocks Modal -->
-  <div class="token-modal-backdrop" id="hit5ModalBackdrop" onclick="closeHit5Modal()">
-    <div class="token-modal-card hit5-modal-card" onclick="event.stopPropagation()">
+  <!-- Native Top-Layer +5% Peak Hit Stocks Modal -->
+  <dialog class="native-modal-dialog hit5-dialog" id="hit5ModalBackdrop" closedby="any" aria-labelledby="hit5ModalTitle">
+    <div class="token-modal-card hit5-modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
         <div>
-          <h3 class="hit5-modal-title">
+          <h3 id="hit5ModalTitle" class="hit5-modal-title">
             <span>🎯</span> +5% Peak Hit Stocks (15D)
           </h3>
           <p id="hit5ModalSubtitle" style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;"></p>
         </div>
-        <div style="display:flex; align-items:center; gap:6px;">
-          <button type="button" class="mini-action-btn" onclick="applyHit5TableFilter()">Filter in Table</button>
-          <button type="button" style="background:none; border:none; color:var(--text-muted); font-size:1.2rem; cursor:pointer;" onclick="closeHit5Modal()">✕</button>
+        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+          <button type="button" class="mini-action-btn" style="white-space:nowrap;" onclick="applyHit5TableFilter()">Filter in Table</button>
+          <button type="button" aria-label="Close" style="background:none; border:none; color:var(--text-muted); font-size:1.2rem; cursor:pointer;" onclick="closeHit5Modal()">✕</button>
         </div>
       </div>
       <div class="hit5-list-wrap" id="hit5ModalBody"></div>
     </div>
-  </div>
+  </dialog>
 
   <script>
     const data = ${jsonResults};
@@ -3202,13 +3264,33 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         closeConfirmModal();
         if (cb) cb();
       };
-      backdrop.classList.add("visible");
+      if (typeof backdrop.showModal === "function") {
+        if (!backdrop.open) backdrop.showModal();
+      } else {
+        backdrop.setAttribute("open", "");
+      }
     }
 
     function closeConfirmModal() {
       const backdrop = document.getElementById("confirmModalBackdrop");
-      if (backdrop) backdrop.classList.remove("visible");
+      if (backdrop) {
+        if (typeof backdrop.close === "function" && backdrop.open) backdrop.close();
+        else backdrop.removeAttribute("open");
+      }
       confirmModalCallback = null;
+    }
+
+    // Fallback for browsers without native dialog closedby="any"
+    if (typeof HTMLDialogElement !== "undefined" && !("closedBy" in HTMLDialogElement.prototype)) {
+      const outside = (e, dlg) => {
+        const r = dlg.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      document.querySelectorAll('dialog[closedby="any"]').forEach(dlg => {
+        let pressedOutside = false;
+        dlg.addEventListener("pointerdown", e => { pressedOutside = outside(e, dlg); });
+        dlg.addEventListener("pointerup", e => { if (pressedOutside && outside(e, dlg)) dlg.close(); });
+      });
     }
 
     function formatInrNum(num) {
@@ -3563,12 +3645,18 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     // ── 1-Click Mobile Cloud Runner via GitHub Actions API ──
     function openGhTokenModal() {
       const modal = document.getElementById("tokenModalBackdrop");
-      if (modal) modal.classList.add("visible");
+      if (modal) {
+        if (typeof modal.showModal === "function") { if (!modal.open) modal.showModal(); }
+        else modal.setAttribute("open", "");
+      }
     }
 
     function closeGhTokenModal() {
       const modal = document.getElementById("tokenModalBackdrop");
-      if (modal) modal.classList.remove("visible");
+      if (modal) {
+        if (typeof modal.close === "function" && modal.open) modal.close();
+        else modal.removeAttribute("open");
+      }
     }
 
     function saveTokenAndRun() {
@@ -3771,6 +3859,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
 
     function setTheme(theme) {
       document.body.setAttribute("data-theme", theme);
+      const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+      if (schemeMeta) schemeMeta.content = theme;
       localStorage.setItem("conflux_theme", theme);
       const checkbox = document.getElementById("themeCheckbox");
       if (checkbox) checkbox.checked = (theme === "light");
@@ -5352,7 +5442,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         ? mc.indices
         : ((mc && mc.close) ? [mc] : []);
       if (list.length === 0) {
-        box.innerHTML = "";
+        box.replaceChildren();
         return;
       }
 
@@ -6658,7 +6748,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       updateHeaderQuickLists();
       renderHorizontalFilterStrip(true);
       const container = document.getElementById("scanList");
-      container.innerHTML = "";
+      container.replaceChildren();
       container.classList.toggle("reorder-active", isScanReorderMode);
 
       // 1. Confluence Tab (Always First)
@@ -6854,12 +6944,19 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           '<th>#</th><th>Stock</th><th>Scanner</th><th>Date</th><th>Entry</th><th>15D Peak</th><th>Latest %</th><th style="text-align:center;">TV</th>' +
           '</tr></thead><tbody>' + rowsHtml + '</tbody></table>';
       }
-      backdrop.classList.add("visible");
+      if (typeof backdrop.showModal === "function") {
+        if (!backdrop.open) backdrop.showModal();
+      } else {
+        backdrop.setAttribute("open", "");
+      }
     }
 
     function closeHit5Modal() {
       const backdrop = document.getElementById("hit5ModalBackdrop");
-      if (backdrop) backdrop.classList.remove("visible");
+      if (backdrop) {
+        if (typeof backdrop.close === "function" && backdrop.open) backdrop.close();
+        else backdrop.removeAttribute("open");
+      }
     }
 
     function applyHit5TableFilter() {
@@ -7170,9 +7267,11 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         const parentTh = th.parentElement;
         if (sortColumn === col) {
           parentTh.classList.add("sorted");
+          parentTh.setAttribute("aria-sort", sortDirection === "asc" ? "ascending" : "descending");
           th.innerText = sortDirection === "asc" ? "▲" : "▼";
         } else {
           parentTh.classList.remove("sorted");
+          parentTh.removeAttribute("aria-sort");
           th.innerText = "↕";
         }
       });
@@ -7541,7 +7640,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       const tbody = document.getElementById("stocksTable");
       const emptyNotice = document.getElementById("emptyNotice");
       const emptyText = document.getElementById("emptyNoticeText");
-      tbody.innerHTML = "";
+      tbody.replaceChildren();
 
       if (stocks.length === 0) {
         if (emptyText) {
