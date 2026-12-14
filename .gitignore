@@ -32,6 +32,12 @@ update_brand*.js
 update_head_icons.js
 verify_*.js
 
+# Secrets & local session state
+.env
+.env.*
+!.env.example
+chartink_cookies.json
+
 # OS files
 .DS_Store
 Thumbs.db

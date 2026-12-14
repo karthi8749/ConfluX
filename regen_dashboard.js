@@ -5,17 +5,33 @@ const { fetchLatestDeliveryMap, attachDeliveryToResults } = require('./delivery_
 const { fetchAllCandles, fetchNiftyMoodContext } = require('./candle_fetcher.js');
 const { getTrackedSymbolsForCandles, updateSignalTracker } = require('./signal_tracker.js');
 
-(async () => {
-  const html = fs.readFileSync('index.html', 'utf8');
-  const dataMatch = html.match(/const data = (\{[\s\S]*?\});\r?\n\s*const candleStore = (\{[\s\S]*?\});/);
+const REDIRECT_DASHBOARD_HTML = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url=index.html"><title>ConfluX</title></head><body><script>window.location.replace("index.html");</script></body></html>';
 
-  if (!dataMatch) {
-    console.error('Failed to match data and candleStore');
-    process.exit(1);
+(async () => {
+  const indexPath = path.join(__dirname, 'index.html');
+  const dashboardPath = path.join(__dirname, 'dashboard.html');
+  const cachedDataPath = path.join(__dirname, 'cached_data.json');
+  const cachedCandlesPath = path.join(__dirname, 'cached_candles.json');
+
+  const html = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, 'utf8') : '';
+  let data = null;
+  let candleStore = null;
+
+  if (fs.existsSync(cachedDataPath) && fs.existsSync(cachedCandlesPath)) {
+    data = JSON.parse(fs.readFileSync(cachedDataPath, 'utf8'));
+    candleStore = JSON.parse(fs.readFileSync(cachedCandlesPath, 'utf8'));
+  } else if (html) {
+    const dataMatch = html.match(/const data = (\{[\s\S]*?\});\r?\n\s*(?:const|let) candleStore = (\{[\s\S]*?\});/);
+    if (dataMatch) {
+      data = JSON.parse(dataMatch[1]);
+      candleStore = JSON.parse(dataMatch[2]);
+    }
   }
 
-  const data = JSON.parse(dataMatch[1]);
-  const candleStore = JSON.parse(dataMatch[2]);
+  if (!data || !candleStore) {
+    console.error('Failed to load cached_data.json / cached_candles.json');
+    process.exit(1);
+  }
 
   // Attach delivery percentages
   const deliveryMap = await fetchLatestDeliveryMap();
@@ -34,8 +50,8 @@ const { getTrackedSymbolsForCandles, updateSignalTracker } = require('./signal_t
     }
   } else {
     try {
-      if (fs.existsSync('cached_data.json')) {
-        scanTime = fs.statSync('cached_data.json').mtime;
+      if (fs.existsSync(cachedDataPath)) {
+        scanTime = fs.statSync(cachedDataPath).mtime;
       }
     } catch (_) {}
     scanDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(scanTime);
@@ -54,6 +70,7 @@ const { getTrackedSymbolsForCandles, updateSignalTracker } = require('./signal_t
     try {
       const extraCandles = await fetchAllCandles(missingSyms);
       Object.assign(candleStore, extraCandles);
+      fs.writeFileSync(cachedCandlesPath, JSON.stringify(candleStore), 'utf8');
     } catch (_) {}
   }
 
@@ -73,9 +90,8 @@ const { getTrackedSymbolsForCandles, updateSignalTracker } = require('./signal_t
     scanDateDisplay
   }, candleStore, signalTrackerData, marketContext);
 
-  fs.writeFileSync('index.html', newHtml, 'utf8');
-  fs.writeFileSync('dashboard.html', newHtml, 'utf8');
-  fs.writeFileSync('cached_data.json', JSON.stringify(data, null, 2), 'utf8');
-  try { fs.utimesSync('cached_data.json', scanTime, scanTime); } catch (_) {}
-  console.log('✅ Successfully regenerated index.html and dashboard.html with Delivery % column! Length:', newHtml.length);
+  fs.writeFileSync(indexPath, newHtml, 'utf8');
+  fs.writeFileSync(dashboardPath, REDIRECT_DASHBOARD_HTML, 'utf8');
+  fs.writeFileSync(cachedDataPath, JSON.stringify(data, null, 2), 'utf8');
+  console.log('✅ Successfully regenerated slim index.html and redirect dashboard.html! Length:', newHtml.length);
 })();

@@ -20,17 +20,29 @@ class TradingViewManager {
    * Generates scan-wise watchlists and the interactive visual dashboard
    */
   async importSymbols(results) {
-    const watchlistsDir = path.resolve("watchlists");
+    const watchlistsDir = path.join(__dirname, "watchlists");
     if (!fs.existsSync(watchlistsDir)) {
       fs.mkdirSync(watchlistsDir, { recursive: true });
+    } else {
+      // Purge stale .txt watchlist files from previous runs
+      for (const f of fs.readdirSync(watchlistsDir)) {
+        if (f.endsWith(".txt")) {
+          try { fs.unlinkSync(path.join(watchlistsDir, f)); } catch (_) {}
+        }
+      }
     }
 
-    // Attach latest delivery percentages to stocks
-    try {
-      const deliveryMap = await fetchLatestDeliveryMap();
-      attachDeliveryToResults(results, deliveryMap);
-    } catch (e) {
-      console.log("  [Delivery] Notice:", e.message);
+    // Attach latest delivery percentages only if not already attached by main.js
+    const hasDelivery = Object.values(results || {}).some(
+      (arr) => Array.isArray(arr) && arr.some((s) => s && s.delivery && s.delivery !== "-")
+    );
+    if (!hasDelivery) {
+      try {
+        const deliveryMap = await fetchLatestDeliveryMap();
+        attachDeliveryToResults(results, deliveryMap);
+      } catch (e) {
+        console.log("  [Delivery] Notice:", e.message);
+      }
     }
 
     const allUnique = [];
@@ -68,15 +80,17 @@ class TradingViewManager {
     fs.writeFileSync(top30Path, top30.map((s) => `NSE:${s}`).join("\n"), "utf-8");
     console.log(`  ⭐ [Top ${top30.length} stocks] Top_30_Unique_Stocks.txt (Safe for TV Basic Plan)`);
 
-    // 3. Copy Top 30 to Windows Clipboard
-    try {
-      const clipboardText = top30.map((s) => `NSE:${s}`).join(", ");
-      const escaped = clipboardText.replace(/"/g, '""');
-      execSync(`powershell -command "Set-Clipboard -Value '${escaped}'"`, {
-        stdio: "ignore",
-      });
-      console.log(`\n  ✅ Top ${top30.length} unique stocks copied to Clipboard!`);
-    } catch (_) {}
+    // 3. Copy Top 30 to Windows Clipboard (local Windows only)
+    if (process.platform === "win32" && !process.env.CI) {
+      try {
+        const clipboardText = top30.map((s) => `NSE:${s}`).join(", ");
+        const escaped = clipboardText.replace(/"/g, '""');
+        execSync(`powershell -command "Set-Clipboard -Value '${escaped}'"`, {
+          stdio: "ignore",
+        });
+        console.log(`\n  ✅ Top ${top30.length} unique stocks copied to Clipboard!`);
+      } catch (_) {}
+    }
 
     // 4. Fetch 1-year daily candles for all current + active tracked signal stocks
     const symbolsForCandles = getTrackedSymbolsForCandles(allUnique);
@@ -102,27 +116,30 @@ class TradingViewManager {
     } catch (_) {}
 
     // 6. Generate Interactive Visual Dashboard with PineScripts Engine
-    const dashboardPath = path.resolve("dashboard.html");
-    const indexPath = path.resolve("index.html");
+    const dashboardPath = path.join(__dirname, "dashboard.html");
+    const indexPath = path.join(__dirname, "index.html");
     const htmlContent = generateDashboardHtml(results, {
       totalUnique: allUnique.length,
       scanId: String(now.getTime()),
       scanDate,
       scanDateDisplay
     }, candleMap, signalTrackerData, marketContext);
-    fs.writeFileSync(dashboardPath, htmlContent, "utf-8");
+    const redirectHtml = '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0; url=index.html"><title>ConfluX</title></head><body><script>window.location.replace("index.html");</script></body></html>';
     fs.writeFileSync(indexPath, htmlContent, "utf-8");
-    fs.writeFileSync(path.resolve("cached_data.json"), JSON.stringify(results, null, 2), "utf-8");
-    fs.writeFileSync(path.resolve("cached_candles.json"), JSON.stringify(candleMap), "utf-8");
+    fs.writeFileSync(dashboardPath, redirectHtml, "utf-8");
+    fs.writeFileSync(path.join(__dirname, "cached_data.json"), JSON.stringify(results, null, 2), "utf-8");
+    fs.writeFileSync(path.join(__dirname, "cached_candles.json"), JSON.stringify(candleMap), "utf-8");
     console.log(`\n[Dashboard] 🌐 ConfluX Dashboard created with your 2 PineScripts: ${dashboardPath}`);
 
-    // 6. Automatically open Dashboard in default browser
-    try {
-      execSync(`powershell -command "Start-Process '${dashboardPath}'"`, {
-        stdio: "ignore",
-      });
-      console.log("  🚀 ConfluX Dashboard opened in your browser!");
-    } catch (_) {}
+    // 7. Automatically open Dashboard in default browser (local interactive Windows only)
+    if (process.platform === "win32" && !process.env.CI && !process.env.CONFLUX_NO_OPEN) {
+      try {
+        execSync(`powershell -command "Start-Process '${dashboardPath}'"`, {
+          stdio: "ignore",
+        });
+        console.log("  🚀 ConfluX Dashboard opened in your browser!");
+      } catch (_) {}
+    }
   }
 }
 

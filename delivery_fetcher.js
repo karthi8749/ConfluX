@@ -38,11 +38,16 @@ function fetchBhavcopyForDate(dateStr) {
   });
 }
 
-function formatDate(d) {
-  const dd = String(d.getDate()).padStart(2, "0");
-  const mm = String(d.getMonth() + 1).padStart(2, "0");
-  const yyyy = d.getFullYear();
-  return dd + mm + yyyy;
+function formatDateIst(offsetDays = 0) {
+  const istMs = Date.now() - offsetDays * 86400000;
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  }).formatToParts(new Date(istMs));
+  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+  return `${map.day}${map.month}${map.year}`;
 }
 
 /**
@@ -50,17 +55,19 @@ function formatDate(d) {
  */
 async function fetchLatestDeliveryMap() {
   console.log("\n[Delivery] Fetching official NSE delivery percentage bhavcopy...");
-  const now = new Date();
 
-  // Try today and prior days (to handle weekends, holidays, after-hours)
+  // Try today and prior days in IST (to handle weekends, holidays, after-hours)
   for (let offset = 0; offset <= 7; offset++) {
-    const d = new Date(now.getTime() - offset * 86400000);
-    const dateStr = formatDate(d);
+    const dateStr = formatDateIst(offset);
     const res = await fetchBhavcopyForDate(dateStr);
 
     if (res && res.data && res.data.length > 5000) {
-      console.log(`  ✅ Loaded NSE Delivery Report for ${dateStr} (${(res.data.length / 1024).toFixed(1)} KB)`);
       const lines = res.data.split("\n");
+      const header = (lines[0] || "").toUpperCase();
+      if (!header.includes("SYMBOL") || !header.includes("DELIV_PER")) {
+        continue; // Reject non-CSV HTML/WAF responses
+      }
+      console.log(`  ✅ Loaded NSE Delivery Report for ${dateStr} (${(res.data.length / 1024).toFixed(1)} KB)`);
       const deliveryMap = {};
 
       // CSV Header: SYMBOL, SERIES, DATE1, PREV_CLOSE, OPEN_PRICE, HIGH_PRICE, LOW_PRICE, LAST_PRICE, CLOSE_PRICE, AVG_PRICE, TTL_TRD_QNTY, TURNOVER_LACS, NO_OF_TRADES, DELIV_QTY, DELIV_PER

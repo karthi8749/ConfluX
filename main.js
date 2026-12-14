@@ -37,8 +37,9 @@ function saveResultsToFile(results) {
   lines.push("═".repeat(65));
   lines.push([...allSymbols].map((s) => `NSE:${s}`).join("\n"));
 
-  fs.writeFileSync(config.OUTPUT_FILE, lines.join("\n"), "utf-8");
-  console.log(`\n📄 Detailed scan report saved to: ${path.resolve(config.OUTPUT_FILE)}`);
+  const outPath = path.resolve(__dirname, config.OUTPUT_FILE);
+  fs.writeFileSync(outPath, lines.join("\n"), "utf-8");
+  console.log(`\n📄 Detailed scan report saved to: ${outPath}`);
   return [...allSymbols];
 }
 
@@ -107,6 +108,7 @@ async function main() {
   } catch (err) {
     console.error("\n❌ Error during automation:", err.message);
     if (err.stack) console.error(err.stack);
+    process.exitCode = 1;
   } finally {
     if (browser) {
       console.log("\n[Cleanup] Closing background browser...");

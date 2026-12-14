@@ -3,10 +3,31 @@
 //  Supports CHARTINK_EMAIL / CHARTINK_PASSWORD via env or .env
 // ============================================================
 
+const fs = require("fs");
+const path = require("path");
+
+// Lightweight .env loader (no external dependency required)
+const envPath = path.join(__dirname, ".env");
+if (fs.existsSync(envPath)) {
+  const lines = fs.readFileSync(envPath, "utf-8").split(/\r?\n/);
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line || line.startsWith("#")) continue;
+    const eqIdx = line.indexOf("=");
+    if (eqIdx <= 0) continue;
+    const key = line.slice(0, eqIdx).trim();
+    let val = line.slice(eqIdx + 1).trim();
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+      val = val.slice(1, -1);
+    }
+    if (!(key in process.env)) process.env[key] = val;
+  }
+}
+
 module.exports = {
-  // ── CHARTINK CREDENTIALS (Prefer env / GitHub Secrets) ──
-  CHARTINK_EMAIL: process.env.CHARTINK_EMAIL || "baasha8749@gmail.com",
-  CHARTINK_PASSWORD: process.env.CHARTINK_PASSWORD || "karthi8749@",
+  // ── CHARTINK CREDENTIALS (Set via .env or GitHub Secrets) ──
+  CHARTINK_EMAIL: process.env.CHARTINK_EMAIL || "",
+  CHARTINK_PASSWORD: process.env.CHARTINK_PASSWORD || "",
 
   // ── CHARTINK PWA ──────────────────────────────────────────
   // Chrome profile that has Chartink PWA installed & logged in

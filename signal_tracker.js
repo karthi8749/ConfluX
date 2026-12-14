@@ -8,7 +8,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const DEFAULT_HISTORY_FILE = path.resolve("signal_history.json");
+const DEFAULT_HISTORY_FILE = path.join(__dirname, "signal_history.json");
 
 function parseNumeric(val) {
   if (val === null || val === undefined) return 0;
@@ -123,7 +123,9 @@ function logScanResults(results, options = {}) {
         if (stock.name) existing.name = stock.name;
         if (stock.change) existing.entryChange = stock.change;
         if (stock.volume) existing.entryVolume = stock.volume;
-        if (stock.delivery && stock.delivery !== "-") existing.entryDelivery = stock.delivery;
+        if ((!existing.entryDelivery || existing.entryDelivery === "-") && stock.delivery && stock.delivery !== "-") {
+          existing.entryDelivery = stock.delivery;
+        }
         updatedCount++;
       } else {
         const record = {
@@ -226,7 +228,7 @@ function evaluateSingleSignal(signal, rawCandles) {
   let entryPrice = parseNumeric(signal.entryPrice || signal.entryPriceFormatted);
   if (entryPrice <= 0 && candles.length > 0) {
     const onOrBefore = candles.filter((c) => c.time <= signal.scanDate);
-    const ref = onOrBefore.length > 0 ? onOrBefore[onOrBefore.length - 1] : candles[0];
+    const ref = onOrBefore.length > 0 ? onOrBefore[onOrBefore.length - 1] : candles[candles.length - 1];
     if (ref && ref.close > 0) entryPrice = ref.close;
   }
 
@@ -255,8 +257,10 @@ function evaluateSingleSignal(signal, rawCandles) {
   if (futureCandles.length > 0 && entryPrice > 0) {
     const last = futureCandles[futureCandles.length - 1];
     const window15 = futureCandles.slice(0, 15);
-    const maxHigh = Math.max(...window15.map((c) => c.high));
-    const minLow = Math.min(...window15.map((c) => c.low));
+    const highs = window15.map((c) => (Number.isFinite(c.high) ? c.high : c.close));
+    const lows = window15.map((c) => (Number.isFinite(c.low) ? c.low : c.close));
+    const maxHigh = Math.max(...highs);
+    const minLow = Math.min(...lows);
 
     currentPrice = roundTo(last.close, 2);
     currentDate = last.time;

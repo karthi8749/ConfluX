@@ -13,10 +13,13 @@
 const fs = require("fs");
 const path = require("path");
 
+function safeJsonForScript(obj) {
+  return JSON.stringify(obj).replace(/<\//g, "<\\/");
+}
+
 function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerData = null, marketContext = null) {
-  const jsonResults = JSON.stringify(results);
-  const jsonCandles = JSON.stringify(candleMap);
-  const jsonMarketContext = JSON.stringify(marketContext || null);
+  const jsonResults = safeJsonForScript(results);
+  const jsonMarketContext = safeJsonForScript(marketContext || null);
   const safeSignalTracker = signalTrackerData || {
     updatedAt: null,
     signals: [],
@@ -37,7 +40,11 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       scanners: []
     }
   };
-  const jsonSignalTracker = JSON.stringify(safeSignalTracker);
+  const jsonSignalStub = safeJsonForScript({
+    updatedAt: safeSignalTracker.updatedAt || null,
+    signals: [],
+    scannerReport: safeSignalTracker.scannerReport || { overall: {}, scanners: [] }
+  });
   const scanNow = new Date();
   const scanId = (summary && summary.scanId) ? String(summary.scanId) : String(scanNow.getTime());
   const scanDate = (summary && summary.scanDate)
@@ -645,13 +652,13 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       padding: 5px 9px 5px 26px;
       border-radius: 8px;
       font-size: 0.76rem;
-      width: 128px;
+      width: 182px;
       outline: none;
       transition: var(--transition);
     }
     .search-input:focus {
       border-color: var(--accent);
-      width: 165px;
+      width: 210px;
     }
     .search-icon {
       position: absolute;
@@ -812,6 +819,18 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       box-shadow: 0 2px 12px rgba(249, 115, 22, 0.45);
       font-weight: 800;
     }
+    body[data-theme="light"] .btn-hdr-aplus {
+      background: rgba(234, 88, 12, 0.1);
+      color: #c2410c;
+      border-color: rgba(234, 88, 12, 0.35);
+    }
+    body[data-theme="light"] .btn-hdr-aplus:hover {
+      background: rgba(234, 88, 12, 0.18);
+      border-color: #ea580c;
+    }
+    body[data-theme="light"] .btn-hdr-aplus.active {
+      color: #ffffff;
+    }
     .market-indices-strip {
       display: flex;
       align-items: center;
@@ -883,6 +902,16 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       background: rgba(148, 163, 184, 0.1);
       color: var(--text-muted);
       border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    body[data-theme="light"] .setup-score-badge.aplus {
+      background: rgba(16, 185, 129, 0.14);
+      color: #047857;
+      border-color: rgba(16, 185, 129, 0.38);
+    }
+    body[data-theme="light"] .setup-score-badge.good {
+      background: rgba(14, 165, 233, 0.12);
+      color: #0369a1;
+      border-color: rgba(14, 165, 233, 0.34);
     }
     .setup-warn-tag {
       display: inline-block;
@@ -2068,6 +2097,13 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       padding: 2px;
       gap: 2px;
     }
+    body[data-theme="light"] .chart-mode-tabs {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+    }
+    body[data-theme="light"] .chart-tab-btn:hover {
+      background: rgba(15, 23, 42, 0.06);
+    }
     .chart-tab-btn {
       background: transparent;
       border: 1px solid transparent;
@@ -2223,6 +2259,10 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       font-family: 'JetBrains Mono', monospace;
       flex-shrink: 0;
     }
+    body[data-theme="light"] .indicator-legend-bar {
+      background: #f8fafc;
+      color: #334155;
+    }
     .legend-group {
       display: flex;
       align-items: center;
@@ -2250,6 +2290,11 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       display: inline-flex;
       align-items: center;
       gap: 4px;
+    }
+    body[data-theme="light"] .smc-badge-pill {
+      background: rgba(217, 119, 6, 0.12);
+      color: #b45309;
+      border-color: rgba(217, 119, 6, 0.35);
     }
 
     .chart-body-container {
@@ -2290,8 +2335,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     /* Sub-pane floating live readout */
     .subpane-header-readout {
       position: absolute;
-      bottom: 10px;
-      left: 14px;
+      top: 6px;
+      left: 10px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.68rem;
       z-index: 6;
@@ -2303,6 +2348,17 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       padding: 2px 8px;
       border-radius: 4px;
       border: 1px solid var(--border);
+    }
+    .hit5-modal-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    body[data-theme="light"] .hit5-modal-title {
+      color: #b45309;
     }
 
     /* ─── TOAST ─── */
@@ -2375,16 +2431,9 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         border-bottom: 1px solid var(--border);
         flex-shrink: 0;
       }
-      body.sidebar-collapsed .sidebar { display: none; }
-      .sidebar-header {
-        padding: 8px 12px;
-        min-width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
       .collapse-btn { display: none !important; }
-      .sidebar-expand-btn { display: none !important; }
+      .sidebar-section-row { display: none !important; }
+      body.sidebar-collapsed .h-filter-strip-wrap { display: flex; }
       .brand-text { font-size: 1.05rem; }
 
       .scan-list {
@@ -2932,7 +2981,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     <div class="token-modal-card hit5-modal-card" onclick="event.stopPropagation()">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
         <div>
-          <h3 style="font-size:1.02rem; font-weight:800; color:#fbbf24; display:flex; align-items:center; gap:6px;">
+          <h3 class="hit5-modal-title">
             <span>🎯</span> +5% Peak Hit Stocks (15D)
           </h3>
           <p id="hit5ModalSubtitle" style="font-size:0.74rem; color:var(--text-muted); margin-top:2px;"></p>
@@ -2948,8 +2997,33 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
 
   <script>
     const data = ${jsonResults};
-    const candleStore = ${jsonCandles};
-    const signalTrackerData = ${jsonSignalTracker};
+    let candleStore = {};
+    let signalTrackerData = ${jsonSignalStub};
+    let externalDataLoaded = false;
+    let externalDataPromise = null;
+
+    function ensureExternalDataLoaded() {
+      if (externalDataLoaded) return Promise.resolve();
+      if (externalDataPromise) return externalDataPromise;
+      externalDataPromise = Promise.all([
+        fetch("cached_candles.json").then(r => (r.ok ? r.json() : {})).catch(() => ({})),
+        fetch("signal_history.json").then(r => (r.ok ? r.json() : null)).catch(() => null)
+      ]).then(([candlesJson, signalsJson]) => {
+        if (candlesJson && typeof candlesJson === "object") {
+          candleStore = candlesJson;
+        }
+        if (signalsJson && Array.isArray(signalsJson.signals)) {
+          signalTrackerData = signalsJson;
+        }
+        externalDataLoaded = true;
+        Object.keys(patternCache).forEach(k => delete patternCache[k]);
+        Object.keys(setupScoreCache).forEach(k => delete setupScoreCache[k]);
+        if (typeof renderSidebar === "function") renderSidebar();
+        if (typeof renderContent === "function") renderContent();
+      });
+      return externalDataPromise;
+    }
+    ensureExternalDataLoaded();
     const currentScanId = "${scanId}";
     const currentScanDate = "${scanDate}";
     const currentScanDateDisplay = "${scanDateDisplay}";
@@ -3431,51 +3505,12 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       if (changed) saveWatchlist();
     })();
 
-    // ── 100% Stock Load Guarantee (Realistic Fallback for ETFs) ───
+    // ── Real Historical Candles Lookup (No Synthetic Random Data) ──
     function getCandlesForSymbol(symbol) {
-      if (candleStore[symbol] && candleStore[symbol].length > 0) {
+      if (candleStore[symbol] && Array.isArray(candleStore[symbol]) && candleStore[symbol].length > 0) {
         return candleStore[symbol];
       }
-      let stockObj = null;
-      for (const list of Object.values(data)) {
-        if (Array.isArray(list)) {
-          const match = list.find(s => s.symbol === symbol);
-          if (match) { stockObj = match; break; }
-        }
-      }
-      if (!stockObj) {
-        const wMatch = watchlist.find(w => w.symbol === symbol);
-        if (wMatch) stockObj = { price: wMatch.lastPrice || wMatch.entryPrice };
-      }
-      if (!stockObj) {
-        const fMatch = favourites.find(f => f.symbol === symbol);
-        if (fMatch) stockObj = { price: fMatch.price };
-      }
-      if (!stockObj) {
-        const sMatch = (signalTrackerData.signals || []).find(sig => sig.symbol === symbol);
-        if (sMatch) stockObj = { price: (sMatch.latest && sMatch.latest.currentPrice) || sMatch.entryPrice };
-      }
-      const price = parseNumeric(stockObj ? stockObj.price : 100) || 100;
-      const list = [];
-      const today = new Date();
-      const spread = price * 0.015; // Realistic 1.5% daily variation
-      for (let i = 65; i >= 0; i--) {
-        const d = new Date(today);
-        d.setDate(d.getDate() - i);
-        if (d.getDay() === 0 || d.getDay() === 6) continue;
-        const factor = 1 + (Math.sin(i * 0.35) * 0.02) + ((Math.random() - 0.48) * 0.01);
-        const close = Math.round(price * factor * 100) / 100;
-        const open = Math.round((close + (Math.random() - 0.5) * spread) * 100) / 100;
-        const high = Math.round((Math.max(open, close) + Math.random() * spread * 0.8) * 100) / 100;
-        const low = Math.round((Math.min(open, close) - Math.random() * spread * 0.8) * 100) / 100;
-        list.push({
-          time: d.toISOString().split("T")[0],
-          open, high, low, close,
-          volume: Math.round(80000 + Math.random() * 150000)
-        });
-      }
-      candleStore[symbol] = list; // Cache so it's consistent
-      return list;
+      return [];
     }
 
     // ── Run Scans via Local Server (RUN.bat) with Live Percentage Tracking ──
@@ -3508,12 +3543,19 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           }
           btn.disabled = false;
           btn.classList.remove("running");
-          if (bar) bar.style.width = "100%";
-          if (icon) icon.innerText = "✅";
-          text.innerText = "100% Done!";
-          try { localStorage.removeItem(FAV_STORAGE_KEY); } catch (_) {}
-          showToast("🎉 Scans completed & Watchlists updated! Reloading dashboard...");
-          setTimeout(() => window.location.reload(), 1400);
+          if (sData.error) {
+            if (bar) bar.style.width = "0%";
+            if (icon) icon.innerText = "❌";
+            text.innerText = "Run Scans";
+            showToast("❌ " + (sData.text || "Scan failed! Check logs."));
+          } else {
+            if (bar) bar.style.width = "100%";
+            if (icon) icon.innerText = "✅";
+            text.innerText = "100% Done!";
+            try { localStorage.removeItem(FAV_STORAGE_KEY); } catch (_) {}
+            showToast("🎉 Scans completed & Watchlists updated! Reloading dashboard...");
+            setTimeout(() => window.location.reload(), 1400);
+          }
         }
       } catch (_) {}
     }
@@ -3680,7 +3722,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       showToast("🚀 Scan started via local runner! Tracking progress...");
 
       try {
-        const res = await fetch("http://127.0.0.1:3847/run");
+        const res = await fetch("http://127.0.0.1:3847/run", { method: "POST" });
+        if (!res.ok) throw new Error("Runner HTTP " + res.status);
         const resData = await res.json();
 
         if (pollInterval) clearInterval(pollInterval);
@@ -3922,7 +3965,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       const symEl = document.getElementById("cardSymbolText");
       if (symEl) symEl.innerText = "NSE:" + symbol;
       const tvBtn = document.getElementById("cardTvAccountBtn");
-      if (tvBtn) tvBtn.href = "https://www.tradingview.com/chart/?symbol=NSE:" + symbol;
+      if (tvBtn) tvBtn.href = "https://www.tradingview.com/chart/?symbol=NSE:" + encodeURIComponent(symbol);
       updateHoverCardActionButtons(symbol);
 
       const tabTv = document.getElementById("tabTvChart");
@@ -3967,7 +4010,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       if (typeof TradingView !== "undefined" && TradingView.widget) {
         new TradingView.widget({
           autosize: true,
-          symbol: "BSE:" + symbol,
+          symbol: "NSE:" + symbol,
           interval: "D",
           timezone: "Asia/Kolkata",
           theme: "dark",
@@ -4073,20 +4116,19 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     // ── PINESCRIPT MATH & LIGHTWEIGHT CHARTS ENGINE ───────────
 
     function calcEMA(candles, period) {
-      if (!candles || candles.length === 0) return [];
+      if (!candles || candles.length < period) return [];
       const k = 2 / (period + 1);
       const ema = [];
-      let prev = candles[0].close;
-      for (let i = 0; i < candles.length; i++) {
-        if (i === 0) {
-          ema.push({ time: candles[i].time, value: prev });
-        } else {
-          const val = candles[i].close * k + prev * (1 - k);
-          prev = val;
-          if (i >= period - 1) {
-            ema.push({ time: candles[i].time, value: Math.round(val * 100) / 100 });
-          }
-        }
+      let sum = 0;
+      for (let i = 0; i < period; i++) {
+        sum += candles[i].close;
+      }
+      let prev = sum / period;
+      ema.push({ time: candles[period - 1].time, value: Math.round(prev * 100) / 100 });
+      for (let i = period; i < candles.length; i++) {
+        const val = candles[i].close * k + prev * (1 - k);
+        prev = val;
+        ema.push({ time: candles[i].time, value: Math.round(val * 100) / 100 });
       }
       return ema;
     }
@@ -4101,14 +4143,19 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       }
       let avgGain = gains / period;
       let avgLoss = losses / period;
+      const calcVal = (ag, al) => {
+        if (ag === 0 && al === 0) return 50;
+        if (al === 0) return 100;
+        const rs = ag / al;
+        return 100 - (100 / (1 + rs));
+      };
+      rsi.push({ time: candles[period].time, value: Math.round(calcVal(avgGain, avgLoss) * 10) / 10 });
 
       for (let i = period + 1; i < candles.length; i++) {
         const diff = candles[i].close - candles[i - 1].close;
         avgGain = (avgGain * (period - 1) + (diff > 0 ? diff : 0)) / period;
         avgLoss = (avgLoss * (period - 1) + (diff < 0 ? -diff : 0)) / period;
-        const rs = avgLoss === 0 ? 100 : avgGain / avgLoss;
-        const val = avgLoss === 0 ? 100 : 100 - (100 / (1 + rs));
-        rsi.push({ time: candles[i].time, value: Math.round(val * 10) / 10 });
+        rsi.push({ time: candles[i].time, value: Math.round(calcVal(avgGain, avgLoss) * 10) / 10 });
       }
       return rsi;
     }
@@ -4542,6 +4589,34 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         }
       }
 
+      // 3b. Trailing Strong / Weak Low (LuxAlgo bottomLine)
+      if (currentSmcData.trailingLow && currentSmcData.trailingLow.price) {
+        const tl = currentSmcData.trailingLow;
+        const y = candleSeries.priceToCoordinate(tl.price);
+        const xCoord = mainChart.timeScale().timeToCoordinate(tl.time);
+        if (y !== null) {
+          const startX = Math.max(0, xCoord !== null ? xCoord : 0);
+          const lineColor = "#089981"; // LuxAlgo GREEN
+
+          ctx.strokeStyle = lineColor;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(startX, y);
+          ctx.lineTo(endX, y);
+          ctx.stroke();
+
+          const labelX = Math.max(startX + 12, Math.min(startX + 80, endX - 80));
+          const labelY = y + 11;
+
+          ctx.fillStyle = "rgba(8, 153, 129, 0.2)";
+          ctx.fillRect(labelX - 3, labelY - 10, 72, 13);
+
+          ctx.fillStyle = lineColor;
+          ctx.font = "bold 9px 'JetBrains Mono', monospace";
+          ctx.fillText(tl.label, labelX, labelY);
+        }
+      }
+
       // 4. Equal Highs / Lows (EQH / EQL)
       if (currentSmcData.equalHighLows && currentSmcData.equalHighLows.length > 0) {
         currentSmcData.equalHighLows.slice(-2).forEach(eq => {
@@ -4776,13 +4851,16 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
             } else {
               // Off current Y-scale: show a subtle pinned hint near top or bottom edge left of "Last 3"
               const atTop = yPos <= 8;
-              const edgeY = atTop ? 15 : h - 8;
+              const edgeY = atTop ? (isTarget ? 28 : 42) : (isTarget ? h - 10 : h - 24);
               const arrow = atTop ? "▲ " : "▼ ";
               const edgeLbl = arrow + lblText;
-              const edgeW = edgeLbl.length * 5.3 + 8;
-              const edgeX = Math.max(8, endX - edgeW - (isTarget ? 120 : 235));
-              ctx.fillStyle = bgCol;
-              ctx.fillRect(edgeX - 3, edgeY - 8, edgeW, 11);
+              const edgeW = edgeLbl.length * 5.3 + 10;
+              const edgeX = Math.max(8, endX - edgeW - 10);
+              ctx.fillStyle = "rgba(9, 13, 26, 0.86)";
+              ctx.fillRect(edgeX - 4, edgeY - 9, edgeW, 12);
+              ctx.strokeStyle = bgCol;
+              ctx.lineWidth = 0.9;
+              ctx.strokeRect(edgeX - 4, edgeY - 9, edgeW, 12);
               ctx.fillStyle = textCol;
               ctx.fillText(edgeLbl, edgeX, edgeY);
             }
@@ -4873,6 +4951,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         ...commonOptions,
         rightPriceScale: {
           borderColor: gridColor,
+          minimumWidth: 68,
           scaleMargins: {
             top: 0.08,
             bottom: 0.28 // Keeps candles well above bottom 28% so volume NEVER mixes!
@@ -4928,6 +5007,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         layout: { background: { color: rsiBg }, textColor },
         rightPriceScale: {
           borderColor: gridColor,
+          minimumWidth: 68,
           scaleMargins: { top: 0.1, bottom: 0.1 }
         }
       });
@@ -4942,9 +5022,9 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         crosshairMarkerVisible: false,
         autoscaleInfoProvider: () => null
       });
-      rsiSeries   = subChart.addLineSeries({ color: '#b39ddb', lineWidth: 1.2, title: 'RSI 14', lastValueVisible: true, priceLineVisible: false });
-      rsiMaSeries = subChart.addLineSeries({ color: '#ffd600', lineWidth: 1,   title: 'RSI MA', lastValueVisible: true, priceLineVisible: false });
-      mfiSeries   = subChart.addLineSeries({ color: '#00e676', lineWidth: 1.2, title: 'MFI 14', lastValueVisible: true, priceLineVisible: false });
+      rsiSeries   = subChart.addLineSeries({ color: '#b39ddb', lineWidth: 1.2, title: '', lastValueVisible: true, priceLineVisible: false });
+      rsiMaSeries = subChart.addLineSeries({ color: '#ffd600', lineWidth: 1,   title: '', lastValueVisible: true, priceLineVisible: false });
+      mfiSeries   = subChart.addLineSeries({ color: '#00e676', lineWidth: 1.2, title: '', lastValueVisible: true, priceLineVisible: false });
 
       // Reference lines for RSI / MFI: Includes 0 Baseline, 70, 50, 30
       const rsiBands = subChart.addLineSeries({ color: 'transparent', lineWidth: 0, lastValueVisible: false, priceLineVisible: false });
@@ -4973,34 +5053,35 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         isSyncingRange = false;
       });
 
-      // Crosshair OHLC & EMA live readout
+      // Crosshair OHLC & EMA live readout (Lightweight Charts v4 seriesData API)
+      const getSeriesScalar = (entry) => (entry && typeof entry === "object" ? entry.value : entry);
       mainChart.subscribeCrosshairMove(param => {
-        if (!param || !param.time || !param.seriesPrices) return;
-        const ohlc = param.seriesPrices.get(candleSeries);
-        const e9 = param.seriesPrices.get(ema9Series);
-        const e21 = param.seriesPrices.get(ema21Series);
+        if (!param || !param.time || !param.seriesData) return;
+        const ohlc = param.seriesData.get(candleSeries);
+        const e9 = getSeriesScalar(param.seriesData.get(ema9Series));
+        const e21 = getSeriesScalar(param.seriesData.get(ema21Series));
         if (ohlc) {
           document.getElementById("cardOhlcDisplay").innerText = \`O: \${ohlc.open} H: \${ohlc.high} L: \${ohlc.low} C: \${ohlc.close}\`;
         }
-        if (e9 !== undefined) {
+        if (typeof e9 === "number" && Number.isFinite(e9)) {
           document.getElementById("ema9Legend").innerHTML = \`<span class="legend-dot" style="background:#2962ff;"></span>EMA 9: \${e9.toFixed(1)}\`;
         }
-        if (e21 !== undefined) {
+        if (typeof e21 === "number" && Number.isFinite(e21)) {
           document.getElementById("ema21Legend").innerHTML = \`<span class="legend-dot" style="background:#ff9800;"></span>EMA 21: \${e21.toFixed(1)}\`;
         }
       });
 
       // Subpane Crosshair RSI / MFI live readout
       subChart.subscribeCrosshairMove(param => {
-        if (!param || !param.time || !param.seriesPrices) return;
-        const rVal = param.seriesPrices.get(rsiSeries);
-        const rmaVal = param.seriesPrices.get(rsiMaSeries);
-        const mVal = param.seriesPrices.get(mfiSeries);
-        if (rVal !== undefined || mVal !== undefined) {
+        if (!param || !param.time || !param.seriesData) return;
+        const rVal = getSeriesScalar(param.seriesData.get(rsiSeries));
+        const rmaVal = getSeriesScalar(param.seriesData.get(rsiMaSeries));
+        const mVal = getSeriesScalar(param.seriesData.get(mfiSeries));
+        if (typeof rVal === "number" || typeof mVal === "number") {
           document.getElementById("subpaneReadout").innerHTML = \`
-            <span style="color:#b39ddb;">RSI: \${rVal !== undefined ? rVal.toFixed(1) : '--'}</span>
-            <span style="color:#ffd600;">MA: \${rmaVal !== undefined ? rmaVal.toFixed(1) : '--'}</span>
-            <span style="color:#00e676;">MFI: \${mVal !== undefined ? mVal.toFixed(1) : '--'}</span>
+            <span style="color:#b39ddb;">RSI: \${typeof rVal === "number" && Number.isFinite(rVal) ? rVal.toFixed(1) : '--'}</span>
+            <span style="color:#ffd600;">MA: \${typeof rmaVal === "number" && Number.isFinite(rmaVal) ? rmaVal.toFixed(1) : '--'}</span>
+            <span style="color:#00e676;">MFI: \${typeof mVal === "number" && Number.isFinite(mVal) ? mVal.toFixed(1) : '--'}</span>
           \`;
         }
       });
@@ -5116,17 +5197,39 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       window.open(targetUrl, "_blank");
     }
 
-    function renderPineScriptChart(symbol) {
+    async function renderPineScriptChart(symbol) {
+      if (!externalDataLoaded && (!candleStore[symbol] || candleStore[symbol].length === 0)) {
+        await ensureExternalDataLoaded();
+      }
       initChartsOnce();
 
-      // Retrieve candles with 100% guarantee (automatic realistic fallback for missing ETFs)
+      // Retrieve real historical candles (no synthetic fallback)
       const candles = getCandlesForSymbol(symbol);
 
-      // Update OHLC display with latest candle
-      if (candles.length > 0) {
-        const latest = candles[candles.length - 1];
-        document.getElementById("cardOhlcDisplay").innerText = \`O: \${latest.open} H: \${latest.high} L: \${latest.low} C: \${latest.close}\`;
+      if (candles.length === 0) {
+        document.getElementById("cardOhlcDisplay").innerText = "No Historical Candles Available";
+        document.getElementById("ema9Legend").innerHTML = '<span class="legend-dot" style="background:#2962ff;"></span>EMA 9: --';
+        document.getElementById("ema21Legend").innerHTML = '<span class="legend-dot" style="background:#ff9800;"></span>EMA 21: --';
+        document.getElementById("subpaneReadout").innerHTML = '<span style="color:var(--text-muted);">No candle data</span>';
+        if (subTimeAnchorSeries) subTimeAnchorSeries.setData([]);
+        candleSeries.setData([]);
+        volumeSeries.setData([]);
+        ema9Series.setData([]);
+        ema21Series.setData([]);
+        rsiSeries.setData([]);
+        rsiMaSeries.setData([]);
+        mfiSeries.setData([]);
+        currentSmcData = { orderBlocks: [], structures: [], equalHighLows: [], trailingHigh: null, trailingLow: null };
+        currentPatternData = null;
+        renderPatternStrip(symbol, null);
+        updatePositionCalcDisplay(symbol, null);
+        scheduleSmcUpdate();
+        return;
       }
+
+      // Update OHLC display with latest candle
+      const latest = candles[candles.length - 1];
+      document.getElementById("cardOhlcDisplay").innerText = \`O: \${latest.open} H: \${latest.high} L: \${latest.low} C: \${latest.close}\`;
 
       
       // 0. Synchronize subChart time scale with exact candle timestamps
@@ -5441,6 +5544,33 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       const ema21Arr = calcEMA(candles, 21);
       const e21 = ema21Arr.length ? ema21Arr[ema21Arr.length - 1].value : entry * 0.96;
       const cp = pd && pd.chartPattern && pd.chartPattern.primary;
+      const snap = findStockSnapshot(symbol);
+      const sc = computeSetupScore(symbol, snap ? snap.stock : {});
+      const scCls = sc.grade === "A+" ? "#34d399" : (sc.grade === "B" ? "#7dd3fc" : "#94a3b8");
+      const scoreSpan = '<span style="color:' + scCls + ';" title="' + sc.breakdown.replace(/"/g, "&quot;") + '">🎯 ' + sc.score + ' ' + sc.grade + '</span>';
+
+      if (cp && cp.bias === "bearish") {
+        if (cp.sl && cp.sl > entry && cp.target && cp.target < entry) {
+          const shortRisk = Math.max(0.05, cp.sl - entry);
+          const shortSlPct = (shortRisk / entry) * 100;
+          const shortTpPct = ((entry - cp.target) / entry) * 100;
+          const shortRr = shortTpPct / Math.max(0.1, shortSlPct);
+          const riskBudget = riskCapital * (riskPct / 100);
+          const shortQty = Math.max(0, Math.floor(riskBudget / shortRisk));
+          const shortPosVal = Math.round(shortQty * entry);
+          metricsEl.innerHTML =
+            scoreSpan +
+            '<span style="color:#fbbf24;">SHORT Qty: <b>' + shortQty + '</b> <span style="color:var(--text-muted); font-weight:500;">(₹' + formatInrNum(shortPosVal) + ')</span></span>' +
+            '<span style="color:#f87171;">SL: ₹' + cp.sl + ' (+' + shortSlPct.toFixed(1) + '% | Risk ₹' + Math.round(shortQty * shortRisk).toLocaleString("en-IN") + ')</span>' +
+            '<span style="color:#34d399;">R:R 1:' + shortRr.toFixed(1) + ' (-' + shortTpPct.toFixed(1) + '%)</span>';
+        } else {
+          metricsEl.innerHTML =
+            scoreSpan +
+            '<span style="color:#fbbf24; font-weight:700;">⚠️ Bearish Pattern (' + cp.name + ') — Long Sizing Disabled</span>';
+        }
+        bar.style.display = "flex";
+        return;
+      }
 
       let sl = (cp && cp.sl && cp.bias !== "bearish" && cp.sl < entry)
         ? cp.sl
@@ -5460,12 +5590,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       const qty = Math.max(0, Math.floor(riskBudget / riskPerShare));
       const posVal = Math.round(qty * entry);
 
-      const snap = findStockSnapshot(symbol);
-      const sc = computeSetupScore(symbol, snap ? snap.stock : {});
-      const scCls = sc.grade === "A+" ? "#34d399" : (sc.grade === "B" ? "#7dd3fc" : "#94a3b8");
-
       metricsEl.innerHTML =
-        '<span style="color:' + scCls + ';" title="' + sc.breakdown.replace(/"/g, "&quot;") + '">🎯 ' + sc.score + ' ' + sc.grade + '</span>' +
+        scoreSpan +
         '<span style="color:var(--text);">Qty: <b style="color:#38bdf8;">' + qty + '</b> <span style="color:var(--text-muted); font-weight:500;">(₹' + formatInrNum(posVal) + ')</span></span>' +
         '<span style="color:#f87171;">SL: ₹' + sl + ' (-' + slPct.toFixed(1) + '% | Risk ₹' + Math.round(qty * riskPerShare).toLocaleString("en-IN") + ')</span>' +
         '<span style="color:#34d399;">R:R 1:' + rr.toFixed(1) + ' (+' + tpPct.toFixed(1) + '%)</span>';
@@ -6393,9 +6519,10 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           '<span class="candle-step pat-chart">📐 ' + prevCp + '</span></div>';
       }
 
+      const cpFinalHtml = cpHtml || '<span class="candle-step pat-neut">Insufficient History (&lt;25 bars)</span>';
       strip.innerHTML =
         '<div class="pat-line"><span class="pat-lbl">🕯️ Last 3 Candles</span>' + stepsHtml + '</div>' +
-        '<div class="pat-line"><span class="pat-lbl">📐 Chart Pattern</span>' + cpHtml + '</div>' +
+        '<div class="pat-line"><span class="pat-lbl">📐 Chart Pattern</span>' + cpFinalHtml + '</div>' +
         prevStripHtml;
       strip.style.display = "flex";
     }
@@ -6653,16 +6780,39 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       renderContent();
     }
 
-    function getHit5SignalsList() {
+    function getHit5SignalsSummary() {
       const list = (signalTrackerData && Array.isArray(signalTrackerData.signals)) ? signalTrackerData.signals : [];
-      return list
-        .filter(sig => {
-          const lm = getSignalLiveMetrics(sig);
-          const hasData = (sig.daysElapsed || 0) >= 1 || (sig.latest && typeof sig.latest.peakPct === "number");
-          return hasData && lm.peakPct >= 5;
-        })
-        .map(sig => ({ sig, lm: getSignalLiveMetrics(sig) }))
+      const activeUnique = new Map();
+      const hitUnique = new Map();
+
+      list.forEach(sig => {
+        const lm = getSignalLiveMetrics(sig);
+        const hasData = (sig.daysElapsed || 0) >= 1 || (sig.latest && typeof sig.latest.peakPct === "number");
+        if (!hasData) return;
+        const key = (sig.scanDate || "") + "__" + (sig.symbol || "").toUpperCase();
+        if (!activeUnique.has(key)) activeUnique.set(key, true);
+        if (lm.peakPct >= 5) {
+          if (!hitUnique.has(key)) {
+            hitUnique.set(key, {
+              sig,
+              lm,
+              matchedScanners: sig.scanName ? [sig.scanName] : []
+            });
+          } else {
+            const existing = hitUnique.get(key);
+            if (sig.scanName && !existing.matchedScanners.includes(sig.scanName)) {
+              existing.matchedScanners.push(sig.scanName);
+            }
+            if (lm.peakPct > existing.lm.peakPct) existing.lm = lm;
+          }
+        }
+      });
+
+      const hits = Array.from(hitUnique.values())
         .sort((a, b) => (b.lm.peakPct - a.lm.peakPct) || String(b.sig.scanDate || "").localeCompare(String(a.sig.scanDate || "")));
+      const activeCount = activeUnique.size;
+      const rate = activeCount > 0 ? (hits.length / activeCount) * 100 : null;
+      return { hits, activeCount, rate };
     }
 
     function openHit5Modal() {
@@ -6671,24 +6821,27 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       const body = document.getElementById("hit5ModalBody");
       if (!backdrop || !body) return;
 
-      const hits = getHit5SignalsList();
-      const ov = (signalTrackerData && signalTrackerData.scannerReport && signalTrackerData.scannerReport.overall) || {};
-      const activeTotal = ov.activeWithData || 0;
+      const summary = getHit5SignalsSummary();
+      const hits = summary.hits;
+      const activeTotal = summary.activeCount;
       if (sub) {
-        sub.innerText = hits.length + " signal" + (hits.length === 1 ? "" : "s") + (activeTotal ? " out of " + activeTotal + " tracked" : "") + " hit +5% or higher within 15D";
+        sub.innerText = hits.length + " unique setup" + (hits.length === 1 ? "" : "s") + (activeTotal ? " out of " + activeTotal + " tracked" : "") + " hit +5% or higher within 15D";
       }
 
       if (hits.length === 0) {
         body.innerHTML = '<div style="padding:26px; text-align:center; color:var(--text-muted); font-size:0.82rem;">No signals have reached +5% peak gain within 15D yet.</div>';
       } else {
-        const rowsHtml = hits.map(({ sig, lm }, idx) => {
+        const rowsHtml = hits.map(({ sig, lm, matchedScanners }, idx) => {
           const symAttr = String(sig.symbol || "").replace(/"/g, "&quot;");
-          const safeScan = String(sig.scanName || "-");
+          const scanLabel = matchedScanners.length > 1
+            ? (matchedScanners[0] + " (+" + (matchedScanners.length - 1) + ")")
+            : (sig.scanName || "-");
+          const safeScanTitle = matchedScanners.join(", ") || "-";
           const curColor = lm.currentReturnPct > 0 ? "#10b981" : (lm.currentReturnPct < 0 ? "#ef4444" : "var(--text-muted)");
           return '<tr>' +
             '<td style="color:var(--text-muted); font-family:JetBrains Mono,monospace;">' + (idx + 1) + '</td>' +
             '<td><button type="button" class="symbol-pill" style="cursor:pointer; border:none;" data-sym="' + symAttr + '" onclick="openHit5StockChart(this.dataset.sym)" title="View Chart & Patterns">' + sig.symbol + '</button></td>' +
-            '<td style="max-width:210px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="' + safeScan.replace(/"/g, "&quot;") + '">' + safeScan + '</td>' +
+            '<td style="max-width:210px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" title="' + safeScanTitle.replace(/"/g, "&quot;") + '">' + scanLabel + '</td>' +
             '<td style="font-family:JetBrains Mono,monospace; color:var(--text-muted);">' + (sig.scanDateDisplay || sig.scanDate || "-") + '</td>' +
             '<td style="font-family:JetBrains Mono,monospace;">₹' + (sig.entryPriceFormatted || lm.entryPrice) + '</td>' +
             '<td style="font-family:JetBrains Mono,monospace; font-weight:800; color:#fbbf24;">+' + lm.peakPct.toFixed(2) + '%</td>' +
@@ -6855,11 +7008,14 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
           '<div class="signal-kpi-value" style="color:' + (d15.completed ? (d15.winRate >= 50 ? '#10b981' : '#ef4444') : 'var(--text-muted)') + ';">' + (d15.completed ? d15.winRate.toFixed(1) + '%' : 'Pending') + '</div>' +
           '<div class="signal-kpi-sub">' + (d15.completed ? (d15.wins + '/' + d15.completed + ' wins • Avg ' + fmtSignedPct(d15.avgReturnPct)) : 'Unlocks after 15 trading days') + '</div>' +
         '</div>' +
-        '<div class="signal-kpi-card clickable-kpi" onclick="openHit5Modal()" title="Click to view all stocks that hit +5% peak within 15D">' +
-          '<div class="signal-kpi-label" style="display:flex; justify-content:space-between; align-items:center;"><span>+5% Peak Hit Rate</span><span style="color:#fbbf24; font-size:0.66rem;">View ↗</span></div>' +
-          '<div class="signal-kpi-value" style="color:#fbbf24;">' + (ov.hit5PctRate != null ? ov.hit5PctRate.toFixed(1) + '%' : 'Pending') + '</div>' +
-          '<div class="signal-kpi-sub">' + (ov.activeWithData ? (ov.hit5PctCount + '/' + ov.activeWithData + ' hit +5% high in 15D • Click list') : 'Starts next trading day') + '</div>' +
-        '</div>' +
+        (() => {
+          const h5 = getHit5SignalsSummary();
+          return '<div class="signal-kpi-card clickable-kpi" onclick="openHit5Modal()" title="Click to view all unique stocks that hit +5% peak within 15D">' +
+            '<div class="signal-kpi-label" style="display:flex; justify-content:space-between; align-items:center;"><span>+5% Peak Hit Rate</span><span style="color:#fbbf24; font-size:0.66rem;">View ↗</span></div>' +
+            '<div class="signal-kpi-value" style="color:#fbbf24;">' + (h5.rate != null ? h5.rate.toFixed(1) + '%' : 'Pending') + '</div>' +
+            '<div class="signal-kpi-sub">' + (h5.activeCount ? (h5.hits.length + '/' + h5.activeCount + ' unique hit +5% in 15D • Click list') : 'Starts next trading day') + '</div>' +
+          '</div>';
+        })() +
       '</div>';
 
       let scannerRowsHtml = "";
@@ -7411,7 +7567,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
 
         const changeVal = parseNumeric(s.change);
         const changeClass = changeVal >= 0 ? "positive" : "negative";
-        const tvUrl = "https://www.tradingview.com/chart/?symbol=NSE:" + s.symbol;
+        const tvUrl = "https://www.tradingview.com/chart/?symbol=NSE:" + encodeURIComponent(s.symbol || "");
 
         const confInfo = confluenceMap[s.symbol];
         let confluenceHtml = "";
@@ -7686,6 +7842,20 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     }
 
     // ── Live Market Percentage Update (TradingView Scanner API) ─────────────
+    async function fetchTvQuotes(tickers) {
+      if (!tickers || tickers.length === 0) return [];
+      const res = await fetch("https://scanner.tradingview.com/india/scan", {
+        method: "POST",
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify({
+          symbols: { tickers },
+          columns: ["open", "high", "low", "close", "change", "change_abs", "volume"]
+        })
+      });
+      const json = await res.json();
+      return (json && Array.isArray(json.data)) ? json.data : [];
+    }
+
     async function updateLivePercentage(silent = false) {
       const btn = document.getElementById("updateLiveBtn");
       const text = document.getElementById("liveBtnText");
@@ -7712,21 +7882,12 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         }
 
         const nseTickers = symbolList.map(s => "NSE:" + s);
-        const res = await fetch("https://scanner.tradingview.com/india/scan", {
-          method: "POST",
-          headers: { "Content-Type": "text/plain" },
-          body: JSON.stringify({
-            symbols: { tickers: [...nseTickers, "NSE:NIFTY", "NSE:BANKNIFTY", "NSE:CNXIT"] },
-            columns: ["open", "high", "low", "close", "change", "change_abs", "volume"]
-          })
-        });
-
-        const json = await res.json();
+        const tvRows = await fetchTvQuotes([...nseTickers, "NSE:NIFTY", "NSE:BANKNIFTY", "NSE:CNXIT"]);
         let updatedCount = 0;
         const touchedSymbols = [];
         const indexTickers = new Set(["NSE:NIFTY", "NSE:BANKNIFTY", "NSE:CNXIT"]);
-        if (json && json.data) {
-          json.data.forEach(item => {
+        if (tvRows.length > 0) {
+          tvRows.forEach(item => {
             if (indexTickers.has(item.s)) {
               const nClose = Number(item.d[3]);
               const nChg = Number(item.d[4]);
