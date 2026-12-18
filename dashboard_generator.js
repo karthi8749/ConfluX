@@ -204,9 +204,16 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       background: var(--bg);
       color: var(--text);
       display: flex;
-      height: 100vh;
+      height: 100dvh;
       overflow: hidden;
       transition: background 0.22s ease, color 0.22s ease;
+    }
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+    :is(button, a, input, select, textarea, [tabindex="0"]):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
     }
 
     /* ─── COLLAPSIBLE SIDEBAR ─── */
@@ -435,6 +442,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     /* ─── MAIN WORKSPACE ─── */
     .main {
       flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -458,7 +466,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       align-items: center;
       gap: 10px;
       min-width: 0;
-      flex: 0 1 auto;
+      flex: 1 1 200px;
     }
     .sidebar-expand-btn {
       display: none;
@@ -484,19 +492,14 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       font-size: 1rem;
       font-weight: 700;
       letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 210px;
+      line-height: 1.25;
+      overflow-wrap: break-word;
     }
     .topbar-left p {
       font-size: 0.72rem;
       color: var(--text-muted);
       margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 220px;
+      overflow-wrap: break-word;
     }
     /* ─── SLIM HORIZONTAL FILTER STRIP (WHEN SIDEBAR COLLAPSED) ─── */
     .h-filter-strip-wrap {
@@ -654,7 +657,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       font-size: 0.74rem;
     }
     .btn-group { display: flex; gap: 5px; }
-    .action-row { display: flex; align-items: center; gap: 6px; }
+    .action-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
 
     /* Search Box */
     .search-box-wrapper {
@@ -662,16 +665,31 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       display: flex;
       align-items: center;
     }
+    .search-form {
+      position: relative;
+      display: flex;
+      align-items: center;
+      width: 100%;
+      margin: 0;
+    }
     .search-input {
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 5px 9px 5px 26px;
+      padding: 5px 28px 5px 26px;
       border-radius: 8px;
       font-size: 0.76rem;
+      min-height: 32px;
       width: 182px;
       outline: none;
       transition: var(--transition);
+    }
+    .search-input::-webkit-search-cancel-button,
+    .search-input::-webkit-search-decoration,
+    .search-input::-webkit-search-results-button,
+    .search-input::-webkit-search-results-decoration {
+      -webkit-appearance: none;
+      appearance: none;
     }
     .search-input:focus {
       border-color: var(--accent);
@@ -679,10 +697,35 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     }
     .search-icon {
       position: absolute;
-      left: 10px;
+      left: 9px;
       font-size: 0.75rem;
       color: var(--text-muted);
       pointer-events: none;
+    }
+    .search-clear-btn {
+      position: absolute;
+      right: 5px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+      padding: 0;
+    }
+    .search-clear-btn[hidden] {
+      display: none;
+    }
+    .search-clear-btn:hover {
+      color: var(--text);
+      background: var(--hover-bg);
     }
 
     /* ─── ANIMATED TOGGLE SWITCH (Light/Dark) ─── */
@@ -754,6 +797,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     .header-quick-lists {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
     }
     .btn-hdr-fav {
@@ -2092,6 +2136,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       padding: 20px;
       max-width: 100%;
       width: 100%;
+      max-height: 90dvh;
+      overflow-y: auto;
       box-shadow: var(--shadow);
     }
 
@@ -2100,8 +2146,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       position: fixed;
       width: 880px;
       height: 600px;
-      max-width: 95vw;
-      max-height: 90vh;
+      max-width: 95dvw;
+      max-height: 90dvh;
       background: var(--floating-bg);
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -2486,7 +2532,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
 
       .scan-item {
         flex-shrink: 0;
-        padding: 6px 12px;
+        min-height: 38px;
+        padding: 7px 12px;
         border-radius: 20px;
         background: var(--card-bg);
         border: 1px solid var(--border);
@@ -2499,10 +2546,19 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         margin-bottom: 8px;
         font-size: 0.72rem;
       }
-      .stock-fav-btn, .stock-watch-btn, .stock-delete-btn {
-        width: 23px;
-        height: 23px;
-        margin-left: 4px;
+      .stock-actions-row {
+        gap: 8px;
+      }
+      .stock-fav-btn, .stock-watch-btn, .stock-delete-btn, .stock-analyze-btn, .stock-copy-btn {
+        position: relative;
+        width: 28px;
+        height: 28px;
+        margin-left: 2px;
+      }
+      .stock-fav-btn::after, .stock-watch-btn::after, .stock-delete-btn::after, .stock-analyze-btn::after, .stock-copy-btn::after {
+        content: "";
+        position: absolute;
+        inset: -8px;
       }
 
       /* Topbar Mobile Multi-Row Layout */
@@ -2559,8 +2615,12 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         gap: 6px;
       }
       .btn-group .btn {
-        padding: 6px 10px;
-        font-size: 0.75rem;
+        min-height: 40px;
+        padding: 6px 12px;
+        font-size: 0.76rem;
+      }
+      .sidebar-expand-btn {
+        min-height: 40px;
       }
       .header-quick-lists {
         width: 100%;
@@ -2570,6 +2630,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       }
       .header-quick-lists .btn {
         flex: 1 1 auto;
+        min-height: 40px;
         justify-content: center;
         padding: 6px 8px;
         font-size: 0.74rem;
@@ -2578,26 +2639,48 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       /* Row 2: Search input + Run Scans button */
       .action-row-main {
         display: flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 8px;
         width: 100%;
       }
       .search-box-wrapper {
-        flex: 1;
+        flex: 1 1 100%;
+        min-width: 0;
       }
       .search-input {
         width: 100% !important;
-        font-size: 0.8rem;
-        padding: 7px 10px 7px 30px;
+        min-height: 44px;
+        font-size: max(1rem, 1em);
+        padding: 8px 36px 8px 32px;
       }
       .search-input:focus {
         width: 100% !important;
       }
+      .search-clear-btn {
+        width: 32px;
+        height: 32px;
+        right: 6px;
+        font-size: 0.85rem;
+      }
+      .search-clear-btn::after {
+        content: "";
+        position: absolute;
+        inset: -6px;
+      }
+      .btn-live, .btn-run {
+        flex: 1 1 0;
+        min-height: 44px;
+        justify-content: center;
+        padding: 8px 11px;
+        font-size: 0.8rem;
+      }
       .btn-run {
         min-width: 115px;
-        padding: 7px 11px;
-        font-size: 0.78rem;
-        flex-shrink: 0;
+      }
+      #ghTokenInput {
+        min-height: 44px;
+        font-size: max(1rem, 1em) !important;
       }
 
       /* Table Container Mobile */
@@ -2638,14 +2721,25 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         padding: 8px 6px;
         font-size: 0.78rem;
       }
+      .company-name-cell {
+        min-width: 160px;
+        max-width: 240px;
+      }
       .symbol-pill {
-        padding: 5px 8px;
+        padding: 6px 10px;
+        min-height: 36px;
         font-size: 0.82rem;
       }
       .open-chart-btn {
-        width: 28px;
-        height: 26px;
+        position: relative;
+        width: 34px;
+        height: 32px;
         padding: 0;
+      }
+      .open-chart-btn::after {
+        content: "";
+        position: absolute;
+        inset: -6px;
       }
 
       /* Floating Chart Bottom Sheet on Mobile */
@@ -2659,6 +2753,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         max-width: 100vw !important;
         height: 84dvh !important;
         max-height: 88dvh !important;
+        padding-bottom: env(safe-area-inset-bottom, 0px);
         border-radius: 20px 20px 0 0 !important;
         border: none !important;
         border-top: 2px solid var(--accent) !important;
@@ -2701,8 +2796,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         display: none !important;
       }
       .card-close-btn {
-        width: 32px;
-        height: 32px;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
         background: var(--bg);
         border: 1px solid var(--border);
@@ -2843,10 +2938,13 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         <!-- Action Row 2: Main Search & Run Scans -->
         <div class="action-row action-row-main">
           <!-- Search Box -->
-          <div class="search-box-wrapper">
-            <span class="search-icon">🔍</span>
-            <input type="text" class="search-input" id="searchInput" placeholder="Search symbol or name..." oninput="onSearchChange(this.value)">
-          </div>
+          <search class="search-box-wrapper">
+            <form autocomplete="off" onsubmit="return false" class="search-form">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input type="search" class="search-input" id="searchInput" name="conflux_stock_search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-label="Search symbol or company name" placeholder="Search symbol or name..." oninput="onSearchChange(this.value)">
+              <button type="button" class="search-clear-btn" id="searchClearBtn" aria-label="Clear search" onclick="clearSearchInput()" hidden>✕</button>
+            </form>
+          </search>
 
           <!-- UPDATE LIVE % BUTTON -->
           <button class="btn btn-live" id="updateLiveBtn" onclick="updateLivePercentage()" title="Fetch today's real-time live % change for all stocks">
@@ -2872,7 +2970,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     </div>
 
     <!-- Full-Width Table Workspace -->
-    <div class="table-container" id="tableContainer">
+    <div class="table-container" id="tableContainer" tabindex="0" role="region" aria-label="Stocks table">
       <div class="list-context-bar" id="listContextBar" style="display:none;"></div>
       <div class="signal-report-panel" id="signalReportPanel" style="display:none;"></div>
       <table>
@@ -3014,10 +3112,12 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         GitHub Classic Token (ghp_... with <b>☑ repo + ☑ workflow</b>) உள்ளிட்டு Save செய்:
       </p>
       <div id="tokenErrorMsg" style="display:none; color:#f87171; font-size:0.75rem; background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.3); border-radius:8px; padding:8px 10px; margin-bottom:10px; line-height:1.4;"></div>
-      <input type="password" id="ghTokenInput" autofocus class="search-input" style="width:100% !important; padding:8px 12px; margin-bottom:10px; font-size:0.82rem;" placeholder="ghp_xxxxxxxxxxxx...">
-      <button type="button" class="btn btn-accent" style="width:100%; justify-content:center; padding:9px; font-size:0.8rem;" onclick="saveTokenAndRun()">
-        💾 Save Token & Run Here
-      </button>
+      <form autocomplete="off" onsubmit="event.preventDefault(); saveTokenAndRun();">
+        <input type="password" id="ghTokenInput" name="gh_pat_token" autocomplete="one-time-code" autocorrect="off" autocapitalize="none" spellcheck="false" autofocus class="search-input" style="width:100% !important; padding:8px 12px; margin-bottom:10px; font-size:0.82rem;" placeholder="ghp_xxxxxxxxxxxx...">
+        <button type="submit" class="btn btn-accent" style="width:100%; justify-content:center; padding:9px; font-size:0.8rem;">
+          💾 Save Token & Run Here
+        </button>
+      </form>
       <div style="text-align:center; margin-top:8px;">
         <a href="https://github.com/settings/tokens/new?scopes=repo,workflow&description=ConfluX+Mobile+Runner" target="_blank" style="font-size:0.75rem; color:var(--accent); text-decoration:none; font-weight:700;">
           🔑 Generate Token (Tick ☑ repo) ↗
@@ -6816,24 +6916,21 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
 
     function selectConfluence() {
       activeMode = "confluence";
-      searchQuery = "";
-      document.getElementById("searchInput").value = "";
+      resetSearchInput();
       renderSidebar();
       renderContent();
     }
 
     function selectFavourites() {
       activeMode = "favourites";
-      searchQuery = "";
-      document.getElementById("searchInput").value = "";
+      resetSearchInput();
       renderSidebar();
       renderContent();
     }
 
     function selectWatchlist() {
       activeMode = "watchlist";
-      searchQuery = "";
-      document.getElementById("searchInput").value = "";
+      resetSearchInput();
       renderSidebar();
       renderContent();
       // Auto-fetch live quotes if any watchlist stock doesn't have a live quote in this session
@@ -6845,8 +6942,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
 
     function selectSignals() {
       activeMode = "signals";
-      searchQuery = "";
-      document.getElementById("searchInput").value = "";
+      resetSearchInput();
       renderSidebar();
       renderContent();
     }
@@ -7190,14 +7286,65 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
     function selectScan(idx) {
       activeMode = "scan";
       activeIndex = idx;
-      searchQuery = "";
-      document.getElementById("searchInput").value = "";
+      resetSearchInput();
       renderSidebar();
       renderContent();
     }
 
+    let _searchUserFocused = false;
+    function syncSearchClearBtn(val) {
+      const btn = document.getElementById("searchClearBtn");
+      if (btn) btn.hidden = !(val && String(val).length > 0);
+    }
+
+    function resetSearchInput() {
+      searchQuery = "";
+      const el = document.getElementById("searchInput");
+      if (el) el.value = "";
+      syncSearchClearBtn("");
+    }
+
+    function clearSearchInput() {
+      resetSearchInput();
+      const el = document.getElementById("searchInput");
+      if (el) el.focus();
+      renderContent();
+    }
+
+    function guardSearchAutofill() {
+      const el = document.getElementById("searchInput");
+      if (!el) return;
+      if (!_searchUserFocused && document.activeElement !== el && el.value) {
+        resetSearchInput();
+        renderContent();
+      } else {
+        syncSearchClearBtn(el.value);
+      }
+    }
+
+    (function initSearchAutofillGuard() {
+      const el = document.getElementById("searchInput");
+      if (!el) return;
+      el.addEventListener("focus", () => { _searchUserFocused = true; });
+      el.addEventListener("pointerdown", () => { _searchUserFocused = true; });
+      el.addEventListener("keydown", () => { _searchUserFocused = true; });
+      window.addEventListener("pageshow", guardSearchAutofill);
+      window.addEventListener("load", () => {
+        guardSearchAutofill();
+        setTimeout(guardSearchAutofill, 150);
+        setTimeout(guardSearchAutofill, 500);
+      });
+      guardSearchAutofill();
+    })();
+
     function onSearchChange(val) {
-      searchQuery = val.trim().toLowerCase();
+      const el = document.getElementById("searchInput");
+      if (!_searchUserFocused && el && document.activeElement !== el && val) {
+        resetSearchInput();
+        return;
+      }
+      searchQuery = String(val || "").trim().toLowerCase();
+      syncSearchClearBtn(val);
       renderContent();
     }
 

@@ -6,7 +6,7 @@
       "price": "1,637.5",
       "change": "0.07%",
       "volume": "7,34,230",
-      "delivery": "35.5%"
+      "delivery": "33.1%"
     }
   ],
   "Inst.Dynamic OB Retest Scan": [
@@ -16,7 +16,7 @@
       "price": "217.23",
       "change": "12.67%",
       "volume": "24,22,89,392",
-      "delivery": "19.6%"
+      "delivery": "18.0%"
     },
     {
       "symbol": "APOLLOTYRE",
@@ -24,7 +24,7 @@
       "price": "456.8",
       "change": "4.84%",
       "volume": "48,82,732",
-      "delivery": "25.8%"
+      "delivery": "52.6%"
     },
     {
       "symbol": "BANKBARODA",
@@ -32,7 +32,7 @@
       "price": "300.75",
       "change": "2.02%",
       "volume": "95,06,553",
-      "delivery": "51.3%"
+      "delivery": "51.7%"
     },
     {
       "symbol": "MARICO",
@@ -40,7 +40,7 @@
       "price": "952.8",
       "change": "1.52%",
       "volume": "21,65,947",
-      "delivery": "51.4%"
+      "delivery": "65.2%"
     },
     {
       "symbol": "MOTILALOFS",
@@ -48,7 +48,7 @@
       "price": "1,295.4",
       "change": "0.97%",
       "volume": "12,20,248",
-      "delivery": "30.2%"
+      "delivery": "42.1%"
     },
     {
       "symbol": "ZYDUSLIFE",
@@ -56,7 +56,7 @@
       "price": "1,254.9",
       "change": "0.47%",
       "volume": "15,24,192",
-      "delivery": "51.7%"
+      "delivery": "29.8%"
     }
   ],
   "Inst. Entry AG 2": [
@@ -66,7 +66,7 @@
       "price": "493.75",
       "change": "3.23%",
       "volume": "93,18,568",
-      "delivery": "41.3%"
+      "delivery": "37.5%"
     },
     {
       "symbol": "BPCL",
@@ -74,7 +74,7 @@
       "price": "305",
       "change": "3.11%",
       "volume": "97,39,093",
-      "delivery": "45.8%"
+      "delivery": "47.9%"
     },
     {
       "symbol": "HINDPETRO",
@@ -82,7 +82,7 @@
       "price": "393.5",
       "change": "2.26%",
       "volume": "79,69,168",
-      "delivery": "35.2%"
+      "delivery": "37.3%"
     }
   ],
   "Inst. Entry AG 4": [
@@ -92,7 +92,7 @@
       "price": "266.65",
       "change": "3.35%",
       "volume": "2,54,94,975",
-      "delivery": "27.7%"
+      "delivery": "44.7%"
     },
     {
       "symbol": "JSWENERGY",
@@ -100,7 +100,7 @@
       "price": "493.75",
       "change": "3.23%",
       "volume": "93,18,568",
-      "delivery": "41.3%"
+      "delivery": "37.5%"
     }
   ],
   "Cup and Handle": [
@@ -110,7 +110,7 @@
       "price": "4,480",
       "change": "3.7%",
       "volume": "9,69,298",
-      "delivery": "52.9%"
+      "delivery": "59.0%"
     },
     {
       "symbol": "HINDPETRO",
@@ -118,7 +118,7 @@
       "price": "393.5",
       "change": "2.26%",
       "volume": "79,69,168",
-      "delivery": "35.2%"
+      "delivery": "37.3%"
     },
     {
       "symbol": "BAJAJ-AUTO",
@@ -126,7 +126,7 @@
       "price": "10,450",
       "change": "2.2%",
       "volume": "4,79,618",
-      "delivery": "63.3%"
+      "delivery": "57.3%"
     },
     {
       "symbol": "BHEL",
@@ -134,7 +134,7 @@
       "price": "433.75",
       "change": "1.04%",
       "volume": "93,18,945",
-      "delivery": "39.8%"
+      "delivery": "27.5%"
     },
     {
       "symbol": "ZYDUSLIFE",
@@ -142,7 +142,7 @@
       "price": "1,254.9",
       "change": "0.47%",
       "volume": "15,24,192",
-      "delivery": "51.7%"
+      "delivery": "29.8%"
     },
     {
       "symbol": "TITAN",
@@ -150,7 +150,7 @@
       "price": "4,811.8",
       "change": "-0.04%",
       "volume": "12,39,462",
-      "delivery": "55.2%"
+      "delivery": "62.1%"
     },
     {
       "symbol": "NHPC",
@@ -158,7 +158,7 @@
       "price": "77.06",
       "change": "-1.21%",
       "volume": "1,17,39,697",
-      "delivery": "62.0%"
+      "delivery": "51.5%"
     }
   ],
   "EMA9/21 - InvertedHammer": [],
@@ -169,7 +169,7 @@
       "price": "4,811.8",
       "change": "-0.04%",
       "volume": "12,39,462",
-      "delivery": "55.2%"
+      "delivery": "62.1%"
     }
   ],
   "EMA9/21 - MARUBOZU": [
@@ -179,7 +179,7 @@
       "price": "1,467.5",
       "change": "3.05%",
       "volume": "89,52,219",
-      "delivery": "59.0%"
+      "delivery": "59.6%"
     },
     {
       "symbol": "INDIGO",
@@ -187,7 +187,7 @@
       "price": "5,820",
       "change": "2.75%",
       "volume": "12,43,133",
-      "delivery": "49.9%"
+      "delivery": "42.7%"
     },
     {
       "symbol": "MARICO",
@@ -195,7 +195,7 @@
       "price": "952.8",
       "change": "1.52%",
       "volume": "21,65,947",
-      "delivery": "51.4%"
+      "delivery": "65.2%"
     }
   ],
   "EMA50 - hammer pattern": [],
@@ -206,7 +206,7 @@
       "price": "426.4",
       "change": "2.35%",
       "volume": "40,78,859",
-      "delivery": "43.3%"
+      "delivery": "56.2%"
     },
     {
       "symbol": "BAJAJ-AUTO",
@@ -214,7 +214,7 @@
       "price": "10,450",
       "change": "2.2%",
       "volume": "4,79,618",
-      "delivery": "63.3%"
+      "delivery": "57.3%"
     },
     {
       "symbol": "LGEINDIA",
@@ -222,7 +222,7 @@
       "price": "1,757.3",
       "change": "1.25%",
       "volume": "2,57,342",
-      "delivery": "44.3%"
+      "delivery": "58.7%"
     },
     {
       "symbol": "BHARTIARTL",
@@ -230,7 +230,7 @@
       "price": "2,024",
       "change": "1.2%",
       "volume": "40,79,179",
-      "delivery": "63.0%"
+      "delivery": "57.3%"
     },
     {
       "symbol": "BHEL",
@@ -238,7 +238,7 @@
       "price": "433.75",
       "change": "1.04%",
       "volume": "93,18,945",
-      "delivery": "39.8%"
+      "delivery": "27.5%"
     },
     {
       "symbol": "CHOLAFIN",
@@ -246,7 +246,7 @@
       "price": "1,782.7",
       "change": "0.89%",
       "volume": "8,65,729",
-      "delivery": "49.5%"
+      "delivery": "68.9%"
     },
     {
       "symbol": "IDFCFIRSTB",
@@ -254,7 +254,7 @@
       "price": "83.83",
       "change": "0.41%",
       "volume": "1,59,78,652",
-      "delivery": "50.5%"
+      "delivery": "49.6%"
     },
     {
       "symbol": "PAYTM",
@@ -262,7 +262,7 @@
       "price": "1,705",
       "change": "0.07%",
       "volume": "41,04,547",
-      "delivery": "51.2%"
+      "delivery": "50.4%"
     },
     {
       "symbol": "LICHSGFIN",
@@ -270,7 +270,7 @@
       "price": "574",
       "change": "-0.26%",
       "volume": "14,28,416",
-      "delivery": "44.5%"
+      "delivery": "53.2%"
     },
     {
       "symbol": "TATACAP",
@@ -278,7 +278,7 @@
       "price": "338.1",
       "change": "-0.32%",
       "volume": "3,87,971",
-      "delivery": "46.2%"
+      "delivery": "52.7%"
     },
     {
       "symbol": "GRASIM",
@@ -286,7 +286,7 @@
       "price": "3,156.3",
       "change": "-0.47%",
       "volume": "3,16,561",
-      "delivery": "52.6%"
+      "delivery": "50.3%"
     }
   ],
   "Updated Swing Trading": [
@@ -296,7 +296,7 @@
       "price": "305",
       "change": "3.11%",
       "volume": "97,39,093",
-      "delivery": "45.8%"
+      "delivery": "47.9%"
     },
     {
       "symbol": "HINDPETRO",
@@ -304,7 +304,7 @@
       "price": "393.5",
       "change": "2.26%",
       "volume": "79,69,168",
-      "delivery": "35.2%"
+      "delivery": "37.3%"
     },
     {
       "symbol": "BALKRISIND",
@@ -312,7 +312,7 @@
       "price": "2,357",
       "change": "2.1%",
       "volume": "1,20,416",
-      "delivery": "54.6%"
+      "delivery": "65.0%"
     },
     {
       "symbol": "KOTAKBANK",
@@ -320,7 +320,7 @@
       "price": "520.5",
       "change": "2.06%",
       "volume": "1,33,77,402",
-      "delivery": "55.5%"
+      "delivery": "63.0%"
     },
     {
       "symbol": "NYKAA",
@@ -328,7 +328,7 @@
       "price": "376.5",
       "change": "1.73%",
       "volume": "40,55,865",
-      "delivery": "53.7%"
+      "delivery": "55.3%"
     },
     {
       "symbol": "ASIANPAINT",
@@ -336,7 +336,7 @@
       "price": "2,616.6",
       "change": "1.71%",
       "volume": "7,19,468",
-      "delivery": "46.8%"
+      "delivery": "46.7%"
     },
     {
       "symbol": "MARICO",
@@ -344,7 +344,7 @@
       "price": "952.8",
       "change": "1.52%",
       "volume": "21,65,947",
-      "delivery": "51.4%"
+      "delivery": "65.2%"
     },
     {
       "symbol": "ITC",
@@ -352,7 +352,7 @@
       "price": "305.5",
       "change": "1.46%",
       "volume": "1,51,76,116",
-      "delivery": "50.7%"
+      "delivery": "51.0%"
     },
     {
       "symbol": "DLF",
@@ -360,7 +360,7 @@
       "price": "798.8",
       "change": "1.31%",
       "volume": "25,68,221",
-      "delivery": "58.0%"
+      "delivery": "45.8%"
     },
     {
       "symbol": "BSE",
@@ -368,7 +368,7 @@
       "price": "4,085",
       "change": "1.14%",
       "volume": "33,70,125",
-      "delivery": "26.0%"
+      "delivery": "36.9%"
     },
     {
       "symbol": "BDL",
@@ -376,7 +376,7 @@
       "price": "1,142.8",
       "change": "0.78%",
       "volume": "11,77,826",
-      "delivery": "25.4%"
+      "delivery": "32.0%"
     },
     {
       "symbol": "IOC",
@@ -384,7 +384,7 @@
       "price": "146.87",
       "change": "0.69%",
       "volume": "1,29,26,241",
-      "delivery": "34.2%"
+      "delivery": "47.1%"
     },
     {
       "symbol": "SUNPHARMA",
@@ -392,7 +392,7 @@
       "price": "1,927",
       "change": "0.47%",
       "volume": "18,09,492",
-      "delivery": "59.3%"
+      "delivery": "61.3%"
     },
     {
       "symbol": "ZYDUSLIFE",
@@ -400,7 +400,7 @@
       "price": "1,254.9",
       "change": "0.47%",
       "volume": "15,24,192",
-      "delivery": "51.7%"
+      "delivery": "29.8%"
     },
     {
       "symbol": "MANKIND",
@@ -408,7 +408,7 @@
       "price": "2,744.4",
       "change": "0.38%",
       "volume": "5,65,168",
-      "delivery": "56.4%"
+      "delivery": "58.1%"
     },
     {
       "symbol": "CANBK",
@@ -416,7 +416,7 @@
       "price": "136",
       "change": "0.15%",
       "volume": "2,42,74,464",
-      "delivery": "37.0%"
+      "delivery": "37.5%"
     },
     {
       "symbol": "TITAN",
@@ -424,7 +424,7 @@
       "price": "4,811.8",
       "change": "-0.04%",
       "volume": "12,39,462",
-      "delivery": "55.2%"
+      "delivery": "62.1%"
     },
     {
       "symbol": "360ONE",
@@ -432,7 +432,7 @@
       "price": "1,260",
       "change": "-0.32%",
       "volume": "7,57,121",
-      "delivery": "49.1%"
+      "delivery": "57.2%"
     },
     {
       "symbol": "COROMANDEL",
@@ -440,7 +440,7 @@
       "price": "1,993.5",
       "change": "-1.72%",
       "volume": "1,66,808",
-      "delivery": "39.5%"
+      "delivery": "39.4%"
     },
     {
       "symbol": "INFY",
@@ -448,7 +448,7 @@
       "price": "1,204",
       "change": "-1.95%",
       "volume": "1,75,54,732",
-      "delivery": "70.7%"
+      "delivery": "54.0%"
     }
   ],
   "Swing Trading - Find Higher low from uptrend stocks.": [
@@ -458,7 +458,7 @@
       "price": "393.5",
       "change": "2.26%",
       "volume": "79,69,168",
-      "delivery": "35.2%"
+      "delivery": "37.3%"
     }
   ],
   "EMA9/21 - pullback": [
@@ -468,7 +468,7 @@
       "price": "456.8",
       "change": "4.84%",
       "volume": "48,82,732",
-      "delivery": "25.8%"
+      "delivery": "52.6%"
     },
     {
       "symbol": "AXISBANK",
@@ -476,7 +476,7 @@
       "price": "1,467.5",
       "change": "3.05%",
       "volume": "89,52,219",
-      "delivery": "59.0%"
+      "delivery": "59.6%"
     },
     {
       "symbol": "INDIGO",
@@ -484,7 +484,7 @@
       "price": "5,820",
       "change": "2.75%",
       "volume": "12,43,133",
-      "delivery": "49.9%"
+      "delivery": "42.7%"
     },
     {
       "symbol": "PIDILITIND",
@@ -492,7 +492,7 @@
       "price": "1,638",
       "change": "2.39%",
       "volume": "11,00,363",
-      "delivery": "43.6%"
+      "delivery": "57.4%"
     },
     {
       "symbol": "FLUOROCHEM",
@@ -500,7 +500,7 @@
       "price": "5,667.6",
       "change": "2.36%",
       "volume": "1,94,006",
-      "delivery": "45.4%"
+      "delivery": "53.3%"
     },
     {
       "symbol": "HINDPETRO",
@@ -508,7 +508,7 @@
       "price": "393.5",
       "change": "2.26%",
       "volume": "79,69,168",
-      "delivery": "35.2%"
+      "delivery": "37.3%"
     },
     {
       "symbol": "MARICO",
@@ -516,7 +516,7 @@
       "price": "952.8",
       "change": "1.52%",
       "volume": "21,65,947",
-      "delivery": "51.4%"
+      "delivery": "65.2%"
     },
     {
       "symbol": "ZYDUSLIFE",
@@ -524,7 +524,7 @@
       "price": "1,254.9",
       "change": "0.47%",
       "volume": "15,24,192",
-      "delivery": "51.7%"
+      "delivery": "29.8%"
     }
   ]
 }
