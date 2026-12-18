@@ -2532,8 +2532,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
 
       .scan-item {
         flex-shrink: 0;
-        min-height: 38px;
-        padding: 7px 12px;
+        padding: 6px 12px;
         border-radius: 20px;
         background: var(--card-bg);
         border: 1px solid var(--border);
@@ -2546,19 +2545,10 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         margin-bottom: 8px;
         font-size: 0.72rem;
       }
-      .stock-actions-row {
-        gap: 8px;
-      }
-      .stock-fav-btn, .stock-watch-btn, .stock-delete-btn, .stock-analyze-btn, .stock-copy-btn {
-        position: relative;
-        width: 28px;
-        height: 28px;
-        margin-left: 2px;
-      }
-      .stock-fav-btn::after, .stock-watch-btn::after, .stock-delete-btn::after, .stock-analyze-btn::after, .stock-copy-btn::after {
-        content: "";
-        position: absolute;
-        inset: -8px;
+      .stock-fav-btn, .stock-watch-btn, .stock-delete-btn {
+        width: 23px;
+        height: 23px;
+        margin-left: 4px;
       }
 
       /* Topbar Mobile Multi-Row Layout */
@@ -2566,6 +2556,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         padding: 8px 12px;
         flex-direction: column;
         align-items: stretch;
+        justify-content: flex-start;
         gap: 8px;
         flex-shrink: 0;
       }
@@ -2574,6 +2565,7 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         align-items: center;
         justify-content: space-between;
         width: 100%;
+        flex: 0 0 auto;
       }
       .topbar-left h2 {
         font-size: 0.96rem;
@@ -2615,12 +2607,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         gap: 6px;
       }
       .btn-group .btn {
-        min-height: 40px;
-        padding: 6px 12px;
-        font-size: 0.76rem;
-      }
-      .sidebar-expand-btn {
-        min-height: 40px;
+        padding: 6px 10px;
+        font-size: 0.75rem;
       }
       .header-quick-lists {
         width: 100%;
@@ -2630,7 +2618,6 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       }
       .header-quick-lists .btn {
         flex: 1 1 auto;
-        min-height: 40px;
         justify-content: center;
         padding: 6px 8px;
         font-size: 0.74rem;
@@ -2639,62 +2626,30 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       /* Row 2: Search input + Run Scans button */
       .action-row-main {
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
         gap: 8px;
         width: 100%;
       }
       .search-box-wrapper {
-        flex: 1 1 100%;
+        flex: 1;
         min-width: 0;
       }
       .search-input {
         width: 100% !important;
-        min-height: 44px;
-        font-size: max(1rem, 1em);
-        padding: 8px 36px 8px 32px;
+        font-size: 0.8rem;
+        padding: 7px 26px 7px 30px;
       }
       .search-input:focus {
         width: 100% !important;
       }
-      .search-clear-btn {
-        width: 32px;
-        height: 32px;
-        right: 6px;
-        font-size: 0.85rem;
-      }
-      .search-clear-btn::after {
-        content: "";
-        position: absolute;
-        inset: -6px;
-      }
-      .btn-live, .btn-run {
-        flex: 1 1 0;
-        min-height: 44px;
-        justify-content: center;
-        padding: 8px 11px;
-        font-size: 0.8rem;
-      }
       .btn-run {
         min-width: 115px;
-      }
-      #ghTokenInput {
-        min-height: 44px;
-        font-size: max(1rem, 1em) !important;
+        padding: 7px 11px;
+        font-size: 0.78rem;
+        flex-shrink: 0;
       }
 
       /* Table Container Mobile */
-      .market-indices-strip {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 4px 8px;
-      }
-      .market-idx-item {
-        font-size: 0.71rem;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
       .table-container {
         padding: 6px 8px;
         overflow-x: auto;
@@ -2703,43 +2658,18 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
       table {
         min-width: 540px;
       }
-      table:not(.hit5-table) thead th:nth-child(2),
-      table:not(.hit5-table) tbody td:nth-child(2) {
-        position: sticky;
-        left: 0;
-        z-index: 3;
-        background: var(--bg);
-      }
-      table:not(.hit5-table) thead th:nth-child(2) {
-        z-index: 5;
-        background: var(--card-bg);
-      }
-      table:not(.hit5-table) tbody tr:hover td:nth-child(2) {
-        background: var(--active-scan);
-      }
       th, td {
         padding: 8px 6px;
         font-size: 0.78rem;
       }
-      .company-name-cell {
-        min-width: 160px;
-        max-width: 240px;
-      }
       .symbol-pill {
-        padding: 6px 10px;
-        min-height: 36px;
+        padding: 5px 8px;
         font-size: 0.82rem;
       }
       .open-chart-btn {
-        position: relative;
-        width: 34px;
-        height: 32px;
+        width: 28px;
+        height: 26px;
         padding: 0;
-      }
-      .open-chart-btn::after {
-        content: "";
-        position: absolute;
-        inset: -6px;
       }
 
       /* Floating Chart Bottom Sheet on Mobile */
@@ -2751,8 +2681,8 @@ function generateDashboardHtml(results, summary, candleMap = {}, signalTrackerDa
         top: auto !important;
         width: 100vw !important;
         max-width: 100vw !important;
-        height: 84dvh !important;
-        max-height: 88dvh !important;
+        height: 84vh !important;
+        max-height: 88vh !important;
         padding-bottom: env(safe-area-inset-bottom, 0px);
         border-radius: 20px 20px 0 0 !important;
         border: none !important;
